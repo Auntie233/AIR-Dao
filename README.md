@@ -1,0 +1,47 @@
+# AIR Dao 1.0.0
+
+**这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
+
+## 一键安装
+
+```sh
+(s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/install.sh) && sh -c "$s")
+```
+
+**免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
+
+[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/dao-1.0.0/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/dao-1.0.0/INSTALL.md)
+
+## 第一次运行
+
+安装器最后一行是可执行文件路径。进入它所在的版本目录，在终端运行以下命令。Windows 下用 `./air-dao.exe`。
+
+```sh
+./air-dao --version
+./air-dao --ir examples/orders.air
+```
+
+第二条命令会核对两份随包数据，筛选差额至少为 19.50 的订单，输出总差额 `139.5`。安装时保留已有同名命令，系统里装过旧版时请认准安装器打印的路径。
+
+## 接入 MCP
+
+客户端使用 stdio，把 `command` 换成安装器最后一行的绝对路径。Windows Git Bash 会自动打印 `C:/…/air-dao.exe` 形式的原生路径。默认不授权任何文件。
+
+```json
+{
+  "mcpServers": {
+    "air": {
+      "command": "/absolute/path/air-dao",
+      "args": ["--mcp"]
+    }
+  }
+}
+```
+
+通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看八份内置配方。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
+
+只在需要浏览可信本地项目时，将 args 换为 `["--mcp","--project","/absolute/repo","--include",".java,.xml"]`。允许读取目录下所有匹配的可见文件，包括以后新增的文件及被 Git 忽略的文件，扩展名按 ASCII 忽略大小写。只分享个别文件时请用 `--root` 和 `--file`，详见 `air-dao --mcp --help`。MCP 只生成补丁预览，不会应用修改。
+
+---
+
+**联合制作人 · Taihao × Codex**　[保留所有权利](LICENSE) · 第三方许可见发行包内的 `THIRD_PARTY/`。
