@@ -1,57 +1,35 @@
-# AIR Dao 1.0.0
+# AIR Dao 1.1.0-preview.13
 
-**这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
+联合制作人 · Taihao × Codex
 
-## 一键安装
+这次的探索，下次直接用。Preview.13 能从已验证的私有配方生成调用模板。给出公开参数后，还能生成可以直接提交给当前会话的程序。
 
-```sh
-curl -fsSL https://air.auntie.top/install.sh | sh
-```
+## 安装预览版
 
-**免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
-
-要同时注册 MCP，在[官网](https://air.auntie.top/#install)选择已安装的客户端，或任选一条命令。
-
-| 客户端 | 安装并注册 |
-|---|---|
-| Codex | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- codex` |
-| Claude Code | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- claude` |
-| Gemini CLI | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- gemini` |
-
-只调用选中的客户端 CLI，写入用户级 `air`，使用本版绝对路径和 `--mcp`。不授予文件访问权限，不覆盖同名配置。重启客户端后查找 `air_session`。Claude Code 和 Gemini CLI 注册时需要 Node.js 检查配置，运行 AIR 本身无需 Node.js。
-
-[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
-
-## 第一次运行
-
-安装器最后一行是可执行文件路径。进入它所在的版本目录，在终端运行以下命令。Windows 下用 `./air-dao.exe`。
+适用于 Linux、WSL2、macOS 和 Windows Git Bash，支持 x64 与 ARM64。无需登录 GitHub，无需 sudo。
 
 ```sh
-./air-dao --version
-./air-dao --ir examples/orders.air
+curl -fsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/install.sh | sh
 ```
 
-第二条命令会核对两份随包数据，筛选差额至少为 19.50 的订单，输出总差额 `139.5`。安装时保留已有同名命令，系统里装过旧版时请认准安装器打印的路径。
+自动化任务请用下面的命令。下载失败时会返回错误并停止执行。
 
-## 接入 MCP
-
-客户端使用 stdio，把 `command` 换成安装器最后一行的绝对路径。Windows Git Bash 会自动打印 `C:/…/air-dao.exe` 形式的原生路径。默认不授权任何文件。
-
-```json
-{
-  "mcpServers": {
-    "air": {
-      "command": "/absolute/path/air-dao",
-      "args": ["--mcp"]
-    }
-  }
-}
+```sh
+script=$(curl -fsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/install.sh) && printf '%s\n' "$script" | sh
 ```
 
-通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看八份内置配方。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
+安装器先校验平台包的 SHA-256，随后打印版本和可执行文件路径。若已有 `air-dao`，原命令保持不变，请用打印的完整路径启动预览版。默认不修改 MCP 配置。[首页的安装命令](https://air.auntie.top/)仍提供稳定版。
 
-只在需要浏览可信本地项目时，将 args 换为 `["--mcp","--project","/absolute/repo","--include",".java,.xml"]`。允许读取目录下所有匹配的可见文件，包括以后新增的文件及被 Git 忽略的文件，扩展名按 ASCII 忽略大小写。只分享个别文件时请用 `--root` 和 `--file`，详见 `air-dao --mcp --help`。MCP 只生成补丁预览，不会应用修改。
+也可在[发行页](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0-preview.13)下载对应平台的压缩包与 `SHA256SUMS`。在解压目录运行 `./air-dao --ir examples/orders.air` 应得到 `139.5`。Windows 用 `air-dao.exe`。原生 MCP 和命令行均无需 Python 或 Rust。
 
----
+## 这次可以试什么
 
-**联合制作人 · Taihao × Codex**　[保留所有权利](LICENSE) · 第三方许可见发行包内的 `THIRD_PARTY/`。
+- 使用 `--stdin` 接收数据，按多列稳定排序，按组维护状态，一次分组计算多个指标。
+- 在 Linux 或 macOS 上接入私有配方库，用 `find-cap ?depot :example` 同时获取用途、验证记录和调用模板。只有唯一命中且当前版本通过验证时才提供模板。
+- 已知配方名时，用 `inspect r17 example` 获取占位符模板，或用 `inspect r17 example today.csv 12` 填入公开参数。生成示例只做编译检查，核对后再把程序发给同一会话执行。
+
+`r17` 和 `today.csv` 是示意名称。发行包不含私库数据。显式给出的参数会回显，请勿传入敏感值。样本验证只覆盖已测试的情况。详见 `--spec recipes`。
+
+Windows 暂不支持私有 `--catalog`。Linux x64 和 Windows x64 已运行随包测试，其他四个目标已交叉编译，尚未实机验证。发行包未经发行商签名或 macOS 公证。
+
+保留所有权利，允许从官方发行页下载并在本地安装、运行和验证。未经许可不得再分发。详见包内 LICENSE 和 THIRD_PARTY。
