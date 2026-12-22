@@ -29,6 +29,13 @@ h1 span{color:var(--jade)}
 .install{width:57%;max-width:630px;margin-top:30px;scroll-margin:24px}
 .install .row{align-items:center;gap:10px}
 .install h2{font-size:21px}
+.clients:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.clients label{position:relative;cursor:pointer;flex:auto}
+.clients input{position:absolute;opacity:0}
+.clients span{display:block;text-align:center;padding:6px 8px;background:#e8ede4;color:var(--ink);border-radius:7px;font-size:14px;font-weight:600}
+.clients input:checked+span{background:var(--ink);color:white}
+.clients input:focus-visible+span{outline:3px solid #e37a4b;outline-offset:2px}
+@media(max-width:490px){.clients label{flex:1 1 42%}}
 .snippet{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px 18px;background:white;border-radius:12px;border:1px solid #c6d7cb;box-shadow:0 5px 14px #19362809}
 .snippet pre{color:var(--ink);font-size:14px;line-height:1.6;flex:1;padding:0;min-width:0;user-select:all}
 .primary{color:#fff;background:var(--jade);border-radius:8px;padding:11px 15px;font-weight:600;font-size:14px}
@@ -80,9 +87,15 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <div class="install" id="install">
 <div class="row"><h2>一键安装</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
+<div class="clients" id="clients" role="radiogroup" aria-label="选择安装方式" hidden>
+<label><input type="radio" name="client" value="" checked><span>仅安装 AIR</span></label>
+<label><input type="radio" name="client" value="codex"><span>Codex</span></label>
+<label><input type="radio" name="client" value="claude"><span>Claude Code</span></label>
+<label><input type="radio" name="client" value="gemini"><span>Gemini CLI</span></label>
+</div>
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
-<p class="note">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。自动选择架构并核对 SHA-256。</p>
+<p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
 <div class="links"><a href="#download">手动下载 ↓</a><a href="https://github.com/Auntie233/AIR-Dao#接入-mcp">接入 MCP ↗</a></div>
 </div>
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
@@ -150,6 +163,19 @@ function enableCopy(button, field) {
   };
 }
 if (navigator.platform.startsWith('Win')) get('command').textContent = './air-dao.exe --ir examples/orders.air';
+const install = get('quick').textContent;
+function chooseClient() {
+  const client = get('clients').querySelector(':checked').value;
+  get('quick').textContent = install + (client ? ' -s -- ' + client : '');
+  get('mode').textContent = client
+    ? '需已安装 ' + client + (client !== 'codex' ? ' 和 Node.js' : '') + '。安装后注册到用户级 MCP，保留同名配置，不授权文件。重启客户端后使用。'
+    : '仅安装程序。选择已安装的客户端，可同时配置 MCP。免登录，无需 sudo。';
+  get('install-copy').textContent = '复制安装命令';
+}
+get('clients').hidden = false;
+get('clients').addEventListener('change', chooseClient);
+window.addEventListener('pageshow', chooseClient);
+chooseClient();
 enableCopy(get('install-copy'), get('quick'));
 enableCopy(get('copy'), get('command'));
 </script>

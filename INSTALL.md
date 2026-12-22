@@ -10,6 +10,31 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 [查看脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [正式发行包与 SHA256SUMS](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)
 
+## 一键安装并配置 MCP
+
+不带参数的命令只安装 AIR。要同时配置 MCP，请在客户端 CLI 所在的系统执行下列命令之一。Windows 原生客户端使用 Git Bash，WSL 里的客户端使用 WSL 终端。官网安装脚本支持这些参数，1.0.0 发行附件中原有的安装脚本只安装 AIR。
+
+```sh
+# Codex
+curl -fsSL https://air.auntie.top/install.sh | sh -s -- codex
+```
+
+```sh
+# Claude Code
+curl -fsSL https://air.auntie.top/install.sh | sh -s -- claude
+```
+
+```sh
+# Gemini CLI
+curl -fsSL https://air.auntie.top/install.sh | sh -s -- gemini
+```
+
+- 请先确保对应的 `codex`、`claude` 或 `gemini` 在 PATH 中。Claude Code 和 Gemini CLI 注册时需要 `node` 检查用户配置，运行 AIR 本身无需 Node.js。含注释的 JSON、旧版 Claude 配置、链接文件或带环境变量引用的 Gemini MCP 配置请[手动接入](https://github.com/Auntie233/AIR-Dao#接入-mcp)。
+- 安装器调用所选 CLI，把本次安装的程序绝对路径和唯一参数 `--mcp` 注册为用户级 stdio 服务 `air`。不授予项目或文件访问权限，不跳过客户端的确认流程。不要同时用其他程序编辑客户端配置。
+- 如果已有同名服务，会保留旧配置并提示检查。此时请核实原命令和权限，特别是旧版本路径或已禁用的配置。注册失败会返回非零状态，已装好的 AIR 仍可使用。修复后可用相同命令重试。
+- 重启客户端，查看 `air_session`，试发 `{"program":"find-cap base:* brief"}`。正常会返回八个内置能力。桌面客户端需与对应 CLI 共用配置，否则请按说明手动接入。
+- 卸载前先确认 `air` 指向本次安装，按客户端执行 `codex mcp remove air`、`claude mcp remove --scope user air` 或 `gemini mcp remove --scope user air`。保留自己已有的配置。
+
 ## 固定版本与自动化安装
 
 官网短命令跟随当前稳定版，发行包从 GitHub Releases 下载。安装成功后会打印版本和程序路径。默认情况下，管道的退出码可能掩盖下载失败。自动化任务建议用下面的命令锁定 1.0.0，脚本下载失败时会返回非零退出码。
@@ -42,7 +67,7 @@ AIR_PACKAGE_DIR="$PWD" sh ./install.sh
 
 ## 安装位置与验证
 
-默认前缀是 `~/.local`。如需改动，请在安装前执行 `export AIR_PREFIX="$HOME/air-trial"`。安装器保留完整的说明、许可和示例，最后一行打印可执行文件的绝对路径。若 bin 目录已有同名命令，安装器会保留旧命令。它不会修改 PATH、启动文件、MCP 配置或后台服务。
+默认前缀是 `~/.local`。如需改动，请在安装前执行 `export AIR_PREFIX="$HOME/air-trial"`。安装器保留完整的说明、许可和示例，最后一行打印可执行文件的绝对路径。若 bin 目录已有同名命令，安装器会保留旧命令。它不会修改 PATH、启动文件或后台服务。只有指定客户端时才会尝试注册 MCP。
 
 进入安装器打印的程序所在版本目录，执行以下命令。Windows Git Bash 下用 `./air-dao.exe`。
 

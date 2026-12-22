@@ -10,6 +10,16 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 **免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
 
+要同时注册 MCP，在[官网](https://air.auntie.top/#install)选择已安装的客户端，或任选一条命令。
+
+| 客户端 | 安装并注册 |
+|---|---|
+| Codex | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- codex` |
+| Claude Code | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- claude` |
+| Gemini CLI | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- gemini` |
+
+只调用选中的客户端 CLI，写入用户级 `air`，使用本版绝对路径和 `--mcp`。不授予文件访问权限，不覆盖同名配置。重启客户端后查找 `air_session`。Claude Code 和 Gemini CLI 注册时需要 Node.js 检查配置，运行 AIR 本身无需 Node.js。
+
 [查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
 
 ## 第一次运行

@@ -8,7 +8,96 @@ fail() {
     exit 1
 }
 
+# Run only the selected CLI in a private staging directory.
+# Pass no project, files or automatic tool approvals.
+register_air_mcp() (
+    cd "$work" || exit 1
+    client=$1
+    command -v "$client" >/dev/null 2>&1 || fail "$client CLI not found in PATH"
+    existing() {
+        printf 'AIR: %s already has a server named air. Kept it unchanged. Check its path and permissions.\n' "$client" >&2
+        exit 0
+    }
+    case "$client" in
+        codex)
+            case "${CODEX_HOME:-}" in
+                ''|/*) ;;
+                [A-Za-z]:[\\/]*) [ "$os" = windows ] || fail 'Use an absolute CODEX_HOME' ;;
+                *) fail 'Use an absolute CODEX_HOME' ;;
+            esac
+            # add replaces an existing entry. Only proceed on the explicit missing-name error.
+            if codex mcp get air --json > /dev/null 2>"$work/status"; then
+                existing
+            fi
+            grep -Fxq "Error: No MCP server named 'air' found." "$work/status" ||
+                fail 'Cannot verify Codex configuration. Check codex mcp get air'
+            codex mcp add air -- "$program" --mcp >/dev/null 2>&1 ||
+                fail 'Codex registration failed'
+            codex mcp get air --json >/dev/null 2>&1 ||
+                fail 'Cannot confirm Codex registration'
+            ;;
+        claude|gemini)
+            # Claude may rebuild malformed JSON. Gemini can overwrite a duplicate.
+            # Check without printing settings or connecting to other servers.
+            command -v node >/dev/null 2>&1 || fail "$client setup requires node to verify settings"
+            check_air_json() {
+                node -e '
+                    const fs = require("node:fs"), path = require("node:path");
+                    const [client, phase, program] = process.argv.slice(1);
+                    const user = require("node:os").homedir();
+                    const home = client === "gemini" ? process.env.GEMINI_CLI_HOME || user
+                                                      : process.env.CLAUDE_CONFIG_DIR || user;
+                    if (!path.isAbsolute(home)) process.exit(1);
+                    const file = client === "gemini" ? path.join(home, ".gemini", "settings.json")
+                                                     : path.join(home, ".claude.json");
+                    const stat = name => fs.lstatSync(name, {throwIfNoEntry:false});
+                    if (client === "claude" && stat(path.join(process.env.CLAUDE_CONFIG_DIR ||
+                        path.join(user, ".claude"), ".config.json"))) process.exit(1);
+                    const info = stat(file);
+                    if (info && (!info.isFile() || info.nlink !== 1)) process.exit(1);
+                    const config = info ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+                    const object = value => value && typeof value === "object" && !Array.isArray(value);
+                    if (!object(config)) process.exit(1);
+                    const servers = config.mcpServers === undefined ? {} : config.mcpServers;
+                    if (!object(servers)) process.exit(1);
+                    if (phase === "before") {
+                        if (Object.hasOwn(servers, "air")) process.exit(2);
+                        // Gemini rewrites the entire server map after expanding variables.
+                        const variable = /\$[\w{]/;
+                        if (client === "gemini" &&
+                            (variable.test(program) || variable.test(JSON.stringify(servers)))) {
+                            process.exit(3);
+                        }
+                    } else {
+                        const s = servers.air;
+                        if (!s || s.command !== program || !Array.isArray(s.args) ||
+                            s.args.length !== 1 || s.args[0] !== "--mcp") process.exit(1);
+                    }
+                ' "$client" "$1" "$program" >/dev/null 2>&1
+            }
+            check_air_json before || {
+                case "$?" in
+                    2) existing ;;
+                    3) fail 'Gemini path or settings contain variable references. Use manual setup' ;;
+                esac
+                fail "Cannot verify $client user settings. Use manual setup"
+            }
+            if [ "$client" = claude ]; then
+                claude mcp add --transport stdio --scope user air -- "$program" --mcp >/dev/null 2>&1 ||
+                    fail 'Claude Code registration failed'
+            else
+                gemini mcp add --scope user --transport stdio air "$program" -- --mcp >/dev/null 2>&1 ||
+                    fail 'Gemini CLI registration failed'
+            fi
+            check_air_json after || fail "Cannot confirm $client registration"
+            ;;
+    esac
+    printf 'AIR: registered air in %s user settings. Restart the client and look for air_session.\n' "$client" >&2
+)
+
 install_air_dao() (
+    case "$#" in 0) client=none ;; 1) client=$1 ;; *) fail "Choose one client" ;; esac
+    case "$client" in none|codex|claude|gemini) ;; *) fail "Expected codex, claude or gemini" ;; esac
     version=1.0.0
     tag=dao-$version
     repo=Auntie233/AIR-Dao
@@ -105,7 +194,10 @@ install_air_dao() (
         program=$(cygpath -m "$program")
     fi
     printf '%s\n%s\n' "$info" "$program"
+    if [ "$client" != none ]; then
+        register_air_mcp "$client" </dev/null || fail "AIR installed, MCP setup not confirmed. See https://github.com/Auntie233/AIR-Dao#接入-mcp"
+    fi
 )
 
 # Keep the invocation after the complete function for piped installation.
-install_air_dao
+install_air_dao "$@"
