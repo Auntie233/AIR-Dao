@@ -1,12 +1,14 @@
-# AIR Dao 1.0.0
+# AIR Dao 1.1.0-preview.13
 
 **这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
 
-## 一键安装
+## 一键安装预览版
 
 ```sh
 curl -fsSL https://air.auntie.top/install.sh | sh
 ```
+
+默认安装 **1.1.0-preview.13**。如需稳定版，请下载 [1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)。
 
 **免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
 
@@ -20,7 +22,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 只调用选中的客户端 CLI，写入用户级 `air`，使用本版绝对路径和 `--mcp`。不授予文件访问权限，不覆盖同名配置。重启客户端后查找 `air_session`。Claude Code 和 Gemini CLI 注册时需要 Node.js 检查配置，运行 AIR 本身无需 Node.js。
 
-[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
+[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0-preview.13) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
 
 ## 第一次运行
 
@@ -48,7 +50,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 }
 ```
 
-通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看八份内置配方。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
+通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看内置配方。每页最多八份，若返回 `next`，把它填在查询词后继续查看，例如 `find-cap base:* base:review-batch :brief`。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
 
 只在需要浏览可信本地项目时，将 args 换为 `["--mcp","--project","/absolute/repo","--include",".java,.xml"]`。允许读取目录下所有匹配的可见文件，包括以后新增的文件及被 Git 忽略的文件，扩展名按 ASCII 忽略大小写。只分享个别文件时请用 `--root` 和 `--file`，详见 `air-dao --mcp --help`。MCP 只生成补丁预览，不会应用修改。
 

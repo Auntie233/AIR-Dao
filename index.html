@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>AIR Dao 1.0.0 · Taihao × Codex</title>
+<title>AIR Dao 1.1.0-preview.13 · Taihao × Codex</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102e29;--jade:#006956;--paper:#f7f7ef;--line:#cdd7ca;--muted:#50675f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
@@ -40,7 +40,7 @@ h1 span{color:var(--jade)}
 .snippet pre{color:var(--ink);font-size:14px;line-height:1.6;flex:1;padding:0;min-width:0;user-select:all}
 .primary{color:#fff;background:var(--jade);border-radius:8px;padding:11px 15px;font-weight:600;font-size:14px}
 .install .note{max-width:100%}
-.install .links{display:flex;gap:23px;margin-top:12px;font-size:15px;font-weight:600;color:var(--jade)}
+.install .links{display:flex;flex-wrap:wrap;gap:10px 23px;margin-top:12px;font-size:15px;font-weight:600;color:var(--jade)}
 .primary:hover{background:#104e43;text-decoration:none}
 .demo{border-radius:20px;background:#0e302c;color:#fcfcf3;display:grid;grid-template-columns:37% 63%;padding:44px 48px;align-items:center}
 .demo p{color:#bccdc4;max-width:290px;margin:12px 18px 0 0}
@@ -81,11 +81,11 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 </header>
 <main>
 <section class="hero">
-<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.0.0</div>
+<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0-preview.13</div>
 <h1>这次的探索，<br><span>下次直接用。</span></h1>
 <p class="intro">为 AI 设计的本地中间语言。查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。</p>
 <div class="install" id="install">
-<div class="row"><h2>一键安装</h2>
+<div class="row"><h2>一键安装预览版</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
 <div class="clients" id="clients" role="radiogroup" aria-label="选择安装方式" hidden>
 <label><input type="radio" name="client" value="" checked><span>仅安装 AIR</span></label>
@@ -96,7 +96,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
 <p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
-<div class="links"><a href="#download">手动下载 ↓</a><a href="https://github.com/Auntie233/AIR-Dao#接入-mcp">接入 MCP ↗</a></div>
+<div class="links"><a href="#download">手动下载 ↓</a><a href="https://github.com/Auntie233/AIR-Dao#接入-mcp">接入 MCP ↗</a><a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">稳定版 1.0.0 ↗</a></div>
 </div>
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
@@ -131,22 +131,22 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
 <div class="systems">
 <div class="system"><h3>Linux / WSL2</h3><p>静态 musl · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-linux-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-linux-aarch64.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-linux-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-linux-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 <div class="system"><h3>macOS</h3><p>11.0+ 构建目标 · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-macos-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-macos-aarch64.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-macos-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-macos-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 <div class="system"><h3>Windows</h3><p>原生前台 · zip</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-windows-x86_64.zip">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/air-dao-1.0.0-windows-aarch64.zip">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-windows-x86_64.zip">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/air-dao-1.1.0-preview.13-windows-aarch64.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/SHA256SUMS">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">查看平台验证范围</a></p>
+<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/SHA256SUMS">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0-preview.13">查看平台验证范围</a></p>
 </section>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.0.0/LICENSE">© 2026 · 保留所有权利</a></footer>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0-preview.13/LICENSE">© 2026 · 保留所有权利</a></footer>
 <script>
 const get = id => document.getElementById(id);
 function enableCopy(button, field) {
