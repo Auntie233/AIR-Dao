@@ -3,12 +3,20 @@
 ## 一键安装
 
 ```sh
-(s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/install.sh) && sh -c "$s")
+curl -fsSL https://air.auntie.top/install.sh | sh
 ```
 
 无需 GitHub 账号、gh、sudo、Rust 或 Python。请在 Linux、WSL2、macOS 的终端或 Windows Git Bash 执行。自动选择 x64 或 ARM64。安装需要 curl、sh、tar、sha256sum 或 shasum 等常用工具，Windows Git Bash 还需 unzip。无需改动系统配置。
 
-[查看脚本](https://github.com/Auntie233/AIR-Dao/blob/dao-1.0.0/install.sh) · [正式发行包与 SHA256SUMS](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)
+[查看脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [正式发行包与 SHA256SUMS](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)
+
+## 固定版本与自动化安装
+
+官网短命令跟随当前稳定版，发行包从 GitHub Releases 下载。安装成功后会打印版本和程序路径。默认情况下，管道的退出码可能掩盖下载失败。自动化任务建议用下面的命令锁定 1.0.0，脚本下载失败时会返回非零退出码。
+
+```sh
+(s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/install.sh) && sh -c "$s")
+```
 
 ## 先检查脚本或离线安装
 
