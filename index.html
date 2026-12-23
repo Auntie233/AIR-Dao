@@ -84,7 +84,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
  .systems{grid-template-columns:1fr}.system{padding:18px 22px}
 }
 @media(max-width:720px){
- header{height:72px}nav{gap:14px}nav .secondary{display:none}
+ header{height:72px}
  .hero{padding:44px 0 0}.art{position:relative;display:block;right:0;width:100%;height:240px;margin:10px 0}
  .intro{width:auto;font-size:16px}h1{font-size:clamp(36px,10vw,54px)}
  .install{width:100%}.snippet{align-items:stretch;flex-direction:column}.snippet pre{font-size:13px}.demo{padding:24px 18px}h2{font-size:25px}
@@ -95,7 +95,8 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
  .reasons article>a{grid-column:2;margin-top:3px}.reasons p{font-size:15px}.cutoffs:not([hidden]){margin:0 0 18px}
 }
 @media(max-width:380px){nav{gap:10px;font-size:13px}header{gap:8px}.brand{font-size:19px;gap:7px}.seal{width:30px;height:30px}}
-nav .docs{color:var(--jade);font-weight:700}
+nav{white-space:nowrap}
+nav .primary{padding:8px 16px}
 .metrics{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:48px 0;border-bottom:1px solid var(--line)}
 .metrics h2{margin:12px 0}.metrics p{color:var(--muted)}
 .metrics a,.reasons a{color:var(--jade);display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
@@ -110,11 +111,16 @@ nav .docs{color:var(--jade);font-weight:700}
 .chart td{font:15px var(--mono);white-space:nowrap}
 .chart .note{margin-top:12px}
 @media(max-width:850px){nav{gap:14px}.metrics{display:block;padding:36px 0}.chart{margin-top:18px}}
-@media(max-width:550px){nav .why{display:none}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}}
+@media(max-width:550px){nav .secondary{display:none}nav .primary{padding:8px 13px}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}}
 </style>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
-<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">对比 Python</a><a class="docs" href="/docs/">Docs 案例</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav aria-label="主导航">
+<a class="secondary" href="#why">产品优势</a>
+<a href="/docs/">案例</a>
+<a class="secondary" href="#performance">性能实测</a>
+<a class="primary" href="#install">一键安装</a>
+</nav>
 </header>
 <main>
 <section class="hero">
@@ -123,7 +129,7 @@ nav .docs{color:var(--jade);font-weight:700}
 <p class="intro">AIR Dao 是给 AI 用的本地语言。你说想查什么，AI 用 AIR 查代码、查慢请求、找漏款。把做对的步骤存下来，下次换数据、换模型，也能照着跑。</p>
 <div class="install" id="install">
 <div class="row"><h2>一键安装正式版</h2>
-<a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
+<a href="/install.sh" download class="note">下载脚本 ↓</a></div>
 <div class="clients" id="clients" role="radiogroup" aria-label="选择安装方式" hidden>
 <label><input type="radio" name="client" value="" checked><span>仅安装 AIR</span></label>
 <label><input type="radio" name="client" value="codex"><span>Codex</span></label>
@@ -209,7 +215,7 @@ nav .docs{color:var(--jade);font-weight:700}
 <a href="/docs/#sales">把这份订单发给你的 AI 试试 →</a>
 </div></section>
 <section id="download">
-<div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
+<div class="row"><h2>选择你的平台</h2><a href="/INSTALL.md" download>下载安装说明 ↓</a></div>
 <div class="systems">
 <div class="system"><h3>Linux / WSL2</h3><p>静态 musl · tar.gz</p>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-linux-x86_64-r2.tar.gz">x64 ↓</a>
@@ -224,10 +230,10 @@ nav .docs{color:var(--jade);font-weight:700}
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-aarch64-r2.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">查看平台验证范围</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">旧版 1.0.0 ↗</a></p>
+<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a>。发行包未签名或公证。<a href="/docs/reference.html#platforms">查看平台验证范围</a></p>
 </section>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE">© 2026 · 保留所有权利</a></footer>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="/LICENSE" download>© 2026 · 保留所有权利</a></footer>
 <script>
 const get = id => document.getElementById(id);
 function enableCopy(button, field) {

@@ -11,7 +11,7 @@
 <body>
 <header><div class="wrap">
 <a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航"><a href="/" class="wide">首页</a><a href="/docs/">使用案例</a><a class="jump" href="#contents">目录 ↓</a><a href="/#install">一键安装</a><a class="wide" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav aria-label="站点导航"><a href="/" class="wide">首页</a><a href="/docs/">使用案例</a><a class="jump" href="#contents">目录 ↓</a><a href="/#install">一键安装</a></nav>
 </div></header>
 <main>
 <aside id="contents"><nav aria-label="文档目录">
@@ -99,6 +99,7 @@
 <p>在 Linux、WSL2、macOS 或 Windows Git Bash 中运行。想顺便配置 Codex、Claude Code 或 Gemini CLI，可直接在<a href="/#install">首页选择客户端</a>，复制对应命令。</p>
 <figure><figcaption>Shell</figcaption><pre>curl -fsSL https://air.auntie.top/install.sh | sh</pre></figure>
 <p>安装器会校验对应平台的发行包，打印版本和可执行文件路径。运行时无需 Python、Rust 或联网。也可以<a href="/#download">手动下载</a>并解压。</p>
+<p id="platforms"><b>1.1.0 平台验证范围</b>　Linux x64 和 Windows x64 已运行随包示例、项目读取和原生 MCP。Linux ARM64、Windows ARM64 和两种 macOS 版本完成了交叉构建和发行包校验，尚未在对应设备上运行。Windows 不开放私有配方目录。</p>
 <h3>2　运行随包示例</h3>
 <p>进入安装器打印的程序所在目录，确认旁边有 <code>examples/</code>。下文终端示例默认从这个目录开始，保存配方时会另建练习目录。Windows Git Bash 可把 <code>./air-dao</code> 写成 <code>./air-dao.exe</code>。</p>
 <figure><figcaption>Shell</figcaption><pre>./air-dao --version
@@ -331,7 +332,7 @@ PY</pre></figure>
 <section id="help">
 <h2>常见问题与边界</h2>
 <h3>为什么安装后仍显示旧版？</h3>
-<p>安装器会保留已有的同名命令和 MCP 配置。用安装结束时打印的绝对路径运行 <code>--version</code>，检查客户端的 <code>command</code> 是否指向同一份程序。详见<a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">安装、校验和卸载说明</a>。</p>
+<p>安装器会保留已有的同名命令和 MCP 配置。用安装结束时打印的绝对路径运行 <code>--version</code>，检查客户端的 <code>command</code> 是否指向同一份程序。详见<a href="/INSTALL.md" download>安装、校验和卸载说明</a>。</p>
 <h3>为什么读不到文件？</h3>
 <p>检查命令行当前目录，或核对 MCP 的授权模式和文件别名。快照按启动时的内容读取，更新快照需要重启连接。项目模式遇到 <code>STALE</code> 时，先确认文件变化，再重建受影响的对象。</p>
 <h3>什么时候用其他工具？</h3>
@@ -347,5 +348,5 @@ PY</pre></figure>
 </section>
 </article>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="#start">回到顶部 ↑</a><a href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE">© 2026 · 保留所有权利</a></footer>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="#start">回到顶部 ↑</a><a href="/LICENSE" download>© 2026 · 保留所有权利</a></footer>
 </body></html>
