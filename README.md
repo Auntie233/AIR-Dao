@@ -8,7 +8,7 @@
 curl -fsSL https://air.auntie.top/install.sh | sh
 ```
 
-默认安装 **1.1.0**。如需旧版，请下载 [1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)。
+默认安装 **1.1.0**。手动下载请选择带 `-r2` 的发行包。如需旧版，请下载 [1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)。
 
 **免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
 
@@ -28,7 +28,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 ## 第一次运行
 
-安装器最后一行是可执行文件路径。进入它所在的版本目录，在终端运行以下命令。Windows 下用 `./air-dao.exe`。
+安装器会打印可执行文件路径。进入它所在的版本目录，在终端运行以下命令。Windows 下用 `./air-dao.exe`。
 
 ```sh
 ./air-dao --version
@@ -39,7 +39,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 ## 接入 MCP
 
-客户端使用 stdio，把 `command` 换成安装器最后一行的绝对路径。Windows Git Bash 会自动打印 `C:/…/air-dao.exe` 形式的原生路径。默认不授权任何文件。
+客户端使用 stdio，把 `command` 换成安装器打印的绝对路径。Windows Git Bash 会自动打印 `C:/…/air-dao.exe` 形式的原生路径。默认不授权任何文件。
 
 ```json
 {
@@ -58,4 +58,4 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 ---
 
-**联合制作人 · Taihao × Codex**　[保留所有权利](LICENSE) · 第三方许可见发行包内的 `THIRD_PARTY/`。
+[保留所有权利](LICENSE) · 第三方许可见发行包内的 `THIRD_PARTY/`。

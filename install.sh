@@ -1,5 +1,5 @@
 #!/bin/sh
-# AIR Dao · Taihao × Codex. Install one verified official archive without sudo.
+# AIR Dao. Install one verified official archive without sudo.
 set -eu
 umask 077
 
@@ -123,19 +123,19 @@ install_air_dao() (
         *) fail "Unsupported CPU: $cpu" ;;
     esac
     platform=$os-$arch
-    asset=air-dao-$version-$platform.$suffix
+    asset=air-dao-$version-$platform-r2.$suffix
     case "$platform" in
-        linux-x86_64) expected=fa670ac7f5fd9d36eb9857fedaed8d3a6ba1efa968a1fc8787349f0db139ad76 ;;
-        linux-aarch64) expected=5e3e229486c881b899d014ab395ec92fe9fed000a463ad4f6242138c576cef01 ;;
-        windows-x86_64) expected=038671bb20d092a287b67c50a9cd96143bd463a40d854a4cfa0d76ed76bc618c ;;
-        windows-aarch64) expected=59e700fe816ec46084c14aead91ec21b0d8d5a3eab7f12f415af8429153c23cf ;;
-        macos-x86_64) expected=d7f53eb4217e444025a1f980c5253709d292af7a5dfd4c1b30d6c19f844a687a ;;
-        macos-aarch64) expected=61867fd832163a5413e3d35a56da81e9c9068bae9740a6877a7242b98be00aa3 ;;
+        linux-x86_64) expected=80dfac7ed8364e4fab7bc5e8defc449d3c1b57ff6f1a6ebf0f5c9c46b54a07df ;;
+        linux-aarch64) expected=528ba492510e78a86c91df1eedfc34318ee266641910e174508e1b22df4d7685 ;;
+        windows-x86_64) expected=36aff3daad72a2be515566d846a944b7333d7cefe70038a5d181103f71402fad ;;
+        windows-aarch64) expected=c48fd9406a9b7c3b32009e0a19c1fb9582ffc557dd8f5cda729ad322574b1063 ;;
+        macos-x86_64) expected=196a5b684618a6b3b0e27bca0b292619264a9e2ee63c837e3644b609d44aae3b ;;
+        macos-aarch64) expected=dc37a08f5f03b88c8690abe25000b7b87b28a4062ce8b98858fb6c1efdcf6c11 ;;
         *) fail "No archive for $platform" ;;
     esac
 
     base=$prefix/share/air-dao
-    dest=$base/$version-$platform
+    dest=$base/$version-$platform-r2
     bin=$prefix/bin/$exe
     mkdir -p "$base"
     work=$(mktemp -d "$base/.install.XXXXXXXX")
@@ -164,8 +164,8 @@ install_air_dao() (
     fi
     chmod 700 "$stage/$exe"
     info=$("$stage/$exe" --version)
-    first=$(printf '%s\n' "$info" | sed -n '1p')
-    [ "$first" = "air $version" ] || fail 'Unexpected executable version'
+    # A repacked 1.1.0 reports exactly one version line.
+    [ "$info" = "air $version" ] || fail 'Unexpected executable version'
 
     mkdir -p "$prefix/bin"
     lock=$dest.lock
