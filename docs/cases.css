@@ -13,7 +13,7 @@ header{border-bottom:1px solid var(--line)}
 .seal{display:grid;width:35px;height:35px;place-items:center;background:#b63c24;color:white;font:24px/1 "Kaiti SC","KaiTi",serif;border-radius:8px 5px 9px 5px}
 h1,h2,h3,p{margin:0}
 h1{margin:38px 0 8px;font-size:clamp(32px,4.4vw,56px);letter-spacing:-.05em;line-height:1.22}
-h1 span,.label,strong{color:var(--jade)}
+h1 span:last-child,.label,strong{color:var(--jade)}
 .intro,.note,small,details,footer{color:var(--muted)}
 .choices{margin:23px 0 17px;border-bottom:1px solid var(--line);gap:30px;font-weight:600}
 .choices a{padding:7px 0 10px;border-bottom:3px solid transparent}
@@ -68,3 +68,15 @@ footer{flex-wrap:wrap;border-top:1px solid var(--line)}
 header nav .start{padding:8px 14px;background:var(--jade);color:white;border-radius:8px;font-weight:600}
 header nav .start:hover{background:#104e43;text-decoration:none}
 @media(max-width:760px){header .wide{display:none}header nav .start{padding:7px 10px}}
+#language{margin:0;border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 9px;border-radius:7px;font-size:13px}
+#language:hover{background:#e2eee1}
+html:lang(en) .bars div{grid-template-columns:4.8em 1fr auto}
+html:lang(en) .choices{font-size:clamp(13px,3.4vw,16px)}
+html:lang(en) footer nav{flex-wrap:wrap}
+html:lang(en) .time{flex-wrap:wrap}
+@media(max-width:380px){
+  header,header nav{gap:7px}
+  #language{padding:4px 6px}
+  html:lang(en) .choices{font-size:12px}
+  html:lang(en) table{font-size:13px}
+}

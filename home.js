@@ -130,6 +130,9 @@ async function suggestPlatform() {
   showPlatform();
 }
 function render() {
+  for (const link of document.querySelectorAll('a[href^="/docs/"]')) {
+    if (link.pathname === "/docs/") link.setAttribute('href', link.pathname + (english ? '?lang=en' : '') + link.hash);
+  }
   document.documentElement.lang=t('zh-CN','en');
   for(const [node,zh] of translated) node.textContent=t(zh,node.dataset.en);
   get('language').textContent=t('EN','中文');
@@ -150,6 +153,10 @@ get('language').onclick = () => {
   else url.searchParams.delete('lang');
   history.replaceState(null,'',url);
 };
+window.addEventListener("popstate", () => {
+  const en = new URLSearchParams(location.search).get("lang") === "en";
+  if (en !== english) { english = en; render(); }
+});
 render();
 for(const id of ['clients','language','assist','checks','batches','cutoffs'])get(id).hidden=false;
 suggestPlatform();
