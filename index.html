@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="description" content="AIR Dao 是为 AI 设计的本地中间语言。把核对数据、查找源码、预览补丁的步骤保存为可验证的 .air 配方，让下一个会话或模型直接复用。">
 <title>AIR Dao 1.1.0 · Taihao × Codex</title>
 <style>
 *{box-sizing:border-box}
@@ -42,8 +43,23 @@ h1 span{color:var(--jade)}
 .install .note{max-width:100%}
 .install .links{display:flex;flex-wrap:wrap;gap:10px 23px;margin-top:12px;font-size:15px;font-weight:600;color:var(--jade)}
 .primary:hover{background:#104e43;text-decoration:none}
+.benefits{padding:44px 0 50px;border-top:1px solid var(--line)}
+.benefits .row{align-items:center}
+.benefits .row span{font-size:14px;color:var(--muted)}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}
+.reasons svg{width:40px;height:40px;display:block;color:var(--jade);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.reasons circle{fill:#bc432b;stroke:none}
+.reasons h3{font-size:21px;margin:12px 0 6px}
+.reasons p{color:var(--muted);text-wrap:pretty}
+.reasons code{font:15px var(--mono);color:var(--jade)}
 .demo{border-radius:20px;background:#0e302c;color:#fcfcf3;display:grid;grid-template-columns:37% 63%;padding:44px 48px;align-items:center}
 .demo p{color:#bccdc4;max-width:290px;margin:12px 18px 0 0}
+.cutoffs:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cutoffs span{width:100%;font-size:14px;color:#bccdc4}
+.cutoffs button{font:15px var(--mono);padding:9px 12px;border-radius:8px;border:1px solid #618477}
+.cutoffs button[aria-pressed=true]{color:#092421;background:#bde7c9;border-color:#bde7c9}
+.demo .result{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.result span{font:14px/1.5 system-ui,sans-serif;color:#bccdc4}
 h2{font-size:30px;line-height:1.35;letter-spacing:-.04em}
 .terminal{min-width:0;border-radius:11px;background:#092421;border:1px solid #31524a}
 .bar{padding:12px 20px;color:#bbe9cb;border-bottom:1px solid #31524a;font-family:var(--mono)}
@@ -68,22 +84,27 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
  .systems{grid-template-columns:1fr}.system{padding:18px 22px}
 }
 @media(max-width:720px){
- header{height:72px}nav{gap:14px}nav a:nth-child(2){display:none}
+ header{height:72px}nav{gap:14px}nav .secondary{display:none}
  .hero{padding:44px 0 0}.art{position:relative;display:block;right:0;width:100%;height:240px;margin:10px 0}
  .intro{width:auto;font-size:16px}h1{font-size:clamp(36px,10vw,54px)}
  .install{width:100%}.snippet{align-items:stretch;flex-direction:column}.snippet pre{font-size:13px}.demo{padding:24px 18px}h2{font-size:25px}
  .bar,pre{font-size:13px;padding:12px}.output{margin:0 12px}#download{padding:46px 0}
+ .benefits{padding:30px 0 36px}.reasons{grid-template-columns:1fr;gap:24px;margin-top:26px}
+ .reasons article{display:grid;grid-template-columns:36px 1fr;gap:4px 14px}
+ .reasons svg{width:34px;height:34px;grid-row:span 2}.reasons h3{margin:0;font-size:19px}
+ .reasons p{font-size:15px}.cutoffs:not([hidden]){margin:0 0 18px}
 }
+@media(max-width:380px){nav{gap:10px;font-size:13px}header{gap:8px}.brand{font-size:19px;gap:7px}.seal{width:30px;height:30px}}
 </style>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
-<nav><a href="#install">一键安装</a><a href="#download">手动下载</a><a href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav><a href="#install">一键安装</a><a href="#why">为什么用 AIR</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
 <div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0</div>
 <h1>这次的探索，<br><span>下次直接用。</span></h1>
-<p class="intro">为 AI 设计的本地中间语言。查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。</p>
+<p class="intro">为 AI 设计的本地中间语言。查源码、核对数据、预览补丁。把做对的步骤存成一份 .air 配方，换个模型也能接着用。</p>
 <div class="install" id="install">
 <div class="row"><h2>一键安装正式版</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
@@ -121,11 +142,37 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <text x="300" y="278" font-size="105" font-family="Georgia,serif" font-style="italic" fill="#103e35" text-anchor="middle">Dao</text>
 </svg>
 </section>
+<section class="benefits" id="why" aria-labelledby="why-title">
+<div class="row"><h2 id="why-title">为什么用 AIR？</h2><span>下载约 2.2–3.0 MiB · 单文件运行 · 原生 MCP</span></div>
+<div class="reasons">
+<article>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h25v19H5zM10 14h13M10 20h7M11 32h24V16"/><circle cx="25" cy="20" r="3"/></svg>
+<h3>追问时，复用上一步的结果</h3>
+<p>找出调用某个接口的文件，再查其中哪些写了日志。AIR 在本地会话里保留命中结果，AI 用一个名字就能继续筛选，无需把整批源码发回对话。</p>
+</article>
+<article>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h8c7 0 5 16 13 16h8M5 24h8c6 0 6-16 13-16h4M8 32h26" stroke-dasharray="2 5" opacity=".5"/><path d="M5 8h8c7 0 5 16 13 16h8m-6-6 6 6-6 6"/><circle cx="6" cy="8" r="3"/></svg>
+<h3>留下做法，省去试错</h3>
+<p>开启历史记录后，选定最终结果，<code>freeze</code> 会沿着依赖找回必要步骤，跳过无关尝试。把文件和阈值设为参数，下次换数据就能跑。</p>
+</article>
+<article>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h18l7 7v23H7zM24 5v9h8M13 22l5 5 9-10"/><circle cx="14" cy="12" r="3"/></svg>
+<h3>换个模型，也能核对再用</h3>
+<p>在 Linux 或 macOS 上，新会话能按用途查找私库配方，核对通过的样本测试，再照着示例换参。配方改动后需重新验证。</p>
+</article>
+</div>
+</section>
 <section class="demo" id="example">
-<div><h2>第一份配方</h2><p>在程序所在目录运行这条命令。它会核对两份示例数据，筛选差额至少为 19.50 的订单，再把差额相加。</p></div>
-<div class="terminal"><div class="bar">examples/orders.air<button type="button" id="copy" aria-live="polite" hidden>复制命令</button></div>
+<div><h2>同一份配方，换个阈值</h2><p>订单 D 恰好少付了 19.50。<span id="adjust" hidden>把阈值调到 20.00，看看合计少了多少。</span>在程序所在目录运行命令即可复现合计。一键安装时，安装器会显示程序路径。</p>
+<div class="cutoffs" id="cutoffs" role="group" aria-label="选择最低差额" hidden>
+<span>差额至少为</span>
+<button type="button" aria-pressed="true" data-amount="19.50" data-sum="139.5" data-ids="A、B、D">19.50</button>
+<button type="button" aria-pressed="false" data-amount="20.00" data-sum="120" data-ids="A、B">20.00</button>
+<button type="button" aria-pressed="false" data-amount="50.00" data-sum="100" data-ids="B">50.00</button>
+</div></div>
+<div class="terminal"><div class="bar">base:reconcile<button type="button" id="copy" aria-live="polite" hidden>复制命令</button></div>
 <pre id="command">./air-dao --ir examples/orders.air</pre>
-<div class="output">→ 139.5</div></div>
+<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">达标订单 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
 </section>
 <section id="download">
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
@@ -146,7 +193,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">查看平台验证范围</a></p>
 </section>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE">© 2026 · 保留所有权利</a></footer>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE">© 2026 · 保留所有权利</a></footer>
 <script>
 const get = id => document.getElementById(id);
 function enableCopy(button, field) {
@@ -162,14 +209,27 @@ function enableCopy(button, field) {
     }
   };
 }
-if (navigator.platform.startsWith('Win')) get('command').textContent = './air-dao.exe --ir examples/orders.air';
+const binary = navigator.platform.startsWith('Win') ? './air-dao.exe' : './air-dao';
+const options = get('cutoffs').querySelectorAll('button');
+function showResult(choice) {
+  for (const button of options) button.setAttribute('aria-pressed', String(button === choice));
+  const {amount, ids, sum} = choice.dataset;
+  get('command').textContent = binary + " -e 'call @m @x @d @s base:reconcile examples/due.csv examples/paid.csv " + amount + "\nemit @s'";
+  get('orders').textContent = '达标订单 ' + ids;
+  get('sum').textContent = '合计 ' + sum;
+  get('copy').textContent = '复制命令';
+}
+for (const button of options) button.onclick = () => showResult(button);
+showResult(options[0]);
+get('adjust').hidden = false;
+get('cutoffs').hidden = false;
 const install = get('quick').textContent;
 function chooseClient() {
   const client = get('clients').querySelector(':checked').value;
   get('quick').textContent = install + (client ? ' -s -- ' + client : '');
   get('mode').textContent = client
     ? '需已安装 ' + client + (client !== 'codex' ? ' 和 Node.js' : '') + '。安装后注册到用户级 MCP，保留同名配置，不授权文件。重启客户端后使用。'
-    : '仅安装程序。选择已安装的客户端，可同时配置 MCP。免登录，无需 sudo。';
+    : '免登录，无需 sudo、Python 或 Rust。Windows 请用 Git Bash。选择客户端可同时配置 MCP。';
   get('install-copy').textContent = '复制安装命令';
 }
 get('clients').hidden = false;
