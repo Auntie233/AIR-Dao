@@ -1,146 +1,33 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="description" content="AIR Dao 是为 AI 设计的本地中间语言。把核对数据、查找源码、预览补丁的步骤保存为可验证的 .air 配方，让下一个会话或模型直接复用。">
+<meta name="description" content="让 AI 用 AIR 核对订单、查代码、预览修改，把做对的步骤保存下来。下次换数据、换模型，照样能用。适用于 Codex、Claude Code 和 Gemini CLI。">
 <title>AIR Dao 1.1.0 · Taihao × Codex</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#102e29;--jade:#006956;--paper:#f7f7ef;--line:#cdd7ca;--muted:#50675f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
-a{color:inherit;text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:5px}
-a:focus-visible,button:focus-visible{outline:3px solid #e37a4b;outline-offset:5px}
-main,header,footer{width:min(1140px,89%);margin:auto}
-header,footer,nav,.brand,.row,.bar{display:flex;align-items:center;gap:24px}
-header,footer,.row,.bar{justify-content:space-between}
-header{height:84px;border-bottom:1px solid var(--line)}
-nav,footer,.bar{font-size:14px}
-.brand{gap:11px;font:650 22px system-ui;letter-spacing:-.7px}
-.seal{display:grid;width:35px;height:35px;place-items:center;background:#b63c24;color:white;font:24px/1 "Kaiti SC","KaiTi",serif;border-radius:8px 5px 9px 5px}
-.hero{position:relative;isolation:isolate;padding:52px 0}
-.art{position:absolute;z-index:-1;right:-4%;top:0;width:47%;height:100%;overflow:visible}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(48px,5.35vw,79px);font-weight:650;letter-spacing:-.05em;line-height:1.21;margin:24px 0}
-h1 span{color:var(--jade)}
-.kicker{display:flex;align-items:center;gap:10px;color:var(--jade);font:600 13px var(--mono);letter-spacing:.08em}
-.kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.intro{width:55%;max-width:560px;color:var(--muted);font-size:18px}
-.install{width:57%;max-width:630px;margin-top:30px;scroll-margin:24px}
-.install .row{align-items:center;gap:10px}
-.install h2{font-size:21px}
-.clients:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.clients label{position:relative;cursor:pointer;flex:auto}
-.clients input{position:absolute;opacity:0}
-.clients span{display:block;text-align:center;padding:6px 8px;background:#e8ede4;color:var(--ink);border-radius:7px;font-size:14px;font-weight:600}
-.clients input:checked+span{background:var(--ink);color:white}
-.clients input:focus-visible+span{outline:3px solid #e37a4b;outline-offset:2px}
-@media(max-width:490px){.clients label{flex:1 1 42%}}
-.snippet{display:flex;align-items:center;gap:12px;margin:12px 0;padding:16px 18px;background:white;border-radius:12px;border:1px solid #c6d7cb;box-shadow:0 5px 14px #19362809}
-.snippet pre{color:var(--ink);font-size:14px;line-height:1.6;flex:1;padding:0;min-width:0;user-select:all}
-.primary{color:#fff;background:var(--jade);border-radius:8px;padding:11px 15px;font-weight:600;font-size:14px}
-.install .note{max-width:100%}
-.install .links{display:flex;flex-wrap:wrap;gap:10px 23px;margin-top:12px;font-size:15px;font-weight:600;color:var(--jade)}
-.primary:hover{background:#104e43;text-decoration:none}
-.benefits{padding:44px 0 50px;border-top:1px solid var(--line)}
-.benefits .row{align-items:center}
-.benefits .row span{font-size:14px;color:var(--muted)}
-.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px}
-.reasons svg{width:40px;height:40px;display:block;color:var(--jade);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.reasons circle{fill:#bc432b;stroke:none}
-.reasons h3{font-size:21px;margin:12px 0 6px}
-.reasons p{color:var(--muted);text-wrap:pretty}
-.reasons code{font:15px var(--mono);color:var(--jade)}
-.demo{border-radius:20px;background:#0e302c;color:#fcfcf3;display:grid;grid-template-columns:37% 63%;padding:44px 48px;align-items:center}
-.demo p{color:#bccdc4;max-width:290px;margin:12px 18px 0 0}
-.cutoffs:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.cutoffs span{width:100%;font-size:14px;color:#bccdc4}
-.cutoffs button{font:15px var(--mono);padding:9px 12px;border-radius:8px;border:1px solid #618477}
-.cutoffs button[aria-pressed=true]{color:#092421;background:#bde7c9;border-color:#bde7c9}
-.demo .result{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
-.result span{font:14px/1.5 system-ui,sans-serif;color:#bccdc4}
-h2{font-size:30px;line-height:1.35;letter-spacing:-.04em}
-.terminal{min-width:0;border-radius:11px;background:#092421;border:1px solid #31524a}
-.bar{padding:12px 20px;color:#bbe9cb;border-bottom:1px solid #31524a;font-family:var(--mono)}
-button{font:inherit;border:0;cursor:pointer;background:none;color:inherit;padding:4px 0}
-button:hover{color:#fff}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 var(--mono);margin:0;padding:20px;color:#ecf8ee}
-.output{margin:0 20px;padding:14px 0 18px;border-top:1px solid #31524a;color:#ade9b9;font:15px var(--mono)}
-#download{padding:69px 0}
-.row{align-items:baseline;flex-wrap:wrap;gap:12px}
-.row a,.system a{color:var(--jade);font-weight:600}
-.systems{margin:26px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.system{padding:24px;border:1px solid var(--line);border-radius:13px}
-.system h3{font-size:21px}
-.system p{color:var(--muted);font-size:14px;margin:4px 0 17px}
-.system a{display:inline-block;margin-right:20px;padding:6px 0}
-.note{color:var(--muted);font-size:14px}
-.note a{text-decoration:underline}
-footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
-@media(max-width:940px){
- .hero{padding:56px 0}.intro{width:58%}.art{width:46%;right:-3%}
- .demo{display:block;padding:30px}.demo p{max-width:none;margin:10px 0 20px}
- .systems{grid-template-columns:1fr}.system{padding:18px 22px}
-}
-@media(max-width:720px){
- header{height:72px}
- .hero{padding:44px 0 0}.art{position:relative;display:block;right:0;width:100%;height:240px;margin:10px 0}
- .intro{width:auto;font-size:16px}h1{font-size:clamp(36px,10vw,54px)}
- .install{width:100%}.snippet{align-items:stretch;flex-direction:column}.snippet pre{font-size:13px}.demo{padding:24px 18px}h2{font-size:25px}
- .bar,pre{font-size:13px;padding:12px}.output{margin:0 12px}#download{padding:46px 0}
- .benefits{padding:30px 0 36px}.reasons{grid-template-columns:1fr;gap:24px;margin-top:26px}
- .reasons article{display:grid;grid-template-columns:36px 1fr;gap:4px 14px}
- .reasons svg{width:34px;height:34px;grid-row:span 2}.reasons h3{margin:0;font-size:19px}
- .reasons article>a{grid-column:2;margin-top:3px}.reasons p{font-size:15px}.cutoffs:not([hidden]){margin:0 0 18px}
-}
-@media(max-width:380px){nav{gap:10px;font-size:13px}header{gap:8px}.brand{font-size:19px;gap:7px}.seal{width:30px;height:30px}}
-nav{white-space:nowrap}
-nav .primary{padding:8px 16px}
-.metrics{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:48px 0;border-bottom:1px solid var(--line)}
-.metrics h2{margin:12px 0}.metrics p{color:var(--muted)}
-.metrics a,.reasons a{color:var(--jade);display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
-.demo a{color:#bde7c9;font-size:14px;text-decoration:underline;text-underline-offset:4px}
-#command{font-family:inherit}
-.chart{min-width:0;font-size:15px}
-.chart table{width:100%;border-collapse:collapse;text-align:right}
-.chart th,.chart td{padding:10px 6px;border-bottom:1px solid var(--line);font-weight:500}
-.chart th:first-child{text-align:left}
-.chart small{display:block;font-size:13px;color:var(--muted)}
-.chart thead th,.chart strong{color:var(--jade);font-weight:700}
-.chart td{font:15px var(--mono);white-space:nowrap}
-.chart .note{margin-top:12px}
-@media(max-width:850px){nav{gap:14px}.metrics{display:block;padding:36px 0}.chart{margin-top:18px}}
-@media(max-width:550px){nav .secondary{display:none}nav .primary{padding:8px 13px}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}}
-</style>
+<link rel="stylesheet" href="/home.css">
+<script defer src="/home.js"></script>
+</head>
+<body>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
 <nav aria-label="主导航">
-<a class="secondary" href="#why">产品优势</a>
-<a href="/docs/">案例</a>
-<a class="secondary" href="#performance">性能实测</a>
-<a class="primary" href="#install">一键安装</a>
+<a class="secondary" href="#why" data-en="Why AIR">产品优势</a>
+<a href="/docs/" data-en="Cases">案例</a>
+<a class="secondary" href="#performance" data-en="Speed">性能实测</a>
+<button type="button" id="language" hidden lang="en">EN</button>
+<a class="primary" href="#install" data-en="Install">一键安装</a>
 </nav>
 </header>
 <main>
 <section class="hero">
-<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0</div>
-<h1>这次的探索，<br><span>下次直接用。</span></h1>
-<p class="intro">AIR Dao 是给 AI 用的本地语言。你说想查什么，AI 用 AIR 查代码、查慢请求、找漏款。把做对的步骤存下来，下次换数据、换模型，也能照着跑。</p>
-<div class="install" id="install">
-<div class="row"><h2>一键安装正式版</h2>
-<a href="/install.sh" download class="note">下载脚本 ↓</a></div>
-<div class="clients" id="clients" role="radiogroup" aria-label="选择安装方式" hidden>
-<label><input type="radio" name="client" value="" checked><span>仅安装 AIR</span></label>
-<label><input type="radio" name="client" value="codex"><span>Codex</span></label>
-<label><input type="radio" name="client" value="claude"><span>Claude Code</span></label>
-<label><input type="radio" name="client" value="gemini"><span>Gemini CLI</span></label>
+<div class="headline">
+<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0 <span data-en="Local tools for AI">给 AI 用的本地工具</span></div>
+<h1><span data-en="Solve it once.">这次的探索，</span><br><em data-en="Use it again.">下次直接用。</em></h1>
+<p class="intro" data-en="Let your AI check orders, trace code and save what worked. Give the recipe to another AI and run it on new data.">让 AI 对账、查代码，把做对的步骤存成配方。下次换一批数据，甚至换一个 AI，也能接着用。</p>
+<p class="promise" data-en="Just ask in your own words. Your AI writes AIR.">你只管提需求，无需学习 AIR。</p>
 </div>
-<div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
-<button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
-<p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
-<div class="links"><a href="#example">试试订单对账 →</a><a href="/docs/#slow">查慢接口</a><a href="/docs/#sales">试跑一万行订单</a><a href="#download">手动下载 ↓</a></div>
-</div>
+<a class="ring" href="#why" aria-label="看看 AI 如何接力">
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
 <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".8">
@@ -163,121 +50,140 @@ nav .primary{padding:8px 16px}
 <circle cx="462" cy="85" r="12" fill="#c0462b"/>
 <text x="300" y="278" font-size="105" font-family="Georgia,serif" font-style="italic" fill="#103e35" text-anchor="middle">Dao</text>
 </svg>
-</section>
-<section class="benefits" id="why" aria-labelledby="why-title">
-<div class="row"><h2 id="why-title">为什么用 AIR？</h2><span>下载约 2.2–3.0 MiB · 单文件运行 · 原生 MCP</span></div>
-<div class="reasons">
-<article>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h25v19H5zM10 14h13M10 20h7M11 32h24V16"/><circle cx="25" cy="20" r="3"/></svg>
-<h3>追问时，复用上一步的结果</h3>
-<p>让 AI 找出耗时达到一秒的请求，再问“超过两秒的呢？”它可以在刚才的结果里接着查，不用重发整份日志。</p><a href="/docs/#slow">看 AI 怎么排查卡顿 →</a>
-</article>
-<article>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h8c7 0 5 16 13 16h8M5 24h8c6 0 6-16 13-16h4M8 32h26" stroke-dasharray="2 5" opacity=".5"/><path d="M5 8h8c7 0 5 16 13 16h8m-6-6 6 6-6 6"/><circle cx="6" cy="8" r="3"/></svg>
-<h3>留下做法，省去试错</h3>
-<p>今天让 AI 对账，试了几种算法才算对。让它把验证过的步骤保存成配方，明天换两张表就能再用，走过的弯路可以跳过。</p><a href="/docs/#orders">试着找出漏款 →</a>
-</article>
-<article>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h18l7 7v23H7zM24 5v9h8M13 22l5 5 9-10"/><circle cx="14" cy="12" r="3"/></svg>
-<h3>换个模型，也能核对再用</h3>
-<p>把配方和测试样本留给团队。下一个 AI 能查看它通过了哪些测试，确认口径再使用。改过的配方需要重新验证。私有配方库支持 Linux 和 macOS。</p>
-</article>
+<span data-en="Watch a recipe change hands ↓">看看 AI 如何接力 ↓</span></a>
+<div class="facts">
+<a href="#performance"><b>5.42 <small>ms</small></b><span data-en="10,000 rows grouped">万行订单汇总</span></a>
+<a href="#performance"><b>84%</b><span data-en="Less time vs Python¹">比 Python 省时¹</span></a>
+<a href="#download"><b>≈ 3 <small>MiB</small></b><span data-en="Download size">发行包大小</span></a>
+<a href="#download"><b>6</b><span data-en="Desktop builds">桌面发行包</span></a>
+</div>
+<a class="basis" href="#performance" data-en="¹ Local file to result, including startup. Tool time only. See test →">¹ 同一份本地文件，含启动和读取。仅计工具耗时。查看实测 →</a>
+<div class="install" id="install">
+<div class="row"><h2 data-en="Choose your AI">选择你的 AI</h2><button class="outline" id="assist" hidden data-en="Ask AI to install">让 AI 帮我安装</button></div>
+<div id="clients" hidden>
+<label><input type="radio" name="client" value="codex"><span>Codex</span></label>
+<label><input type="radio" name="client" value="claude"><span>Claude Code</span></label>
+<label><input type="radio" name="client" value="gemini"><span>Gemini CLI</span></label>
+<label><input type="radio" name="client" value="" checked><span data-en="Other / CLI">其他 / 仅安装</span></label>
+</div>
+<div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
+<button type="button" id="install-copy" class="primary" data-copy="quick" data-en="Copy command" hidden>复制安装命令</button></div>
+<p class="note" id="mode" aria-live="polite">Linux、WSL2、macOS 或 Windows Git Bash。此命令只安装 AIR。</p>
+<div class="actions"><a href="#download" data-en="Manual download ↓">手动下载 ↓</a><a href="/install.sh" download data-en="Download script ↓">下载脚本 ↓</a></div>
 </div>
 </section>
-<section class="demo" id="example">
-<div><h2>今天少收了多少钱？</h2><p>把这道题发给已接入 AIR 的 AI，数据都在里面。<span id="adjust" hidden>换个金额，看看答案怎么变。</span></p><p><a href="/docs/#orders">看 19.50 元这题的答案和耗时 →</a></p>
-<div class="cutoffs" id="cutoffs" role="group" aria-label="选择最低差额" hidden>
-<span>差额至少为</span>
-<button type="button" aria-pressed="true" data-amount="19.50" data-sum="139.50" data-ids="A、B、D">19.50</button>
-<button type="button" aria-pressed="false" data-amount="20.00" data-sum="120" data-ids="A、B">20.00</button>
-<button type="button" aria-pressed="false" data-amount="50.00" data-sum="100" data-ids="B">50.00</button>
-</div></div>
-<div class="terminal"><div class="bar"><span id="caption">发给 AI · 订单核对</span><button type="button" id="copy" aria-live="polite" hidden>复制任务</button></div>
-<pre id="command">用 AIR 帮我对账，金额单位是元。
-应收　A 80，B 120，C 90，D 39.50，E 39.49
-实收　A 60，B 20，D 20，E 20，F 30
-哪笔没到账？哪笔收款找不到订单？能对上的订单里，少付至少 19.50 元的有哪几笔，一共差多少？</pre>
-<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">C 未到账，F 无订单 · 少付至少 19.50 元的有 A、B、D</span><strong id="sum">合计差 139.50 元</strong></div></div>
+<dialog id="setup" aria-labelledby="setup-title">
+<form method="dialog"><button class="outline" data-en="Close" autofocus>关闭</button></form>
+<h2 id="setup-title" data-en="Send this to your AI">复制给你的 AI</h2>
+<p id="instructions"></p>
+<button class="primary" data-copy="instructions" data-en="Copy request" hidden>复制安装请求</button>
+</dialog>
+<section id="why">
+<div class="kicker" data-en="RECIPE REPLAY">配方接力</div>
+<h2 data-en="New chat. New AI. Same rules.">换个 AI，昨天的做法还能用。</h2>
+<p class="lede" data-en="Save the steps you verified as a local .air file. Give a new chat access to the recipe and fresh orders without sharing the old conversation.">把核对过的步骤存成一个本地 .air 文件。新对话只要能读取这份配方和新订单，就能按原来的规则重算，无需翻聊天记录。</p>
+<div class="replay" id="example">
+<div class="controls">
+<h3 data-en="Try the handoff">试试换人接手</h3>
+<div id="batches" hidden>
+<button data-day="1" aria-pressed="true"><span data-en="Day 1 · Create">第一天 · 创建</span><b>Codex</b></button>
+<button data-day="2" aria-pressed="false"><span data-en="Day 2 · Reuse">第二天 · 复用</span><b>Gemini CLI</b></button>
+<button data-day="3" aria-pressed="false"><span data-en="Day 3 · Reuse">第三天 · 复用</span><b>Claude Code</b></button>
+</div>
+<div id="cutoffs" hidden>
+<span data-en="Minimum shortfall (CNY)">少付至少（元）</span>
+<button aria-pressed="true" data-amount="19.50">19.50</button>
+<button aria-pressed="false" data-amount="20.00">20.00</button>
+<button aria-pressed="false" data-amount="50.00">50.00</button>
+</div>
+</div>
+<div class="conversation">
+<div class="who" data-en="You">你</div>
+<p id="question">帮我查清漏付、多出的付款和少付至少 19.50 元的订单。把核对方法存下来。</p>
+<div aria-live="polite" aria-atomic="true">
+<div class="who" id="actor">Codex</div>
+<h3 id="sum">3 笔达到门槛，合计差 139.50 元</h3>
+<p id="orders">A、B、D 达到门槛。C 未到账，F 找不到订单。</p>
+<div class="receipt"><span id="status">已提取对账配方</span><a href="/docs/demo/reconcile.air" download>reconcile.air ↓</a></div>
+</div>
+<div class="files"><a id="due" href="/docs/demo/day1-orders.csv" download data-en="Orders ↓">应收表 ↓</a><a id="paid" href="/docs/demo/day1-paid.csv" download data-en="Payments ↓">实收表 ↓</a></div>
+</div>
+</div>
+<div class="fine"><p class="note" data-en="Illustrative chat. These are recorded AIR 1.1.0 results from separate sessions using the same recipe. No live model runs here.">对话为情景演示。结果来自 AIR 1.1.0 在独立会话中重放同一配方的实测，网页不调用模型。</p><button id="copy" class="outline" hidden data-copy="command" data-en="Copy replay request">复制给 AI 复跑</button></div>
+<p id="command" hidden></p>
+<noscript><a href="/docs/#orders">试试对账案例 →</a></noscript>
 </section>
-<section class="metrics" id="performance" aria-labelledby="perf-title">
+<section id="work">
+<div class="kicker" data-en="DEVELOPMENT">开发现场</div>
+<h2 data-en="Shipping a new version? Ask your AI.">准备发版？把检查交给 AI。</h2>
+<p class="lede" data-en="Choose a check. The sample project is included in the request. Your AI needs a local terminal with AIR installed.">选一项检查，复制给能在本地运行 AIR 的 AI。问题里自带模拟项目，无需提供自己的代码。</p>
+<div class="tasks">
+<div id="checks" hidden>
+<button data-task="0" aria-pressed="true" data-en="Find the old API">找旧接口</button>
+<button data-task="1" aria-pressed="false" data-en="Compare fields">核对前后端字段</button>
+<button data-task="2" aria-pressed="false" data-en="Preview a version bump">预览版本更新</button>
+</div>
+<p id="challenge">哪些文件还在引用旧版购物车接口？</p>
+<details><summary data-en="View the sample project">查看模拟项目</summary><pre id="samples">[web.txt]
+version=1.3
+GET /v1/cart
+id,total,phone
+
+[api.txt]
+version=1.3
+GET /v2/cart
+id,total,mobile
+
+[test.txt]
+version=1.4
+GET /v1/cart</pre></details>
+<p id="job" hidden></p>
+<p id="expected">web.txt 和 test.txt 的第 2 行都引用了旧接口。</p>
+<button class="primary" hidden data-copy="job" data-en="Copy task and files">复制问题和样例</button>
+</div>
+<div class="links"><a href="/docs/#slow" data-en="Check slow requests →">查慢接口 →</a><a href="/docs/#orders" data-en="Find missing payments →">查漏款 →</a><a href="/docs/#sales" data-en="Try 10,000 rows →">试跑一万行订单 →</a></div>
+</section>
+<section class="metrics" id="performance">
 <div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
-<h2 id="perf-title">一万行订单，5.42 毫秒汇总。</h2>
-<p>让 AI 算出每款商品卖了多少件、卖了多少钱。用同一份模拟订单，AIR 和 Python 的 100 行结果完全一致。第一次从文件开始，AIR 用时少了约 84%。</p>
-<a href="/docs/benchmarks/">查看正式版对照实测 →</a></div>
+<h2 data-en="10,000 order rows in 5.42 ms.">一万行订单，5.42 毫秒汇总。</h2>
+<p data-en="The same file, all 100 products checked. AIR and the Python standard library returned identical counts, quantities and sales totals. Starting from a file, AIR took about 84% less time.">同一份模拟订单，逐一核对 100 款商品的笔数、件数和销售额。AIR 与 Python 标准库的结果完全一致。从文件开始，AIR 用时少了约 84%。</p>
+<a href="/docs/benchmarks/" data-en="See the benchmark (中文) →">查看正式版对照实测 →</a></div>
 <div class="chart">
-<table aria-label="一万行 CSV 分组耗时">
-<thead><tr><th>数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
+<table><thead><tr><th data-en="Start">数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
 <tbody>
-<tr><th>从文件开始<small>新进程，含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
-<tr><th>双方都已加载<small>常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
+<tr><th><span data-en="Local CSV">从文件开始</span><small data-en="Includes startup and reading">含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
+<tr><th><span data-en="Both loaded">双方都已加载</span><small data-en="Recompute in memory">常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
 </tbody></table>
-<p class="note">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
-<a href="/docs/#sales">把这份订单发给你的 AI 试试 →</a>
+<p class="note" data-en="WSL2 · Median of five round medians, 40 runs each. Tool time only.">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
+<a href="/docs/#sales" data-en="Try the same data (中文) →">把这份订单发给你的 AI 试试 →</a>
 </div></section>
+<section id="privacy">
+<h2 data-en="Your recipes stay with you.">做法留在你手里。</h2>
+<div class="trust">
+<div><h3 data-en="Runs locally">本地运行</h3><p data-en="AIR runs offline. Your AI client may send prompts and results to its provider.">AIR 在本机处理数据，无需联网。发给 AI 的内容和返回结果仍受所用客户端的数据政策约束。</p></div>
+<div><h3 data-en="You choose the files">文件由你授权</h3><p data-en="The default AIR connection has no file access. Source edits are shown as patches for review.">默认接入的 AIR 服务无权读取你的项目。按需授权后，源码修改以补丁形式供你预览。</p></div>
+<div><h3 data-en="Save only what you choose">需要时再保存</h3><p data-en="Recording starts off. Enable it before exploring, then ask your AI to extract a recipe. Check file paths and values before sharing.">操作记录默认关闭。探索前让 AI 开启记录，验证后再提取配方。分享前检查文件路径和敏感内容。</p></div>
+</div>
+</section>
 <section id="download">
-<div class="row"><h2>选择你的平台</h2><a href="/INSTALL.md" download>下载安装说明 ↓</a></div>
+<div class="row"><h2 data-en="Download AIR Dao">选择你的平台</h2><a href="/INSTALL.md" download data-en="Setup guide (中文) ↓">下载安装说明 ↓</a></div>
+<p class="note" id="suggest" hidden></p>
 <div class="systems">
-<div class="system"><h3>Linux / WSL2</h3><p>静态 musl · tar.gz</p>
+<div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-linux-x86_64-r2.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-linux-aarch64-r2.tar.gz">ARM64 ↓</a>
 </div>
-<div class="system"><h3>macOS</h3><p>11.0+ 构建目标 · tar.gz</p>
+<div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-macos-x86_64-r2.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-macos-aarch64-r2.tar.gz">ARM64 ↓</a>
 </div>
-<div class="system"><h3>Windows</h3><p>原生前台 · zip</p>
+<div class="system"><h3>Windows</h3><p>zip</p>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-x86_64-r2.zip">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-aarch64-r2.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a>。发行包未签名或公证。<a href="/docs/reference.html#platforms">查看平台验证范围</a></p>
+<p class="note"><span data-en="Verify before extracting">解压前核对</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a> · <span data-en="Unsigned and not notarized.">发行包未签名或公证。</span> <a href="/docs/reference.html#platforms" data-en="Platform testing (中文)">查看平台验证范围</a></p>
 </section>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="/LICENSE" download>© 2026 · 保留所有权利</a></footer>
-<script>
-const get = id => document.getElementById(id);
-function enableCopy(button, field) {
-  if (!navigator.clipboard) return;
-  button.hidden = false;
-  button.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(field.textContent);
-      button.textContent = '已复制';
-    } catch {
-      window.getSelection().selectAllChildren(field);
-      button.textContent = '已选中，请手动复制';
-    }
-  };
-}
-const promptText = get('command').textContent;
-
-const options = get('cutoffs').querySelectorAll('button');
-function showResult(choice) {
-  for (const button of options) button.setAttribute('aria-pressed', String(button === choice));
-  const {amount, ids, sum} = choice.dataset;
-  get('command').textContent = promptText.replace('19.50 元', amount + ' 元');
-  get('orders').textContent = 'C 未到账，F 无订单 · 少付至少 ' + amount + ' 元的有 ' + ids;
-  get('sum').textContent = '合计差 ' + sum + ' 元';
-  get('copy').textContent = '复制任务';
-}
-for (const button of options) button.onclick = () => showResult(button);
-showResult(options[0]);
-get('adjust').hidden = false;
-get('cutoffs').hidden = false;
-const install = get('quick').textContent;
-function chooseClient() {
-  const client = get('clients').querySelector(':checked').value;
-  get('quick').textContent = install + (client ? ' -s -- ' + client : '');
-  get('mode').textContent = client
-    ? '需已安装 ' + client + (client !== 'codex' ? ' 和 Node.js' : '') + '。安装后注册到用户级 MCP，保留同名配置，不授权文件。重启客户端后使用。'
-    : '免登录，无需 sudo、Python 或 Rust。Windows 请用 Git Bash。选择客户端可同时配置 MCP。';
-  get('install-copy').textContent = '复制安装命令';
-}
-get('clients').hidden = false;
-get('clients').addEventListener('change', chooseClient);
-window.addEventListener('pageshow', chooseClient);
-chooseClient();
-enableCopy(get('install-copy'), get('quick'));
-enableCopy(get('copy'), get('command'));
-</script>
-</html>
+<footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="/docs/reference.html" data-en="Technical reference (中文)">技术参考</a><a href="/LICENSE" download data-en="© 2026 · All rights reserved">© 2026 · 保留所有权利</a></footer>
+</body></html>

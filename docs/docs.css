@@ -68,3 +68,6 @@ footer span{color:var(--muted)}
  details{padding:10px}.flow{gap:5px 9px;font-size:14px}
 }
 .runs td:first-child{width:12%}
+header nav .start{padding:8px 14px;background:var(--jade);color:white;border-radius:8px;font-weight:600}
+header nav .start:hover{background:#104e43;text-decoration:none}
+@media(max-width:740px){header .wide{display:none}header nav .start{padding:7px 10px}}

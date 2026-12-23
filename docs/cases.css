@@ -65,3 +65,6 @@ footer{flex-wrap:wrap;border-top:1px solid var(--line)}
   .ask .data,table{font-size:14px}
   .time strong{font-size:17px}
 }
+header nav .start{padding:8px 14px;background:var(--jade);color:white;border-radius:8px;font-weight:600}
+header nav .start:hover{background:#104e43;text-decoration:none}
+@media(max-width:760px){header .wide{display:none}header nav .start{padding:7px 10px}}
