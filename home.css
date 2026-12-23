@@ -98,7 +98,7 @@ summary{cursor:pointer;color:var(--muted);font-size:14px}
 .links{font-weight:600;color:var(--jade)}
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:24px}
 .trust p{color:var(--muted);margin-top:6px}
-#download{border:0}
+#preview{border:0;overflow-wrap:anywhere}
 .system.recommended{border-color:var(--jade);background:#ecf4e8}
 .system .suggested{background:var(--jade);color:white;border-radius:7px;padding:6px 12px}
 #suggest{margin-top:10px}
