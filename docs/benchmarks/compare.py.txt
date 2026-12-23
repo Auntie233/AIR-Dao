@@ -1,0 +1,115 @@
+"""Bash on Linux/WSL2: python3 compare.py /path/to/air-dao
+Only the standard library is needed. Creates isolated synthetic inputs.
+"""
+import csv
+import json
+import os
+from pathlib import Path
+import statistics
+import subprocess as sp
+import sys
+import tempfile
+import time
+
+AIR = str(Path(sys.argv[1]).resolve())
+QUERY = "group @g @t sku count as n sum units as qty sum cents as revenue\nview @g"
+PYTHON = '''import csv, json, sys
+from collections import defaultdict
+
+def read():
+    with open("sales.csv", encoding="utf-8", newline="") as f:
+        rows = csv.reader(f)
+        next(rows)
+        for sku, units, cents in rows:
+            yield sku, int(units), int(cents)
+
+def report(rows):
+    totals = defaultdict(lambda: [0, 0, 0])
+    for sku, units, cents in rows:
+        v = totals[sku]
+        v[0] += 1
+        v[1] += units
+        v[2] += cents
+    result = [dict(sku=k, n=n, qty=q, revenue=r)
+              for k, (n, q, r) in sorted(totals.items())]
+    return json.dumps(dict(columns=["sku","n","qty","revenue"],
+                           total=len(result), shown=len(result),
+                           truncated=False, next=None, rows=result),
+                      separators=(",", ":"))
+
+if len(sys.argv) == 1:
+    sys.stdout.write(report(read()))
+else:
+    data = list(read())
+    print("ready", flush=True)
+    for request in sys.stdin:
+        print(report(data), flush=True)
+'''
+commands = {"AIR": [AIR, "--ir", "sales.air"],
+            "Python": [sys.executable, "-S", "sales.py"]}
+tick = json.dumps(QUERY).encode() + b"\n"
+clock = time.perf_counter_ns
+
+def send(p, msg):
+    p.stdin.write(msg)
+    p.stdin.flush()
+    reply = p.stdout.readline()
+    if not reply.endswith(b"\n"):
+        raise ValueError("missing reply")
+    return reply[:-1]
+
+def timed(mode, ref):
+    samples = {name: [] for name in commands}
+    jobs = {}
+    try:
+        if mode == "session":
+            for name, cmd in (("AIR", [AIR, "--session"]),
+                              ("Python", commands["Python"] + ["worker"])):
+                jobs[name] = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE)
+            if not json.loads(send(jobs["AIR"], b"load @t sales.csv\n")).get("ok"):
+                raise ValueError("load failed")
+            if jobs["Python"].stdout.readline() != b"ready\n":
+                raise ValueError("worker failed")
+        for i in range(46):
+            for name in (list(commands) if i % 2 else list(reversed(commands))):
+                start = clock()
+                if mode == "session":
+                    out = send(jobs[name], tick)
+                else:
+                    out = sp.check_output(commands[name])
+                elapsed = (clock() - start) / 1e6
+                if out != ref:
+                    raise ValueError("different output")
+                if mode == "session" and name == "AIR":
+                    if not json.loads(send(jobs[name], b"drop @g\n")).get("ok"):
+                        raise ValueError("drop failed")
+                if i >= 6:
+                    samples[name].append(elapsed)
+    finally:
+        for p in jobs.values():
+            p.stdin.close()
+            if p.wait(timeout=10):
+                raise ValueError("worker failed")
+    return samples
+
+with tempfile.TemporaryDirectory() as folder:
+    os.chdir(folder)
+    Path("sales.py").write_text(PYTHON, encoding="utf-8")
+    Path("sales.air").write_text("load @t sales.csv\n" + QUERY + "\n")
+    with open("sales.csv", "w", encoding="utf-8") as f:
+        print("sku,units,cents", file=f)
+        for i in range(10000):
+            print(f"S{i%100:02},{i%7+1},{i%997+1}", file=f)
+    ref = sp.check_output(commands["AIR"])
+    expected = [dict(sku=f"S{k:02}", n=100,
+                     qty=sum(i % 7 + 1 for i in range(k, 10000, 100)),
+                     revenue=sum(i % 997 + 1 for i in range(k, 10000, 100)))
+                for k in range(100)]
+    if json.loads(ref)["rows"] != expected:
+        raise ValueError("wrong totals")
+    print("round,mode,tool,p50_ms,p95_ms")
+    for run in range(1, 6):
+        for mode in ("cli", "session"):
+            for name, samples in timed(mode, ref).items():
+                print(run, mode, name, statistics.median(samples),
+                      sorted(samples)[37], sep=",", flush=True)

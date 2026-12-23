@@ -99,25 +99,28 @@ nav .docs{color:var(--jade);font-weight:700}
 .metrics{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:48px 0;border-bottom:1px solid var(--line)}
 .metrics h2{margin:12px 0}.metrics p{color:var(--muted)}
 .metrics a,.reasons a{color:var(--jade);display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
-.chart{margin:0;min-width:0}
-.measure{display:grid;align-items:center;grid-template-columns:130px 1fr 86px;gap:14px;padding:10px 0;font-size:15px}
-.measure i{background:#dfe7db;border-radius:3px;overflow:hidden}
-.measure i:before{content:"";display:block;height:13px;width:var(--value);background:var(--jade);border-radius:3px}
-.measure:first-child i:before{background:#76948a}
-.measure strong{text-align:right;font:600 16px var(--mono)}
-.chart figcaption{margin-top:12px}
+.demo a,.alternate button{color:#bde7c9;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.alternate{padding:0 20px 12px}
+.chart{min-width:0;font-size:15px}
+.chart table{width:100%;border-collapse:collapse;text-align:right}
+.chart th,.chart td{padding:10px 6px;border-bottom:1px solid var(--line);font-weight:500}
+.chart th:first-child{text-align:left}
+.chart small{display:block;font-size:13px;color:var(--muted)}
+.chart thead th,.chart strong{color:var(--jade);font-weight:700}
+.chart td{font:15px var(--mono);white-space:nowrap}
+.chart .note{margin-top:12px}
 @media(max-width:850px){nav{gap:14px}.metrics{display:block;padding:36px 0}.chart{margin-top:18px}}
-@media(max-width:550px){nav .why{display:none}.measure{grid-template-columns:110px 1fr 74px;gap:8px;font-size:14px}.measure strong{font-size:14px}}
+@media(max-width:550px){nav .why{display:none}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}.alternate{padding:0 12px 8px}}
 </style>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
-<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">性能实测</a><a class="docs" href="/docs/">Docs 文档</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">对比 Python</a><a class="docs" href="/docs/">Docs 文档</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
 <div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0</div>
 <h1>这次的探索，<br><span>下次直接用。</span></h1>
-<p class="intro">AIR Dao 是给 AI 用的本地中间语言。用它查源码、核对数据、预览补丁。选定结果，AIR 就能从已记录的探索中提取做法，存成下一个模型能复用的 .air 配方。</p>
+<p class="intro">AIR Dao 是给 AI 智能体用的本地中间语言。你说要查什么，AI 用 AIR 查源码、核对数据、验证结果。把这次做对的步骤存成 .air 配方，下次换个模型也能接着用。</p>
 <div class="install" id="install">
 <div class="row"><h2>一键安装正式版</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
@@ -130,7 +133,7 @@ nav .docs{color:var(--jade);font-weight:700}
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
 <p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
-<div class="links"><a href="/docs/">快速上手 →</a><a href="/docs/#mcp">接入 MCP</a><a href="/docs/#kit">9 个内置配方</a><a href="#download">手动下载 ↓</a></div>
+<div class="links"><a href="#example">给 AI 一道试用题 →</a><a href="/docs/#agent">AI 调用指南</a><a href="/docs/#kit">9 个内置配方</a><a href="#download">手动下载 ↓</a></div>
 </div>
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
@@ -176,28 +179,37 @@ nav .docs{color:var(--jade);font-weight:700}
 </div>
 </section>
 <section class="demo" id="example">
-<div><h2>同一份配方，换个阈值</h2><p>订单 D 恰好少付了 19.50。<span id="adjust" hidden>把阈值调到 20.00，看看合计少了多少。</span>在程序所在目录运行命令即可复现合计。一键安装时，安装器会显示程序路径。</p>
+<div><h2>把这道题发给 AI</h2><p>在接入 AIR 的客户端新开对话，粘贴任务就能试。数据都在题里，无需授权文件。<span id="adjust" hidden>换个阈值，对照下方的预期结果。</span></p><p><a href="/docs/#agent">查看 AI 应该怎样调用 →</a></p>
 <div class="cutoffs" id="cutoffs" role="group" aria-label="选择最低差额" hidden>
 <span>差额至少为</span>
 <button type="button" aria-pressed="true" data-amount="19.50" data-sum="139.5" data-ids="A、B、D">19.50</button>
 <button type="button" aria-pressed="false" data-amount="20.00" data-sum="120" data-ids="A、B">20.00</button>
 <button type="button" aria-pressed="false" data-amount="50.00" data-sum="100" data-ids="B">50.00</button>
 </div></div>
-<div class="terminal"><div class="bar">base:reconcile<button type="button" id="copy" aria-live="polite" hidden>复制命令</button></div>
-<pre id="command">./air-dao --ir examples/orders.air</pre>
-<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">达标订单 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
+<div class="terminal"><div class="bar"><span id="caption">发给 AI · 订单核对</span><button type="button" id="copy" aria-live="polite" hidden>复制任务</button></div>
+<pre id="command">请用 air_session 和 base:reconcile 核对以下两张表。
+应收（id,due） A 80，B 120，C 90，D 39.50，E 39.49
+实付（id,paid） A 60，B 20，D 20，E 20，F 30
+分别列出缺付款和多出的付款。只对匹配的订单，列出应收减实付至少为 19.50 的编号和差额合计。</pre>
+<div class="alternate"><button type="button" id="switch" hidden>切换到终端命令</button></div>
+<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">预期 · 达标 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
 </section>
 <section class="metrics" id="performance" aria-labelledby="perf-title">
-<div><div class="kicker">AIR DAO 1.1.0 · 实测</div>
-<h2 id="perf-title">一万行订单，三个指标</h2>
-<p>按 100 个商品编号统计笔数、件数和金额。一次分组就能算完三项。继续追问时，复用已加载的表，省去启动和读表的时间。</p>
-<a href="/docs/#performance">查看测试条件和复测步骤 →</a></div>
-<figure class="chart">
-<div class="measure">三次分组再关联<i style="--value:100%"></i><strong>7.24 ms</strong></div>
-<div class="measure">一次分组<i style="--value:89.3%"></i><strong>6.46 ms</strong></div>
-<div class="measure">复用表再分组<i style="--value:16.8%"></i><strong>1.21 ms</strong></div>
-<figcaption class="note">WSL2 · 5 轮，每轮各 51 次，取各轮中位数的中位数。前两项含进程启动和 CSV 读入，第三项在同一会话内重新计算。三份 JSON 正文完全相同。</figcaption>
-</figure></section>
+<div><div class="kicker">AIR DAO &nbsp; / &nbsp; PYTHON</div>
+<h2 id="perf-title">AI 选哪种工具更快？</h2>
+<p>同一万行订单，分组求三项指标，AIR 在这次实测中更快。但数据已经在 Python 手里，只要做一次简单计数，转交 AIR 的时间就可能超过计算本身。</p>
+<a href="/docs/benchmarks/">看完整对照、分轮记录和复测方法 →</a></div>
+<div class="chart">
+<table aria-label="AIR 与 Python 执行及 AI 解题耗时">
+<thead><tr><th>任务与版本</th><th>AIR</th><th>Python</th></tr></thead>
+<tbody>
+<tr><th>万行分组 · 新进程<small>1.1.0 · 启动至退出</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
+<tr><th>万行分组 · 已加载<small>1.1.0 · 常驻进程</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
+<tr><th>Python 已有 900 行日志<small>Preview.2 · 传到 MCP 或就地统计</small></th><td>5.139 ms</td><td><strong>0.192 ms</strong></td></tr>
+<tr><th>AI 接力完成 12 轮任务<small>Preview.7 · 含思考、调度与工具往返</small></th><td>94.86 s</td><td><strong>85.16 s</strong></td></tr>
+</tbody></table>
+<p class="note">前三行取各轮中位数的中位数，末行是整组累计时间。仅比较同一行，粗体为用时较短的一方。</p>
+</div></section>
 <section id="download">
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
 <div class="systems">
@@ -234,16 +246,25 @@ function enableCopy(button, field) {
   };
 }
 const binary = navigator.platform.startsWith('Win') ? './air-dao.exe' : './air-dao';
+const promptText = get('command').textContent;
+let cliMode = false;
 const options = get('cutoffs').querySelectorAll('button');
 function showResult(choice) {
   for (const button of options) button.setAttribute('aria-pressed', String(button === choice));
   const {amount, ids, sum} = choice.dataset;
-  get('command').textContent = binary + " -e 'call @m @x @d @s base:reconcile examples/due.csv examples/paid.csv " + amount + "\nemit @s'";
-  get('orders').textContent = '达标订单 ' + ids;
+  get('caption').textContent = cliMode ? '终端 · 在随包目录执行' : '发给 AI · 订单核对';
+  get('switch').textContent = cliMode ? '切换到 AI 任务' : '切换到终端命令';
+  get('command').textContent = cliMode ? binary + " -e 'call @m @x @d @s base:reconcile examples/due.csv examples/paid.csv " + amount + "\nemit @s'" : promptText.replace('19.50 的编号', amount + ' 的编号');
+  get('orders').textContent = '预期 · 达标 ' + ids;
   get('sum').textContent = '合计 ' + sum;
-  get('copy').textContent = '复制命令';
+  get('copy').textContent = cliMode ? '复制命令' : '复制任务';
 }
 for (const button of options) button.onclick = () => showResult(button);
+get('switch').hidden = false;
+get('switch').onclick = () => {
+  cliMode = !cliMode;
+  showResult(get('cutoffs').querySelector('[aria-pressed=true]'));
+};
 showResult(options[0]);
 get('adjust').hidden = false;
 get('cutoffs').hidden = false;

@@ -1,0 +1,28 @@
+# AIR Dao 1.1.0 | Agent quick reference
+
+Use the local MCP tool `air_session` for tabular checks, joins, source search, patch previews and reusable recipes. If Python already holds decoded records and a short expression suffices, keep them there. Keep external I/O in the host. Use only authorized data.
+
+## Send these arguments as separate calls on one connection
+
+```json
+{"data":[{"code":"A"},{"code":"B"},{"code":"A"}],"program":"group @g @in code count\nview @g"}
+```
+```json
+{"program":"filter @top @g count>=2\nview @top"}
+```
+
+Expect A=2, B=1 then only A=2. Each @name binds once. Before new input send {"program":"drop @in"}. Use new names for subsequent outputs. The MCP frame limit is 64 KiB. No default file grants.
+
+## Find and use a recipe
+
+- List built-ins with {"program":"find-cap base:* brief"}. If next is set, use it as the cursor before :brief.
+- Check a contract with {"program":"inspect base:reconcile"}. In a fresh session with granted snapshots due.csv (id,due) and paid.csv (id,paid), use:
+```json
+{"program":"call @missing @extra @due @sum base:reconcile due.csv paid.csv 19.50\nreturn @missing @extra @due @sum"}
+```
+- IDs must be unique and nonblank on each side. Missing payments differ from zero payments. Only matched gaps >= 19.50 enter the sum.
+- With a private catalog, try {"program":"find-cap ?sales :example"}. Check the scope of the passed samples. Substitute entire slots, then send the filled program separately.
+- For granted projects use {"program":"index @i . .rs\nfind @h @i TODO\nbudget 1000\nview @h 1"}. Check truncated and next. On STALE rebuild from current sources. Preview changes with diff. Never assume a patch was applied.
+- Check isError and the result before continuing. For exact numeric values use the JSON in content[0].text. Validate outputs against independent expectations.
+- If recording is appropriate, send {"program":"history on"} before exploring. Inspect dependencies with why @name. Use {"spec":"recipes"} for freeze and parameter rules. Review exported text for private paths, literals and comments. Recording is in memory, off by default. MCP cannot save files.
+- Use {"spec":"ops"} for syntax or {"spec":""} for the short overview. CLI equivalents include air-dao --spec ops and air-dao --session. Session-only commands do not go in -e.

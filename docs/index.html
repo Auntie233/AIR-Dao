@@ -16,9 +16,10 @@
 <main>
 <aside id="contents"><nav aria-label="文档目录">
 <strong>开始使用</strong>
-<a href="#start">快速上手</a>
+<a href="#start">给 AI 一个任务</a>
+<a href="#agent">AI 调用指南</a>
 <a href="#mcp">把 AIR 接给 AI</a>
-<a href="#session">写第一段 AIR</a>
+<a href="#session">终端复现与语法</a>
 <strong>用 AIR 做事</strong>
 <a href="#tables">分组、排序与对账</a>
 <a href="#source">检索源码与预览补丁</a>
@@ -27,25 +28,40 @@
 <a href="#recipes">提取配方与换参重放</a>
 <a href="#catalog">验证、检索与调用</a>
 <strong>参考</strong>
-<a href="#performance">性能实测</a>
+<a href="#performance">AIR 与 Python</a>
 <a href="#help">常见问题与边界</a>
 </nav></aside>
 <article>
 <section id="start">
-<div class="eyebrow">AIR DAO &nbsp; / &nbsp; DOCS &nbsp; / &nbsp; 1.1.0</div>
-<h1>用 AIR 核对订单</h1>
-<p class="lead">AIR Dao 是给 AI 用的本地中间语言。一条命令可以读两张表、找出漏单、算出差额。保留会话就能接着追问，把做对的步骤提取成 <code>.air</code> 文件，就能交给下一个模型。</p>
-<div class="flow"><a href="#mcp">连接 AI</a><span>→</span><a href="#tables">核对订单</a><span>→</span><a href="#recipes">留下做法</a><span>→</span><a href="#catalog">下次直接调用</a></div>
-<h3>1　安装命令行工具</h3>
-<p>在 Linux、WSL2、macOS 或 Windows Git Bash 中运行。想顺便配置 Codex、Claude Code 或 Gemini CLI，可直接在<a href="/#install">首页选择客户端</a>，复制对应命令。</p>
-<figure><figcaption>Shell</figcaption><pre>curl -fsSL https://air.auntie.top/install.sh | sh</pre></figure>
-<p>安装器会校验对应平台的发行包，打印版本和可执行文件路径。运行时无需 Python、Rust 或联网。也可以<a href="/#download">手动下载</a>并解压。</p>
-<h3>2　运行随包示例</h3>
-<p>进入安装器打印的程序所在目录，确认旁边有 <code>examples/</code>。下文终端示例默认从这个目录开始，保存配方时会另建练习目录。Windows Git Bash 可把 <code>./air-dao</code> 写成 <code>./air-dao.exe</code>。</p>
-<figure><figcaption>Shell</figcaption><pre>./air-dao --version
-./air-dao --ir examples/orders.air</pre></figure>
-<p class="result"><b>预期结果</b>第一条显示 <code>air 1.1.0</code>，第二条输出 <code>139.5</code>。</p>
-<p>这份配方读了 5 笔订单和 5 笔付款。只有 A、B、D 的差额达到 19.50，三笔合计 139.50。<a href="#tables">查看漏单与计算明细 →</a></p>
+<div class="eyebrow">AIR DAO &nbsp; / &nbsp; AGENT DOCS &nbsp; / &nbsp; 1.1.0</div>
+<h1>让 AI 接着上次做</h1>
+<p class="lead">你给出任务和判断标准。AI 用 AIR 在本地取数据、试规则、核对结果。追问时，AI 可以直接引用上一次的表。换个模型，验证过的做法也能跟着走。</p>
+<div class="flow"><a href="#mcp">接入客户端</a><span>→</span><a href="#agent">AI 调用示例</a><span>→</span><a href="#recipes">提取配方</a><span>→</span><a href="benchmarks/">对比 Python</a></div>
+<h3>先给 AI 一个任务</h3>
+<p>在<a href="/#install">首页选择客户端并安装</a>，重启后找到 <code>air_session</code>。把下面这段发到新对话里，不需要给 AI 文件权限。</p>
+<figure><figcaption>复制给 AI · 首页试用题</figcaption><pre>请用 air_session 和 base:reconcile 核对以下两张表。
+应收（id,due） A 80，B 120，C 90，D 39.50，E 39.49
+实付（id,paid） A 60，B 20，D 20，E 20，F 30
+分别列出缺付款和多出的付款。只对匹配的订单，列出应收减实付至少为 19.50 的编号和差额合计。</pre></figure>
+<p class="result"><b>核对结果</b>C 缺付款，F 缺订单。A、B、D 达标，合计 139.50。</p>
+<figure><figcaption>接着追问</figcaption><pre>把门槛提高到 20.00，复用刚才的表。哪笔被排除了？合计是多少？</pre></figure>
+<p>D 恰好差 19.50，因此被排除。A 和 B 合计 120。你也可以把 <a href="agent.md">AI 速查表（Markdown）</a> 交给能读取文档的智能体。</p>
+</section>
+<section id="agent">
+<h2>AI 调用指南</h2>
+<p>以下是智能体可以直接发送给 <code>air_session</code> 的参数。在同一条新连接上按顺序发，每次先检查 <code>isError</code> 和返回结果。用列名标明 ID 和金额，保留文本编号和小数原值。</p>
+<figure><figcaption>01 · 保留应收表</figcaption><pre>{"data":[{"id":"A","due":"80"},{"id":"B","due":"120"},{"id":"C","due":"90"},{"id":"D","due":"39.50"},{"id":"E","due":"39.49"}],"program":"select @orders @in id due"}</pre></figure>
+<figure><figcaption>02 · 释放输入名，保留 @orders</figcaption><pre>{"program":"drop @in"}</pre></figure>
+<figure><figcaption>03 · 传入实付表并返回四份结果</figcaption><pre>{"data":[{"id":"A","paid":"60"},{"id":"B","paid":"20"},{"id":"D","paid":"20"},{"id":"E","paid":"20"},{"id":"F","paid":"30"}],"program":"call @m @x @d @s base:reconcile @orders @in 19.50\nreturn @m @x @d @s"}</pre></figure>
+<figure><figcaption>04 · 用户改门槛，只传新指令</figcaption><pre>{"program":"call @m2 @x2 @d2 @s2 base:reconcile @orders @in 20.00\nreturn @d2 @s2"}</pre></figure>
+<p>最后一次请求只引用 <code>@orders</code> 和 <code>@in</code>。AI 可把新明细和上次的 <code>@d</code> 比较，向用户解释少了哪笔。需要精确数值时解析回复中 <code>content[0].text</code> 的 JSON。</p>
+<h3>智能体如何决定用什么</h3>
+<table><thead><tr><th>手里的任务</th><th>下一步</th></tr></thead><tbody>
+<tr><td>重复核验、已有配方</td><td>先用 <code>find-cap</code> 发现能力，核对 <code>inspect</code> 契约和已验证样本，再 <code>call</code>。<a href="#catalog">看私库调用</a></td></tr>
+<tr><td>陌生的本地任务</td><td>用 <code>{"spec":"ops"}</code> 查紧凑语法。把多条指令放进一个 program，按需取结果。<a href="#source">看检索与补丁</a></td></tr>
+<tr><td>下次还会用的规则</td><td>适合记录时，先单独发 <code>{"program":"history on"}</code>。验证结果后 <code>freeze</code> 提取配方，检查常量与路径，交由宿主保存。</td></tr>
+<tr><td>数据已经在 Python 中</td><td>简单统计直接就地计算。要复用已验证的规则，先权衡传输和重算成本。<a href="benchmarks/#resident">看搬运实测</a></td></tr>
+</tbody></table>
 </section>
 <section id="mcp">
 <h2>把 AIR 接给 AI</h2>
@@ -68,15 +84,28 @@
     }
   }
 }</pre></figure>
-<p>默认没有本地文件权限。下面两种 <code>args</code> 任选一种，替换路径后重启连接。</p>
+<p>默认没有本地文件权限。下面三组 <code>args</code> 任选一组，替换路径后重启连接。</p>
 <figure><figcaption>JSON · 启动时复制指定文件</figcaption><pre>["--mcp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
-<p>用 <code>load @o orders.csv</code> 读取，别名要带扩展名。最多 32 份文件，合计 16 MiB。仅设置 <code>--root</code> 不会开放整个目录。</p>
+<p>用 <code>load @o orders.csv</code> 读取，别名要带扩展名。最多 32 份文件，合计 16 MiB。仅设置 <code>--root</code> 不会开放整个目录。要运行文件版对账示例，用下面两份快照。</p>
+<figure><figcaption>JSON · 两份对账快照</figcaption><pre>["--mcp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
 <figure><figcaption>JSON · 按需读取项目源码</figcaption><pre>["--mcp","--project","/absolute/project","--include",".java,.xml"]</pre></figure>
 <p>使用可信目录。所有匹配的可见文件都可读，包括后来新增及 Git 忽略的文件。默认读取预算为每次请求 256 MiB、每个连接 1 GiB。项目模式不能同时使用快照或私库。用 <code>stats</code> 查看用量。</p>
 </details>
 </section>
 <section id="session">
-<h2>写第一段 AIR</h2>
+<h2>终端复现与语法</h2>
+<p>下面的命令供使用 Shell 的智能体执行，也方便开发者独立复核。已连接 MCP 时，取 <code>-e</code> 引号内的指令作为 <code>program</code>。快照模式要把路径换成已授权的文件名，如 <code>examples/orders.csv</code> 改用 <code>orders.csv</code>。项目模式用授权目录下的相对路径。管道示例另需把输入通过 <code>data</code> 传入。</p>
+<h3>1　安装命令行工具</h3>
+<p>在 Linux、WSL2、macOS 或 Windows Git Bash 中运行。想顺便配置 Codex、Claude Code 或 Gemini CLI，可直接在<a href="/#install">首页选择客户端</a>，复制对应命令。</p>
+<figure><figcaption>Shell</figcaption><pre>curl -fsSL https://air.auntie.top/install.sh | sh</pre></figure>
+<p>安装器会校验对应平台的发行包，打印版本和可执行文件路径。运行时无需 Python、Rust 或联网。也可以<a href="/#download">手动下载</a>并解压。</p>
+<h3>2　运行随包示例</h3>
+<p>进入安装器打印的程序所在目录，确认旁边有 <code>examples/</code>。下文终端示例默认从这个目录开始，保存配方时会另建练习目录。Windows Git Bash 可把 <code>./air-dao</code> 写成 <code>./air-dao.exe</code>。</p>
+<figure><figcaption>Shell</figcaption><pre>./air-dao --version
+./air-dao --ir examples/orders.air</pre></figure>
+<p class="result"><b>预期结果</b>第一条显示 <code>air 1.1.0</code>，第二条输出 <code>139.5</code>。</p>
+<p>这份配方读了 5 笔订单和 5 笔付款。只有 A、B、D 的差额达到 19.50，三笔合计 139.50。<a href="#tables">查看漏单与计算明细 →</a></p>
+<h3>3　读懂 AI 执行的指令</h3>
 <p>每行一条指令。先写动作，再给结果起一个 <code>@名字</code>，后面写输入和条件。用 <code>view</code> 查看结果，用 <code>return</code> 一次取回多份结果。</p>
 <figure><figcaption>Shell · 一次运行</figcaption><pre>./air-dao -e 'load @t examples/orders.csv
 filter @paid @t amount>=200
@@ -206,8 +235,11 @@ return @regions_1</pre></figure>
 <p>配方变动后要重新核验。个人配方保留在你的目录中，AIR 不会自动将它发布到 Base Kit。</p>
 </section>
 <section id="performance">
-<h2>性能实测</h2>
-<p>用 AIR Dao 1.1.0 Linux x64 正式包读取一万行合成 CSV，按 100 个商品编号统计笔数、件数、金额。三种写法都返回完整的 100 行，JSON 正文逐字节一致（会话另带帧末换行）。</p>
+<h2>AIR 与 Python 怎么选？</h2>
+<p>一万行 CSV 的成对实测中，AIR 和 Python 常驻后分别用 0.88 和 1.37 毫秒返回同一份结果。换成 Python 已经读入的日志，转交 MCP 的成本又可能高过直接计数。AI 完成任务还要花时间查帮助和验证判断。</p>
+<p><a href="benchmarks/">查看正式版对照、历史实验、两次十二轮 AI 接力与复测脚本 →</a></p>
+<h3>同一版本内，写法影响多大？</h3>
+<p>下面是较早单独测量的 AIR 内部对照，不能与上面的 Python 配对数据混算。用 AIR Dao 1.1.0 Linux x64 正式包读取一万行合成 CSV，按 100 个商品编号统计笔数、件数、金额。三种写法都返回完整的 100 行，JSON 正文逐字节一致（会话另带帧末换行）。</p>
 <table><thead><tr><th>运行方式</th><th>中位数</th><th>P95</th><th>计时范围</th></tr></thead><tbody>
 <tr><td>三次分组，两次关联</td><td>7.24 ms</td><td>9.28 ms</td><td>启动到输出</td></tr>
 <tr><td>一次多指标分组</td><td>6.46 ms</td><td>7.75 ms</td><td>启动到输出</td></tr>
