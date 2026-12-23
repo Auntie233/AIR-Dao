@@ -99,8 +99,8 @@ nav .docs{color:var(--jade);font-weight:700}
 .metrics{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:48px 0;border-bottom:1px solid var(--line)}
 .metrics h2{margin:12px 0}.metrics p{color:var(--muted)}
 .metrics a,.reasons a{color:var(--jade);display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
-.demo a,.alternate button{color:#bde7c9;font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.alternate{padding:0 20px 12px}
+.demo a{color:#bde7c9;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#command{font-family:inherit}
 .chart{min-width:0;font-size:15px}
 .chart table{width:100%;border-collapse:collapse;text-align:right}
 .chart th,.chart td{padding:10px 6px;border-bottom:1px solid var(--line);font-weight:500}
@@ -110,17 +110,17 @@ nav .docs{color:var(--jade);font-weight:700}
 .chart td{font:15px var(--mono);white-space:nowrap}
 .chart .note{margin-top:12px}
 @media(max-width:850px){nav{gap:14px}.metrics{display:block;padding:36px 0}.chart{margin-top:18px}}
-@media(max-width:550px){nav .why{display:none}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}.alternate{padding:0 12px 8px}}
+@media(max-width:550px){nav .why{display:none}.chart th,.chart td{font-size:13px;padding:9px 3px}.chart small{font-size:12px}}
 </style>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
-<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">对比 Python</a><a class="docs" href="/docs/">Docs 文档</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">对比 Python</a><a class="docs" href="/docs/">Docs 案例</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
 <div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0</div>
 <h1>这次的探索，<br><span>下次直接用。</span></h1>
-<p class="intro">AIR Dao 是给 AI 智能体用的本地中间语言。你说要查什么，AI 用 AIR 查源码、核对数据、验证结果。把这次做对的步骤存成 .air 配方，下次换个模型也能接着用。</p>
+<p class="intro">AIR Dao 是给 AI 用的本地语言。你说想查什么，AI 用 AIR 查代码、查慢请求、找漏款。把做对的步骤存下来，下次换数据、换模型，也能照着跑。</p>
 <div class="install" id="install">
 <div class="row"><h2>一键安装正式版</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
@@ -133,7 +133,7 @@ nav .docs{color:var(--jade);font-weight:700}
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
 <p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
-<div class="links"><a href="#example">给 AI 一道试用题 →</a><a href="/docs/#agent">AI 调用指南</a><a href="/docs/#kit">9 个内置配方</a><a href="#download">手动下载 ↓</a></div>
+<div class="links"><a href="#example">试试订单对账 →</a><a href="/docs/#slow">查慢接口</a><a href="/docs/#sales">试跑一万行订单</a><a href="#download">手动下载 ↓</a></div>
 </div>
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
@@ -164,41 +164,40 @@ nav .docs{color:var(--jade);font-weight:700}
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h25v19H5zM10 14h13M10 20h7M11 32h24V16"/><circle cx="25" cy="20" r="3"/></svg>
 <h3>追问时，复用上一步的结果</h3>
-<p>找出调用某个接口的文件，再查其中哪些写了日志。AIR 在本地会话里保留命中结果，AI 用一个名字就能继续筛选，无需把整批源码发回对话。</p><a href="/docs/#source">试试跨文件检索 →</a>
+<p>让 AI 找出耗时达到一秒的请求，再问“超过两秒的呢？”它可以在刚才的结果里接着查，不用重发整份日志。</p><a href="/docs/#slow">看 AI 怎么排查卡顿 →</a>
 </article>
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h8c7 0 5 16 13 16h8M5 24h8c6 0 6-16 13-16h4M8 32h26" stroke-dasharray="2 5" opacity=".5"/><path d="M5 8h8c7 0 5 16 13 16h8m-6-6 6 6-6 6"/><circle cx="6" cy="8" r="3"/></svg>
 <h3>留下做法，省去试错</h3>
-<p>开启历史记录后，选定最终结果，<code>freeze</code> 会沿着依赖找回必要步骤，跳过无关尝试。把文件和阈值设为参数，下次换数据就能跑。</p><a href="/docs/#recipes">从探索到重放 →</a>
+<p>今天让 AI 对账，试了几种算法才算对。让它把验证过的步骤保存成配方，明天换两张表就能再用，走过的弯路可以跳过。</p><a href="/docs/#orders">试着找出漏款 →</a>
 </article>
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h18l7 7v23H7zM24 5v9h8M13 22l5 5 9-10"/><circle cx="14" cy="12" r="3"/></svg>
 <h3>换个模型，也能核对再用</h3>
-<p>在 Linux 或 macOS 上，新会话能按用途查找私库配方，核对通过的样本测试，再照着示例换参。配方改动后需重新验证。</p><a href="/docs/#catalog">验证并查找配方 →</a>
+<p>把配方和测试样本留给团队。下一个 AI 能查看它通过了哪些测试，确认口径再使用。改过的配方需要重新验证。私有配方库支持 Linux 和 macOS。</p>
 </article>
 </div>
 </section>
 <section class="demo" id="example">
-<div><h2>把这道题发给 AI</h2><p>在接入 AIR 的客户端新开对话，粘贴任务就能试。数据都在题里，无需授权文件。<span id="adjust" hidden>换个阈值，对照下方的预期结果。</span></p><p><a href="/docs/#agent">查看 AI 应该怎样调用 →</a></p>
+<div><h2>今天少收了多少钱？</h2><p>把这道题发给已接入 AIR 的 AI，数据都在里面。<span id="adjust" hidden>换个金额，看看答案怎么变。</span></p><p><a href="/docs/#orders">看 19.50 元这题的答案和耗时 →</a></p>
 <div class="cutoffs" id="cutoffs" role="group" aria-label="选择最低差额" hidden>
 <span>差额至少为</span>
-<button type="button" aria-pressed="true" data-amount="19.50" data-sum="139.5" data-ids="A、B、D">19.50</button>
+<button type="button" aria-pressed="true" data-amount="19.50" data-sum="139.50" data-ids="A、B、D">19.50</button>
 <button type="button" aria-pressed="false" data-amount="20.00" data-sum="120" data-ids="A、B">20.00</button>
 <button type="button" aria-pressed="false" data-amount="50.00" data-sum="100" data-ids="B">50.00</button>
 </div></div>
 <div class="terminal"><div class="bar"><span id="caption">发给 AI · 订单核对</span><button type="button" id="copy" aria-live="polite" hidden>复制任务</button></div>
-<pre id="command">请用 air_session 和 base:reconcile 核对以下两张表。
-应收（id,due） A 80，B 120，C 90，D 39.50，E 39.49
-实付（id,paid） A 60，B 20，D 20，E 20，F 30
-分别列出缺付款和多出的付款。只对匹配的订单，列出应收减实付至少为 19.50 的编号和差额合计。</pre>
-<div class="alternate"><button type="button" id="switch" hidden>切换到终端命令</button></div>
-<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">预期 · 达标 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
+<pre id="command">用 AIR 帮我对账，金额单位是元。
+应收　A 80，B 120，C 90，D 39.50，E 39.49
+实收　A 60，B 20，D 20，E 20，F 30
+哪笔没到账？哪笔收款找不到订单？能对上的订单里，少付至少 19.50 元的有哪几笔，一共差多少？</pre>
+<div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">C 未到账，F 无订单 · 少付至少 19.50 元的有 A、B、D</span><strong id="sum">合计差 139.50 元</strong></div></div>
 </section>
 <section class="metrics" id="performance" aria-labelledby="perf-title">
 <div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
-<h2 id="perf-title">AI 处理一万行订单要多久？</h2>
-<p>让 AI 按商品统计笔数、件数和金额。两边用同一份 CSV，返回相同的 100 行 JSON。这里测的是工具执行时间，不含模型思考。</p>
-<a href="/docs/benchmarks/">查看正式版对照和复测脚本 →</a></div>
+<h2 id="perf-title">汇总一万行订单，AIR 要多久？</h2>
+<p>让 AI 按商品统计笔数、件数和金额。两边用同一份 CSV，得到相同的 100 行汇总。这里测的是工具执行时间，不含模型思考。</p>
+<a href="/docs/benchmarks/">查看正式版对照实测 →</a></div>
 <div class="chart">
 <table aria-label="一万行 CSV 分组耗时">
 <thead><tr><th>数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
@@ -244,26 +243,18 @@ function enableCopy(button, field) {
     }
   };
 }
-const binary = navigator.platform.startsWith('Win') ? './air-dao.exe' : './air-dao';
 const promptText = get('command').textContent;
-let cliMode = false;
+
 const options = get('cutoffs').querySelectorAll('button');
 function showResult(choice) {
   for (const button of options) button.setAttribute('aria-pressed', String(button === choice));
   const {amount, ids, sum} = choice.dataset;
-  get('caption').textContent = cliMode ? '终端 · 在随包目录执行' : '发给 AI · 订单核对';
-  get('switch').textContent = cliMode ? '切换到 AI 任务' : '切换到终端命令';
-  get('command').textContent = cliMode ? binary + " -e 'call @m @x @d @s base:reconcile examples/due.csv examples/paid.csv " + amount + "\nemit @s'" : promptText.replace('19.50 的编号', amount + ' 的编号');
-  get('orders').textContent = '预期 · 达标 ' + ids;
-  get('sum').textContent = '合计 ' + sum;
-  get('copy').textContent = cliMode ? '复制命令' : '复制任务';
+  get('command').textContent = promptText.replace('19.50 元', amount + ' 元');
+  get('orders').textContent = 'C 未到账，F 无订单 · 少付至少 ' + amount + ' 元的有 ' + ids;
+  get('sum').textContent = '合计差 ' + sum + ' 元';
+  get('copy').textContent = '复制任务';
 }
 for (const button of options) button.onclick = () => showResult(button);
-get('switch').hidden = false;
-get('switch').onclick = () => {
-  cliMode = !cliMode;
-  showResult(get('cutoffs').querySelector('[aria-pressed=true]'));
-};
 showResult(options[0]);
 get('adjust').hidden = false;
 get('cutoffs').hidden = false;

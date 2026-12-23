@@ -40,7 +40,7 @@
 <p>AIR 用 <code>--ir</code> 加载程序。Python 用 <code>-S</code> 跳过 site 初始化，用 <code>csv.reader</code> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</p>
 <h3>连续追问，两边都保留数据</h3>
 <p>AIR 会话保留输入表。Python 常驻进程保留已转换好整数的元组列表，用 <code>defaultdict</code> 累加，按编号排序。两边都重新计算完整结果，通过标准输入输出管道收发相同字节。Python 收到请求后直接运行固定函数，AIR 每次解析指令。计时到收到完整回复为止，AIR 在计时外单独释放输出对象。首次加载、模型推理和 MCP 不在此项内。</p>
-<p>这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。<a href="/docs/#performance">另看 AIR 内部不同写法的对照</a>。</p>
+<p>这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。<a href="/docs/reference.html#performance">另看 AIR 内部不同写法的对照</a>。</p>
 </section>
 <section id="repeat">
 <h2>万行分组的复测与记录</h2>
@@ -63,6 +63,6 @@
 </section>
 <p><a href="archive.html">开发记录 · 预览版实验归档 →</a></p>
 </article></main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="#compare">回到顶部 ↑</a><a href="/docs/">返回使用文档</a></footer>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="#compare">回到顶部 ↑</a><a href="/docs/">返回使用案例</a></footer>
 </body>
 </html>

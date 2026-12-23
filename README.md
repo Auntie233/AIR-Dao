@@ -2,7 +2,7 @@
 
 **这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
 
-[Docs 使用文档](https://air.auntie.top/docs/) · [内置配方](https://air.auntie.top/docs/#kit) · [AI 速查表](https://air.auntie.top/docs/agent.md) · [AIR 与 Python 实测](https://air.auntie.top/docs/benchmarks/)
+[发给 AI 的使用案例](https://air.auntie.top/docs/) · [技术参考](https://air.auntie.top/docs/reference.html) · [AI 速查表](https://air.auntie.top/docs/agent.md) · [AIR 与 Python 实测](https://air.auntie.top/docs/benchmarks/)
 
 ## 一键安装正式版
 
