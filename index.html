@@ -78,6 +78,20 @@
 <p id="instructions"></p>
 <button class="primary" data-copy="instructions" data-en="Copy request" hidden>复制安装请求</button>
 </dialog>
+<section class="metrics" id="performance">
+<div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
+<h2 data-en="10,000 order rows in 5.42 ms.">一万行订单，5.42 毫秒汇总。</h2>
+<p data-en="The same file, all 100 products checked. AIR and the Python standard library returned identical counts, quantities and sales totals. Starting from a file, AIR took about 84% less time.">同一份模拟订单，逐一核对 100 款商品的笔数、件数和销售额。AIR 与 Python 标准库的结果完全一致。从文件开始，AIR 用时少了约 84%。</p>
+<a href="/docs/benchmarks/" data-en="See the benchmark (中文) →">查看正式版对照实测 →</a></div>
+<div class="chart">
+<table><thead><tr><th data-en="Start">数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
+<tbody>
+<tr><th><span data-en="Local CSV">从文件开始</span><small data-en="Includes startup and reading">含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
+<tr><th><span data-en="Both loaded">双方都已加载</span><small data-en="Recompute in memory">常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
+</tbody></table>
+<p class="note" data-en="WSL2 · Median of five round medians, 40 runs each. Tool time only.">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
+<a href="/docs/#sales" data-en="Try the same data →">把这份订单发给你的 AI 试试 →</a>
+</div></section>
 <section id="why">
 <div class="kicker" data-en="RECIPE REPLAY">配方接力</div>
 <h2 data-en="New chat. New AI. Same rules.">换个 AI，昨天的做法还能用。</h2>
@@ -143,20 +157,6 @@ GET /v1/cart</pre></details>
 </div>
 <div class="links"><a href="/docs/#slow" data-en="Check slow requests →">查慢接口 →</a><a href="/docs/#orders" data-en="Find missing payments →">查漏款 →</a><a href="/docs/#sales" data-en="Try 10,000 rows →">试跑一万行订单 →</a></div>
 </section>
-<section class="metrics" id="performance">
-<div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
-<h2 data-en="10,000 order rows in 5.42 ms.">一万行订单，5.42 毫秒汇总。</h2>
-<p data-en="The same file, all 100 products checked. AIR and the Python standard library returned identical counts, quantities and sales totals. Starting from a file, AIR took about 84% less time.">同一份模拟订单，逐一核对 100 款商品的笔数、件数和销售额。AIR 与 Python 标准库的结果完全一致。从文件开始，AIR 用时少了约 84%。</p>
-<a href="/docs/benchmarks/" data-en="See the benchmark (中文) →">查看正式版对照实测 →</a></div>
-<div class="chart">
-<table><thead><tr><th data-en="Start">数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
-<tbody>
-<tr><th><span data-en="Local CSV">从文件开始</span><small data-en="Includes startup and reading">含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
-<tr><th><span data-en="Both loaded">双方都已加载</span><small data-en="Recompute in memory">常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
-</tbody></table>
-<p class="note" data-en="WSL2 · Median of five round medians, 40 runs each. Tool time only.">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
-<a href="/docs/#sales" data-en="Try the same data →">把这份订单发给你的 AI 试试 →</a>
-</div></section>
 <section id="privacy">
 <h2 data-en="Your recipes stay with you.">做法留在你手里。</h2>
 <div class="trust">
