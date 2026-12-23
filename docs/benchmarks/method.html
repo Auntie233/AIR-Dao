@@ -51,7 +51,8 @@
 </section>
 <section id="resident">
 <h2>宿主集成实验 · 跨进程传输成本</h2>
-<p>用同一份 1.1.0 正式包重测日志计数。起点是 Python 已经解码好的字典列表。智能体可以直接用标准库 <code>Counter</code>，也可以把数据传给常驻的 <code>air_session</code>。计时到宿主拿到相同的计数字典，包含必要的编码、传输与结果解析。</p>
+<p class="result"><strong>首次查询计时前，Python 已将全部日志预加载到内存并解码成字典列表，AIR 尚未收到数据。</strong> 两边的数据起点不同，这组耗时不能直接比较两个引擎的计算速度。</p>
+<p>Python 可直接用标准库 <code>Counter</code> 就地统计。调用 AIR Dao 1.1.0 时，首次查询还计入了请求编码、跨进程传输和结果解析。两条路径都计时到 Python 拿到相同的计数字典为止。</p>
 <table><thead><tr><th>日志行数</th><th>Python 发给 AIR 并取回结果</th><th>在 Python 进程内完成</th></tr></thead><tbody>
 <tr><td>9 行</td><td>0.435 / 0.272</td><td>0.027 / 0.004</td></tr>
 <tr><td>900 行</td><td>3.871 / 0.434</td><td>0.138 / 0.067</td></tr>
