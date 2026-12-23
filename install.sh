@@ -126,12 +126,12 @@ install_air_dao() (
     platform=$os-$arch
     asset=air-dao-$version-$platform.$suffix
     case "$platform" in
-        linux-x86_64) expected=abb386e96896ed0584058d5fab1071839c3d3f034022c291ec6ecacef0983df1 ;;
-        linux-aarch64) expected=4cccb4d7eacf4043ac58d74943442e46c028ba9cf80eb9edcb9439760167d621 ;;
-        windows-x86_64) expected=d27470b5c19ea012f59820f6b877ec68d0461f697f30e1d0669a7c8663af63c4 ;;
-        windows-aarch64) expected=b870206b2e92b1f6a27b84d4b43d384f793cf466d1874b3766ad2bff271e9191 ;;
-        macos-x86_64) expected=62c17d8657492c75eb6f13e8454c46cf90fd908798e113d143e81cbc815b9a94 ;;
-        macos-aarch64) expected=23ba0554456b6da4b352de6c595b83a2a04f4875ad89a907530d31b6cc677115 ;;
+        linux-x86_64) expected=f3667a268d008c5d66f7a5aff5e3e3b3fbde2def559933d46d8c2bc6ea14fe78 ;;
+        linux-aarch64) expected=31e4a8b6a8d60074edff65d064a8c6e44fec4dab12f5fc46a4603834b2efa0a4 ;;
+        windows-x86_64) expected=214579eb7da97d2bfe9cb44090be5b35c7f3167d0c2d192dc70c5ee8aca49756 ;;
+        windows-aarch64) expected=66dcc21ebed10a6fb5ffd20a01d33ccde7f0bbeac1edb0fd34af59a4f5b08fca ;;
+        macos-x86_64) expected=75727a604836996beb2b91ca75f1225d97ef771440ad71cce663e9fdf032edb2 ;;
+        macos-aarch64) expected=574e6dc0e04fcaa6e9073439c9a84767013324be78807d19ce1be7d1a673dc44 ;;
         *) fail "No archive for $platform" ;;
     esac
 
