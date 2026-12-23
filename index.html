@@ -195,8 +195,8 @@ nav .docs{color:var(--jade);font-weight:700}
 </section>
 <section class="metrics" id="performance" aria-labelledby="perf-title">
 <div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
-<h2 id="perf-title">汇总一万行订单，AIR 要多久？</h2>
-<p>让 AI 按商品统计笔数、件数和金额。两边用同一份 CSV，得到相同的 100 行汇总。这里测的是工具执行时间，不含模型思考。</p>
+<h2 id="perf-title">一万行订单，5.42 毫秒汇总。</h2>
+<p>让 AI 算出每款商品卖了多少件、卖了多少钱。用同一份模拟订单，AIR 和 Python 的 100 行结果完全一致。第一次从文件开始，AIR 用时少了约 84%。</p>
 <a href="/docs/benchmarks/">查看正式版对照实测 →</a></div>
 <div class="chart">
 <table aria-label="一万行 CSV 分组耗时">
@@ -205,8 +205,8 @@ nav .docs{color:var(--jade);font-weight:700}
 <tr><th>从文件开始<small>新进程，含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
 <tr><th>双方都已加载<small>常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
 </tbody></table>
-<p class="note">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。</p>
-<a href="/docs/benchmarks/#resident">数据已在 Python 手里时，值得转交吗？ →</a>
+<p class="note">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
+<a href="/docs/#sales">把这份订单发给你的 AI 试试 →</a>
 </div></section>
 <section id="download">
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>

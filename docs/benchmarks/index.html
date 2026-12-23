@@ -3,66 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AIR Dao 1.1.0 正式版与 CPython 3.14.4 实测。对比新进程、常驻查询和跨进程传输的成本。">
-<title>1.1.0 正式版实测 · AIR Dao Docs · Taihao × Codex</title>
-<link rel="stylesheet" href="../docs.css">
-<script defer src="../docs.js"></script>
+<meta name="description" content="用同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒。100 行结果完全一致。把同一道题发给你的 AI 试试。">
+<title>一万行订单实测 · AIR Dao 1.1.0 · Taihao × Codex</title>
+<link rel="stylesheet" href="../cases.css">
+<style>
+main{padding:clamp(30px,5vw,58px) 0 35px}
+h1{margin-top:12px;text-wrap:balance}
+h1 span{white-space:nowrap}
+.intro{max-width:46em;font-size:clamp(16px,1.6vw,19px)}
+.pair{margin:28px 0 16px}
+.pair>div+div{border-left:1px solid var(--line)}
+.result{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.04em;color:var(--jade);font-weight:680}
+.row{display:grid;grid-template-columns:4.2em 1fr 6.1em;gap:10px;align-items:center;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}
+.row b{text-align:right}
+.track{background:#e6ede4;border-radius:5px}
+.track i{display:block;background:var(--jade);height:12px;border-radius:inherit}
+.python i{background:#72867e}
+.try{background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px clamp(20px,3vw,36px);margin-top:26px}
+.try p{color:#cce6d8;margin-top:5px}
+.try a{display:inline-block;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:650;color:var(--ink);background:#baf1ce;white-space:nowrap}
+.try a:hover{background:white}
+.more{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px}
+@media(max-width:760px){
+ .pair>div+div{border:0;border-top:1px solid var(--line)}
+ .row{gap:6px;font-size:14px}
+ .try{align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航"><a href="/" class="wide">首页</a><a href="/docs/">Docs</a><a class="jump" href="#contents">目录 ↓</a><a href="/#install" class="wide">一键安装</a><a class="wide" href="/docs/agent.md">AI 速查表</a></nav>
-</div></header>
-<main>
-<aside id="contents"><nav aria-label="实验目录">
-<strong>正式版 · 1.1.0</strong>
-<a href="#compare">AI 怎么选工具</a>
-<a href="#paired">万行 CSV 对照</a>
-<a href="#repeat">复测与记录</a>
-<a href="#resident">数据已在 Python</a>
-</nav></aside>
-<article>
-<section id="compare">
-<div class="eyebrow">AIR DAO &nbsp; / &nbsp; 1.1.0 正式版</div>
-<h1>AIR 与 Python 实测</h1>
-<p class="lead">AI 正要处理一份文件，和 AI 已经在 Python 里拿到一批对象，是两种不同的起点。决定用哪个工具之前，先看数据在哪里，再看做完这件事还要几次往返。</p>
-<div class="flow"><a href="#paired">从文件开始</a><span>·</span><a href="#resident">已有数据</a></div>
-<p class="result"><b>结论范围</b>在这次万行 CSV 任务中，AIR 更快。在 Python 已持有数据的简单计数任务中，留在 Python 更快。两个实验都只计工具处理时间。</p>
+<header>
+<a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
+<nav aria-label="站点导航"><a href="/docs/">使用案例</a><a href="/#install">一键安装</a></nav>
+</header>
+<main id="compare">
+<div class="label">AIR Dao 1.1.0　与　Python 3.14.4 标准库实测</div>
+<h1>一万行订单，<span>5.42 毫秒</span>汇总。</h1>
+<p class="intro">每款商品卖了多少件，收了多少钱？我们让 AIR 和 Python 分别处理同一份模拟订单，逐行核对了 100 款商品的订单行数、件数和销售额。<b>所有结果完全一致。</b></p>
+<section class="pair" id="paired" aria-label="两种场景下的工具耗时">
+<div>
+<h2>从同一份文件开始</h2>
+<p class="result">AIR 用时少了约 84%</p>
+<p>从启动工具、读取文件到拿到全部结果。</p>
+<div class="row">AIR<div class="track"><i style="width:16.2%"></i></div><b>5.42 毫秒</b></div>
+<div class="row python">Python<div class="track"><i></i></div><b>33.49 毫秒</b></div>
+</div>
+<div>
+<h2>数据已加载，再算一次</h2>
+<p class="result">AIR 用时少了约 36%</p>
+<p>两边都保留原始数据，重新汇总全部订单。</p>
+<div class="row">AIR<div class="track"><i style="width:64%"></i></div><b>0.88 毫秒</b></div>
+<div class="row python">Python<div class="track"><i></i></div><b>1.37 毫秒</b></div>
+</div>
 </section>
-<section id="paired">
-<h2>一万行订单，结果完全一致</h2>
-<p>正式版 AIR Dao 1.1.0 对照 CPython 3.14.4 标准库。两边按同一批 100 个商品编号，统计笔数、件数和金额（整数分）。要求输出顺序、列名、数字类型、分页信息一致。每次核验全部 100 行，去掉管道帧末换行后，4,902 字节 JSON 正文完全相同。</p>
-<table><thead><tr><th>同一起点</th><th>AIR</th><th>Python</th></tr></thead><tbody>
-<tr><td>新进程读文件</td><td>5.42 / 6.85</td><td>33.49 / 41.18</td></tr>
-<tr><td>常驻，表已加载</td><td>0.88 / 1.35</td><td>1.37 / 2.05</td></tr>
-</tbody></table>
-<p>每格为 P50 / P95，单位毫秒。数值越低越快。各轮分位数再取中位数。只在同一行内比较。</p>
-<h3>第一次运行，启动成本也算在内</h3>
-<p>AIR 用 <code>--ir</code> 加载程序。Python 用 <code>-S</code> 跳过 site 初始化，用 <code>csv.reader</code> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</p>
-<h3>连续追问，两边都保留数据</h3>
-<p>AIR 会话保留输入表。Python 常驻进程保留已转换好整数的元组列表，用 <code>defaultdict</code> 累加，按编号排序。两边都重新计算完整结果，通过标准输入输出管道收发相同字节。Python 收到请求后直接运行固定函数，AIR 每次解析指令。计时到收到完整回复为止，AIR 在计时外单独释放输出对象。首次加载、模型推理和 MCP 不在此项内。</p>
-<p>这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。<a href="/docs/reference.html#performance">另看 AIR 内部不同写法的对照</a>。</p>
+<p class="note">每组以该组的 Python 耗时为基准，条形越短越快。WSL2 上各测 5 轮，每轮 40 次，取各轮中位数的中位数。只计工具处理时间，不含下载和 AI 思考、回复时间。</p>
+<section class="try">
+<div><h2>换你的 AI 来算这份订单。</h2><p>数据和问题都准备好了，复制给 AI，就能对照答案。</p></div>
+<a href="/docs/#sales">试跑一万行订单 →</a>
 </section>
-<section id="repeat">
-<h2>万行分组的复测与记录</h2>
-<p>WSL2 x86_64，Ubuntu 26.04.1，Intel Core i7-1360P，Linux x64 正式包。每种模式测 5 轮，每轮双方各预热 6 次、正式测 40 次。每对互换先后顺序。轮内 P50 取第 20 和 21 项的均值，P95 取第 38 项。未独占 CPU，负载和缓存会影响结果。</p>
-<p><a href="paired.csv" download>下载 20 行分轮记录</a> · <a href="compare.py.txt" download="compare.py">下载复测脚本</a></p>
-<p>将脚本保存为 <code>compare.py</code>，检查内容后在 Linux 或 WSL2 运行。第二个参数换成本机 AIR 程序路径。脚本只使用 Python 标准库，在临时目录生成相同的合成 CSV 和两份程序，另用独立求和公式检查结果。</p>
-<figure><figcaption>Shell · 运行对照</figcaption><pre>python3 compare.py /path/to/air-dao</pre></figure>
-</section>
-<section id="resident">
-<h2>如果数据已经在 Python 里呢？</h2>
-<p>用同一份 1.1.0 正式包重测日志计数。起点是 Python 已经解码好的字典列表。智能体可以直接用标准库 <code>Counter</code>，也可以把数据传给常驻的 <code>air_session</code>。计时到宿主拿到相同的计数字典，包含必要的编码、传输与结果解析。</p>
-<table><thead><tr><th>日志行数</th><th>AIR · 原生 MCP</th><th>Python 就地统计</th></tr></thead><tbody>
-<tr><td>9 行</td><td>0.435 / 0.272</td><td>0.027 / 0.004</td></tr>
-<tr><td>900 行</td><td>3.871 / 0.434</td><td>0.138 / 0.067</td></tr>
-<tr><td>9,000 行</td><td>36.763 / 34.504</td><td>1.180 / 0.690</td></tr>
-</tbody></table>
-<p>每格为首次查询 / 改条件追问的中位耗时，单位毫秒。首次按状态码 ≥ 500 筛选，再按错误码计数。追问把条件改为 ≥ 503，结果行数也随之变化。</p>
-<p>900 行时，首次构造并编码请求就需 0.543 毫秒，Python 就地统计只用 0.138 毫秒。追问可复用 AIR 表，仍需跨进程往返。9,000 行超出 64 KiB 单帧上限，两次都拆为 10 批传输，再合并计数。对这种简单统计，数据留在原进程更省时。</p>
-<p>WSL2 x86_64，CPython 3.14.4。合成样本为 9 行日志的 1、100、1,000 倍。每轮预热 3 对，轮换执行 30 对，取三轮中位数的中位数。不计初始解码、服务启动与末次清理。<a href="resident-1.1.0.csv" download>下载各路径汇总（微秒）</a>。其中 python 为同轮测量，python-only 为单独测量，batches 为分批 MCP。</p>
-</section>
-<p><a href="archive.html">开发记录 · 预览版实验归档 →</a></p>
-</article></main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="#compare">回到顶部 ↑</a><a href="/docs/">返回使用案例</a></footer>
+<div class="more" id="repeat"><a href="../sales.csv" download>下载模拟订单</a><a href="method.html#paired">查看计时方法和原始记录</a><a id="resident" href="method.html#resident">开发者集成参考</a></div>
+</main>
+<footer><span>联合制作人 · Taihao × Codex</span><nav aria-label="更多资料"><a href="../reference.html">技术参考</a><a href="/">返回首页</a></nav></footer>
 </body>
 </html>

@@ -60,7 +60,7 @@
 <tr><td>重复核验、已有配方</td><td>先用 <code>find-cap</code> 发现能力，核对 <code>inspect</code> 契约和已验证样本，再 <code>call</code>。<a href="#catalog">看私库调用</a></td></tr>
 <tr><td>陌生的本地任务</td><td>用 <code>{"spec":"ops"}</code> 查紧凑语法。把多条指令放进一个 program，按需取结果。<a href="#source">看检索与补丁</a></td></tr>
 <tr><td>下次还会用的规则</td><td>适合记录时，先单独发 <code>{"program":"history on"}</code>。验证结果后 <code>freeze</code> 提取配方，检查常量与路径，交由宿主保存。</td></tr>
-<tr><td>数据已经在 Python 中</td><td>简单统计直接就地计算。要复用已验证的规则，先权衡传输和重算成本。<a href="benchmarks/#resident">看搬运实测</a></td></tr>
+<tr><td>数据已经在 Python 中</td><td>简单统计直接就地计算。要复用已验证的规则，先权衡传输和重算成本。<a href="benchmarks/method.html#resident">看搬运实测</a></td></tr>
 </tbody></table>
 </section>
 <section id="mcp">
@@ -237,7 +237,7 @@ return @regions_1</pre></figure>
 <section id="performance">
 <h2>AIR 与 Python 怎么选？</h2>
 <p>一万行 CSV 的成对实测中，AIR 和 Python 常驻后分别用 0.88 和 1.37 毫秒返回同一份结果。换成 Python 已经读入的日志，转交 MCP 的成本又可能高过直接计数。AI 完成任务还要花时间查帮助和验证判断。</p>
-<p><a href="benchmarks/">查看 1.1.0 正式版对照与复测脚本 →</a></p>
+<p><a href="benchmarks/method.html">查看 1.1.0 计时方法与复测脚本 →</a></p>
 <h3>同一版本内，写法影响多大？</h3>
 <p>下面是较早单独测量的 AIR 内部对照，不能与上面的 Python 配对数据混算。用 AIR Dao 1.1.0 Linux x64 正式包读取一万行合成 CSV，按 100 个商品编号统计笔数、件数、金额。三种写法都返回完整的 100 行，JSON 正文逐字节一致（会话另带帧末换行）。</p>
 <table><thead><tr><th>运行方式</th><th>中位数</th><th>P95</th><th>计时范围</th></tr></thead><tbody>

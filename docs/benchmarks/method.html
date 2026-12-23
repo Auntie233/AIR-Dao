@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AIR Dao 1.1.0 正式版与 CPython 3.14.4 实测。对比新进程、常驻查询和跨进程传输的成本。">
+<title>开发者参考 · 计时方法与原始记录 · AIR Dao Docs · Taihao × Codex</title>
+<link rel="stylesheet" href="../docs.css">
+<script defer src="../docs.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
+<nav aria-label="站点导航"><a href="/" class="wide">首页</a><a href="/docs/benchmarks/">实测结果</a><a class="jump" href="#contents">目录 ↓</a><a href="/#install" class="wide">一键安装</a><a class="wide" href="/docs/agent.md">AI 速查表</a></nav>
+</div></header>
+<main>
+<aside id="contents"><nav aria-label="实验目录">
+<strong>正式版 · 1.1.0</strong>
+<a href="#compare">实验范围</a>
+<a href="#paired">万行 CSV 对照</a>
+<a href="#repeat">复测与记录</a>
+<a href="#resident">跨进程传输</a>
+</nav></aside>
+<article>
+<section id="compare">
+<div class="eyebrow">AIR DAO &nbsp; / &nbsp; 1.1.0 正式版</div>
+<h1>计时方法与原始记录</h1>
+<p class="lead">万行订单实验比较同一起点的两种实现。日志实验单独测量 Python 把已有数据交给 AIR 的整条调用路径，包含传输和分批成本，不能据此推断两种引擎的计算速度。</p>
+<div class="flow"><a href="#paired">从文件开始</a><span>·</span><a href="#resident">宿主传输成本</a></div>
+<p class="result"><b>结论范围</b>在这次万行 CSV 任务中，AIR 更快。在 Python 已持有数据的简单计数任务中，留在 Python 更快。两个实验都只计工具处理时间。</p>
+</section>
+<section id="paired">
+<h2>一万行订单，结果完全一致</h2>
+<p>正式版 AIR Dao 1.1.0 对照 CPython 3.14.4 标准库。两边按同一批 100 个商品编号，统计笔数、件数和金额（整数分）。要求输出顺序、列名、数字类型、分页信息一致。每次核验全部 100 行，去掉管道帧末换行后，4,902 字节 JSON 正文完全相同。</p>
+<table><thead><tr><th>同一起点</th><th>AIR</th><th>Python</th></tr></thead><tbody>
+<tr><td>新进程读文件</td><td>5.42 / 6.85</td><td>33.49 / 41.18</td></tr>
+<tr><td>常驻，表已加载</td><td>0.88 / 1.35</td><td>1.37 / 2.05</td></tr>
+</tbody></table>
+<p>每格为 P50 / P95，单位毫秒。数值越低越快。各轮分位数再取中位数。只在同一行内比较。</p>
+<h3>第一次运行，启动成本也算在内</h3>
+<p>AIR 用 <code>--ir</code> 加载程序。Python 用 <code>-S</code> 跳过 site 初始化，用 <code>csv.reader</code> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</p>
+<h3>连续追问，两边都保留数据</h3>
+<p>AIR 会话保留输入表。Python 常驻进程保留已转换好整数的元组列表，用 <code>defaultdict</code> 累加，按编号排序。两边都重新计算完整结果，通过标准输入输出管道收发相同字节。Python 收到请求后直接运行固定函数，AIR 每次解析指令。计时到收到完整回复为止，AIR 在计时外单独释放输出对象。首次加载、模型推理和 MCP 不在此项内。</p>
+<p>这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。<a href="/docs/reference.html#performance">另看 AIR 内部不同写法的对照</a>。</p>
+</section>
+<section id="repeat">
+<h2>万行分组的复测与记录</h2>
+<p>WSL2 x86_64，Ubuntu 26.04.1，Intel Core i7-1360P，Linux x64 正式包。每种模式测 5 轮，每轮双方各预热 6 次、正式测 40 次。每对互换先后顺序。轮内 P50 取第 20 和 21 项的均值，P95 取第 38 项。未独占 CPU，负载和缓存会影响结果。</p>
+<p><a href="paired.csv" download>下载 20 行分轮记录</a> · <a href="compare.py.txt" download="compare.py">下载复测脚本</a></p>
+<p>将脚本保存为 <code>compare.py</code>，检查内容后在 Linux 或 WSL2 运行。第二个参数换成本机 AIR 程序路径。脚本只使用 Python 标准库，在临时目录生成相同的合成 CSV 和两份程序，另用独立求和公式检查结果。</p>
+<figure><figcaption>Shell · 运行对照</figcaption><pre>python3 compare.py /path/to/air-dao</pre></figure>
+</section>
+<section id="resident">
+<h2>宿主集成实验 · 跨进程传输成本</h2>
+<p>用同一份 1.1.0 正式包重测日志计数。起点是 Python 已经解码好的字典列表。智能体可以直接用标准库 <code>Counter</code>，也可以把数据传给常驻的 <code>air_session</code>。计时到宿主拿到相同的计数字典，包含必要的编码、传输与结果解析。</p>
+<table><thead><tr><th>日志行数</th><th>Python 发给 AIR 并取回结果</th><th>在 Python 进程内完成</th></tr></thead><tbody>
+<tr><td>9 行</td><td>0.435 / 0.272</td><td>0.027 / 0.004</td></tr>
+<tr><td>900 行</td><td>3.871 / 0.434</td><td>0.138 / 0.067</td></tr>
+<tr><td>9,000 行</td><td>36.763 / 34.504</td><td>1.180 / 0.690</td></tr>
+</tbody></table>
+<p>每格为首次查询 / 改条件追问的中位耗时，单位毫秒。首次按状态码 ≥ 500 筛选，再按错误码计数。追问把条件改为 ≥ 503，结果行数也随之变化。</p>
+<p>900 行时，首次构造并编码请求就需 0.543 毫秒，Python 就地统计只用 0.138 毫秒。追问可复用 AIR 表，仍需跨进程往返。9,000 行超出 64 KiB 单帧上限，两次都拆为 10 批传输，再合并计数。对这种简单统计，数据留在原进程更省时。</p>
+<p>WSL2 x86_64，CPython 3.14.4。合成样本为 9 行日志的 1、100、1,000 倍。每轮预热 3 对，轮换执行 30 对，取三轮中位数的中位数。不计初始解码、服务启动与末次清理。<a href="resident-1.1.0.csv" download>下载各路径汇总（微秒）</a>。其中 python 为同轮测量，python-only 为单独测量，batches 为分批 MCP。</p>
+</section>
+<p><a href="archive.html">开发记录 · 预览版实验归档 →</a></p>
+</article></main>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="#compare">回到顶部 ↑</a><a href="/docs/">返回使用案例</a></footer>
+</body>
+</html>
