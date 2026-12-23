@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="让 AI 用 AIR 核对订单、查代码、预览修改，把做对的步骤保存下来。下次换数据、换模型，照样能用。适用于 Codex、Claude Code 和 Gemini CLI。">
-<title>AIR Dao 1.1.0 · Taihao × Codex</title>
-<link rel="stylesheet" href="/home.css?v=120p1">
-<script defer src="/home.js?v=3"></script>
+<title>AIR Dao 1.1.1 · Taihao × Codex</title>
+<link rel="stylesheet" href="/home.css?v=111">
+<script defer src="/home.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -22,7 +22,7 @@
 <main>
 <section class="hero">
 <div class="headline">
-<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0 <span data-en="Local tools for AI">给 AI 用的本地工具</span></div>
+<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.1 <span data-en="Local tools for AI">给 AI 用的本地工具</span></div>
 <h1><span data-en="Solve it once.">这次的探索，</span><br><em data-en="Use it again.">下次直接用。</em></h1>
 <p class="intro" data-en="Let your AI check orders, trace code and save what worked. Give the recipe to another AI and run it on new data.">让 AI 对账、查代码，把做对的步骤存成配方。下次换一批数据，甚至换一个 AI，也能接着用。</p>
 <p class="promise" data-en="Just ask in your own words. Your AI writes AIR.">你只管提需求，无需学习 AIR。</p>
@@ -69,7 +69,7 @@
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" data-copy="quick" data-en="Copy command" hidden>复制安装命令</button></div>
 <p class="note" id="mode" aria-live="polite">Linux、WSL2、macOS 或 Windows Git Bash。此命令只安装 AIR。</p>
-<div class="actions"><a href="#download" data-en="Manual download ↓">手动下载 ↓</a><a href="/install.sh" download data-en="Download script ↓">下载脚本 ↓</a><a href="#preview" data-en="Try 1.2 Preview ↓">试用 1.2 预览版 ↓</a></div>
+<div class="actions"><a href="#download" data-en="Manual download ↓">手动下载 ↓</a><a href="/install.sh" download data-en="Download script ↓">下载脚本 ↓</a><a href="#compact" data-en="What’s new in 1.1.1 ↓">1.1.1 精简回显 ↓</a></div>
 </div>
 </section>
 <dialog id="setup" aria-labelledby="setup-title">
@@ -170,43 +170,26 @@ GET /v1/cart</pre></details>
 <p class="note" id="suggest" hidden></p>
 <div class="systems">
 <div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-linux-x86_64-r2.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-linux-aarch64-r2.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 <div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-macos-x86_64-r2.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-macos-aarch64-r2.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 <div class="system"><h3>Windows</h3><p>zip</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-x86_64-r2.zip">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-aarch64-r2.zip">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-x86_64.zip">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-aarch64.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note"><span data-en="Verify before extracting">解压前核对</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a> · <span data-en="Unsigned and not notarized.">发行包未签名或公证。</span> <a href="/docs/reference.html#platforms" data-en="Platform testing">查看平台验证范围</a></p>
+<p class="note"><span data-en="Verify before extracting">解压前核对</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/SHA256SUMS">SHA-256</a> · <span data-en="Unsigned and not notarized.">发行包未签名或公证。</span> <a href="/docs/reference.html#platforms" data-en="Platform testing">查看平台验证范围</a></p>
 </section>
-<section id="preview">
-<div class="kicker">AIR DAO 1.2.0-preview.1</div>
-<h2 data-en="60% fewer reply tokens in a subtitle audit">一万条字幕查漏，回显少了 60% 的 Token</h2>
-<p data-en="With --simp, your AI gets 184 for a count of 184 missing translations. When it asks for the top five videos and the three longest gaps, each table lists the column names just once.">开启 --simp 后，AI 问有多少条字幕漏译，AIR 直接回答 184。再追问漏译最多的五个视频、漏译时长最长的三条字幕，每张表只返回一次列名。</p>
-<p class="note" data-en="Three queries on 10,000 synthetic subtitles across 20 videos. This preview returned 180 tokens by default and 72 with --simp (o200k_base). Only result text was measured.">20 个视频、10,000 条模拟字幕，同一预览版执行三次查询，默认回显 180 Token，精简后 72 Token。按 o200k_base 计算，仅统计结果文本。</p>
-<div class="snippet"><pre id="preview-command">curl -fsSL https://air.auntie.top/preview.sh | sh</pre>
-<button type="button" class="primary" data-copy="preview-command" data-en="Copy preview command" hidden>复制预览版安装命令</button></div>
-<p class="note" data-en="Use Git Bash on Windows. The installer keeps 1.1.0 and your MCP settings. Try ~/.local/bin/air-dao-preview --simp --help or start a separate MCP server with --mcp --simp. Manual downloads contain air-dao.">Windows 请使用 Git Bash。脚本保留 1.1.0 和现有 MCP 配置。安装后试试 ~/.local/bin/air-dao-preview --simp --help，或用 --mcp --simp 单独启动预览服务。手动下载包内的程序名为 air-dao。</p>
-<div class="systems">
-<div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-linux-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-linux-aarch64.tar.gz">ARM64 ↓</a>
-</div>
-<div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-macos-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-macos-aarch64.tar.gz">ARM64 ↓</a>
-</div>
-<div class="system"><h3>Windows</h3><p>zip</p>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-windows-x86_64.zip">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/air-dao-1.2.0-preview.1-windows-aarch64.zip">ARM64 ↓</a>
-</div>
-</div>
-<p class="note"><span data-en="Preview checksums">预览版校验值</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0-preview.1/SHA256SUMS">SHA-256</a> · <a href="/preview.sh" download data-en="Download preview script ↓">下载预览版脚本 ↓</a> · <span data-en="Unsigned and not notarized.">发行包未签名或公证。</span></p>
+<section id="compact">
+<div class="kicker">AIR DAO 1.1.1</div>
+<h2 data-en="Shorter help by default. 60% fewer reply tokens with --simp.">默认速查帮助，--simp 精简 60% 回显 Token</h2>
+<p data-en="1.1.1 ships compact --help by default (--full --help for the full guide) and connects new MCP clients with --mcp --simp. Your AI gets 184 directly for a count of 184 missing translations, and each table lists column names just once. Existing CLI commands and bare --mcp keep full output (--mcp --full for structuredContent).">1.1.1 默认使用速查帮助（--full --help 展开完整帮助），并为新注册的 MCP 客户端默认启用 --mcp --simp。开启 --simp 后，AI 问有多少条字幕漏译，AIR 直接回答 184；再追问漏译最多的五个视频、漏译时长最长的三条字幕，每张表只返回一次列名。原有 CLI 命令和裸 --mcp 保持完整输出（需要 structuredContent 时可用 --mcp --full）。</p>
+<p class="note" data-en="Three queries on 10,000 synthetic subtitles across 20 videos (measured on 1.2.0-preview.1 with the same --simp format): 180 tokens by default vs 72 with --simp (o200k_base), result text only.">20 个视频、10,000 条模拟字幕的三次查询实测（基于同款 --simp 格式的 1.2.0-preview.1）：默认回显 180 Token，精简后 72 Token。按 o200k_base 计算，仅统计结果文本。</p>
+<p class="note"><a href="#install" data-en="Install 1.1.1 ↑">一键安装 1.1.1 ↑</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1" data-en="1.1.1 release notes">1.1.1 发行页</a> · <span data-en="Earlier releases:">历史版本：</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">1.1.0</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">1.0.0</a></p>
 </section>
 </main>
 <footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="/docs/reference.html" data-en="Technical reference">技术参考</a><a href="/LICENSE" download data-en="© 2026 · All rights reserved">© 2026 · 保留所有权利</a></footer>

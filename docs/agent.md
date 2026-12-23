@@ -1,4 +1,4 @@
-# AIR Dao 1.1.0 | Agent quick reference
+# AIR Dao 1.1.1 | Agent quick reference
 
 Use the local MCP tool `air_session` for tabular checks, joins, source search, patch previews and reusable recipes. If Python already holds decoded records and a short expression suffices, keep them there. Keep external I/O in the host. Use only authorized data.
 
@@ -23,6 +23,6 @@ Expect A=2, B=1 then only A=2. Each @name binds once. Before new input send {"pr
 - IDs must be unique and nonblank on each side. Missing payments differ from zero payments. Only matched gaps >= 19.50 enter the sum.
 - With a private catalog, try {"program":"find-cap ?sales :example"}. Check the scope of the passed samples. Substitute entire slots, then send the filled program separately.
 - For granted projects use {"program":"index @i . .rs\nfind @h @i TODO\nbudget 1000\nview @h 1"}. Check truncated and next. On STALE rebuild from current sources. Preview changes with diff. Never assume a patch was applied.
-- Check isError and the result before continuing. For exact numeric values use the JSON in content[0].text. Validate outputs against independent expectations.
+- Check isError and the result before continuing. For exact numeric values use the JSON in content[0].text. Under `--mcp --simp`, a single cell returns its value directly, tables start with a column array, and structuredContent is omitted (use `--mcp --full` if structuredContent is required). Validate outputs against independent expectations.
 - If recording is appropriate, send {"program":"history on"} before exploring. Inspect dependencies with why @name. Use {"spec":"recipes"} for freeze and parameter rules. Review exported text for private paths, literals and comments. Recording is in memory, off by default. MCP cannot save files.
-- Use {"spec":"ops"} for syntax or {"spec":""} for the short overview. CLI equivalents include air-dao --spec ops and air-dao --session. Session-only commands do not go in -e.
+- Use {"spec":"ops"} for syntax or {"spec":""} for the short overview. CLI equivalents include air-dao --help (short), air-dao --full --help (full), air-dao --spec ops and air-dao --session. Session-only commands do not go in -e.

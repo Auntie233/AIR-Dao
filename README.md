@@ -1,4 +1,4 @@
-# AIR Dao 1.1.0
+# AIR Dao 1.1.1
 
 **这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
 
@@ -10,7 +10,7 @@
 curl -fsSL https://air.auntie.top/install.sh | sh
 ```
 
-默认安装 **1.1.0**。手动下载请选择带 `-r2` 的发行包。如需旧版，请下载 [1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)。
+默认安装 **1.1.1**。如需旧版，请下载 [1.1.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0) 或 [1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0)。
 
 **免登录，无需 sudo。** 支持 Linux、WSL2、macOS 和 Windows Git Bash，自动识别 x64 或 ARM64，下载后先校验 SHA-256。运行 AIR 无需 Python、Rust 或网络。
 
@@ -22,11 +22,11 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 | Claude Code | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- claude` |
 | Gemini CLI | `curl -fsSL https://air.auntie.top/install.sh \| sh -s -- gemini` |
 
-只调用选中的客户端 CLI，写入用户级 `air`，使用本版绝对路径和 `--mcp`。不授予文件访问权限，不覆盖同名配置。重启客户端后查找 `air_session`。Claude Code 和 Gemini CLI 注册时需要 Node.js 检查配置，运行 AIR 本身无需 Node.js。
+只调用选中的客户端 CLI，写入用户级 `air`，使用本版绝对路径和 `--mcp --simp`。不授予文件访问权限，不覆盖同名配置。重启客户端后查找 `air_session`。Claude Code 和 Gemini CLI 注册时需要 Node.js 检查配置，运行 AIR 本身无需 Node.js。
 
-[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
+[查看安装脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [手动下载六个平台的发行包](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1) · [安装与卸载](https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md)
 
-1.1.0 支持从标准输入和 MCP 直接接收数据，支持稳定排序、多指标分组和按条件累计。私库配方可按用途检索、用宿主样本验证，并生成可替换参数的调用示例。
+1.1.1 默认使用速查帮助（`--full --help` 展开完整帮助），并为新注册的 MCP 客户端默认启用精简回显（`--mcp --simp`）；原有 CLI 命令和裸 `--mcp` 保持完整输出。同时保留标准输入、MCP 内联数据、稳定排序、多指标分组、按条件累计，以及可按用途检索、验证并生成调用示例的私有配方目录。
 
 ## 第一次运行
 
@@ -48,15 +48,15 @@ curl -fsSL https://air.auntie.top/install.sh | sh
   "mcpServers": {
     "air": {
       "command": "/absolute/path/air-dao",
-      "args": ["--mcp"]
+      "args": ["--mcp", "--simp"]
     }
   }
 }
 ```
 
-通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看内置配方。内置九份配方，每页最多八份，若返回 `next`，把它填在查询词后继续查看，例如 `find-cap base:* base:review-batch :brief`。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
+精简模式会在返回单值时直接给出该值，表格以列名数组开头，并省略 `structuredContent`。需要完整元数据的客户端请把 `--simp` 换成 `--full`。通过 `air_session` 发送 `{"program":"find-cap base:* brief"}` 查看内置配方。内置九份配方，每页最多八份，若返回 `next`，把它填在查询词后继续查看，例如 `find-cap base:* base:review-batch :brief`。想保留探索过程，先单独发送 `{"program":"history on"}`。用 `{"spec":"recipes"}` 查看导出和重放方法。
 
-只在需要浏览可信本地项目时，将 args 换为 `["--mcp","--project","/absolute/repo","--include",".java,.xml"]`。允许读取目录下所有匹配的可见文件，包括以后新增的文件及被 Git 忽略的文件，扩展名按 ASCII 忽略大小写。只分享个别文件时请用 `--root` 和 `--file`，详见 `air-dao --mcp --help`。MCP 只生成补丁预览，不会应用修改。
+只在需要浏览可信本地项目时，将 args 换为 `["--mcp","--simp","--project","/absolute/repo","--include",".java,.xml"]`。允许读取目录下所有匹配的可见文件，包括以后新增的文件及被 Git 忽略的文件，扩展名按 ASCII 忽略大小写。只分享个别文件时请用 `--root` 和 `--file`，详见 `air-dao --mcp --help`。MCP 只生成补丁预览，不会应用修改。
 
 ---
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="Set up native MCP, work with CSV files and logs, preview patches and extract reusable AIR Dao 1.1.0 recipes. Includes benchmark scripts." content="AIR Dao 1.1.0 开发者技术参考。安装原生 MCP、分析 CSV 和日志、检索源码、预览补丁，从会话提取可验证的 .air 配方。附性能实测与复现步骤。">
-<title data-en="Technical reference · AIR Dao 1.1.0 · Taihao × Codex">开发者技术参考 · AIR Dao 1.1.0 · Taihao × Codex</title>
+<meta name="description" data-en="Set up native MCP, work with CSV files and logs, preview patches and extract reusable AIR Dao 1.1.1 recipes. Includes benchmark scripts." content="AIR Dao 1.1.1 开发者技术参考。安装原生 MCP、分析 CSV 和日志、检索源码、预览补丁，从会话提取可验证的 .air 配方。附性能实测与复现步骤。">
+<title data-en="Technical reference · AIR Dao 1.1.1 · Taihao × Codex">开发者技术参考 · AIR Dao 1.1.1 · Taihao × Codex</title>
 <link rel="stylesheet" href="docs.css">
 <script defer src="docs.js?v=3"></script>
 <script defer src="/docs/language.js?v=2"></script>
@@ -34,7 +34,7 @@
 </nav></aside>
 <article>
 <section id="start">
-<div class="eyebrow">AIR DAO &nbsp; / &nbsp; AGENT DOCS &nbsp; / &nbsp; 1.1.0</div>
+<div class="eyebrow">AIR DAO &nbsp; / &nbsp; AGENT DOCS &nbsp; / &nbsp; 1.1.1</div>
 <h1 data-en="AIR technical reference">AIR 技术参考</h1>
 <p class="lead" data-en="Give your AI a task and tell it how to check the answer. It can use AIR to explore local data, try rules and verify results. Follow up using the same tables, or pass a tested recipe to another model.">你给出任务和判断标准。AI 用 AIR 在本地取数据、试规则、核对结果。追问时，AI 可以直接引用上一次的表。换个模型，验证过的做法也能跟着走。</p>
 <div class="flow"><a href="#mcp" data-en="Connect a client">接入客户端</a><span>→</span><a href="#agent" data-en="Agent examples">AI 调用示例</a><span>→</span><a href="#recipes" data-en="Extract a recipe">提取配方</a><span>→</span><a href="/docs/benchmarks/" data-en="Compare with Python">对比 Python</a></div>
@@ -81,15 +81,15 @@
   "mcpServers": {
     "air": {
       "command": "/absolute/path/air-dao",
-      "args": ["--mcp"]
+      "args": ["--mcp", "--simp"]
     }
   }
 }</pre></figure>
-<p><span data-en="Local file access is off by default. Choose one of the following three ">默认没有本地文件权限。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
-<figure><figcaption><span data-en="JSON · Snapshot a file at startup">JSON · 启动时复制指定文件</span><button hidden type="button" data-copy="sample-11" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-11">["--mcp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
+<p><span data-en="Local file access is off by default. Use ">默认没有本地文件权限，新客户端推荐加 </span><code>--simp</code><span data-en=" for compact replies, or "> 精简回显，需要 </span><code>structuredContent</code><span data-en=" with "> 时改用 </span><code>--full</code><span data-en=". Choose one of the following three ">。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
+<figure><figcaption><span data-en="JSON · Snapshot a file at startup">JSON · 启动时复制指定文件</span><button hidden type="button" data-copy="sample-11" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-11">["--mcp","--simp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
 <p><span data-en="Use ">用 </span><code>load @o orders.csv</code><span data-en=" to read the snapshot. Include the extension in the alias. You can grant up to 32 files totaling 16 MiB. Setting only "> 读取，别名要带扩展名。最多 32 份文件，合计 16 MiB。仅设置 </span><code>--root</code><span data-en=" does not grant directory access. Use both snapshots below for the file-based reconciliation example."> 不会开放整个目录。要运行文件版对账示例，用下面两份快照。</span></p>
-<figure><figcaption><span data-en="JSON · Two snapshots for reconciliation">JSON · 两份对账快照</span><button hidden type="button" data-copy="sample-12" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-12">["--mcp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
-<figure><figcaption><span data-en="JSON · Read project files on demand">JSON · 按需读取项目源码</span><button hidden type="button" data-copy="sample-13" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-13">["--mcp","--project","/absolute/project","--include",".java,.xml"]</pre></figure>
+<figure><figcaption><span data-en="JSON · Two snapshots for reconciliation">JSON · 两份对账快照</span><button hidden type="button" data-copy="sample-12" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-12">["--mcp","--simp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
+<figure><figcaption><span data-en="JSON · Read project files on demand">JSON · 按需读取项目源码</span><button hidden type="button" data-copy="sample-13" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-13">["--mcp","--simp","--project","/absolute/project","--include",".java,.xml"]</pre></figure>
 <p><span data-en="Choose a trusted directory. All visible matching files are readable, including new files and those ignored by Git. The default read budget is 256 MiB per request and 1 GiB per connection. Project mode excludes snapshots and private catalogs. Use ">使用可信目录。所有匹配的可见文件都可读，包括后来新增及 Git 忽略的文件。默认读取预算为每次请求 256 MiB、每个连接 1 GiB。项目模式不能同时使用快照或私库。用 </span><code>stats</code><span data-en=" to check usage."> 查看用量。</span></p>
 </details>
 </section>
@@ -100,12 +100,12 @@
 <p><span data-en="Use Linux, WSL2, macOS or Git Bash on Windows. To configure Codex, Claude Code or Gemini CLI at the same time, ">在 Linux、WSL2、macOS 或 Windows Git Bash 中运行。想顺便配置 Codex、Claude Code 或 Gemini CLI，可直接在</span><a href="/#install" data-en="select your client on the home page">首页选择客户端</a><span data-en=" and copy its command.">，复制对应命令。</span></p>
 <figure><figcaption>Shell<button hidden type="button" data-copy="sample-14" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-14">curl -fsSL https://air.auntie.top/install.sh | sh</pre></figure>
 <p><span data-en="The installer verifies the package for your platform and prints the version and executable path. AIR runs offline without Python or Rust. You can also ">安装器会校验对应平台的发行包，打印版本和可执行文件路径。运行时无需 Python、Rust 或联网。也可以</span><a href="/#download" data-en="download the package">手动下载</a><span data-en=" and extract it yourself.">并解压。</span></p>
-<p id="platforms"><b data-en="Platform coverage for 1.1.0">1.1.0 平台验证范围</b><span data-en=" We tested bundled examples, project reads and native MCP on Linux x64 and Windows x64. We cross-compiled and checked the packages for Linux ARM64, Windows ARM64 and both macOS targets. They still need testing on those devices. Private catalogs are unavailable on Windows.">　Linux x64 和 Windows x64 已运行随包示例、项目读取和原生 MCP。Linux ARM64、Windows ARM64 和两种 macOS 版本完成了交叉构建和发行包校验，尚未在对应设备上运行。Windows 不开放私有配方目录。</span></p>
+<p id="platforms"><b data-en="Platform coverage for 1.1.1">1.1.1 平台验证范围</b><span data-en=" We tested bundled examples, project reads, native MCP, compact output and installer checks on Linux x64. We cross-compiled and checked the packages for Linux ARM64, Windows x64, Windows ARM64 and both macOS targets. They still need testing on those devices. Private catalogs are unavailable on Windows.">　Linux x64 已运行随包示例、项目读取、原生 MCP、精简回显和安装器测试。Linux ARM64、Windows x64、Windows ARM64 和两种 macOS 版本完成了交叉构建和发行包校验，尚未在对应设备上运行。Windows 不开放私有配方目录。</span></p>
 <h3 data-en="2. Run the bundled examples">2　运行随包示例</h3>
 <p><span data-en="Open the directory containing the executable shown by the installer. Check for ">进入安装器打印的程序所在目录，确认旁边有 </span><code>examples/</code><span data-en=" beside it. Start the CLI examples here. Later you’ll create a separate practice directory for recipes. In Git Bash on Windows, replace ">。下文终端示例默认从这个目录开始，保存配方时会另建练习目录。Windows Git Bash 可把 </span><code>./air-dao</code><span data-en=" with "> 写成 </span><code>./air-dao.exe</code><span data-en=".">。</span></p>
 <figure><figcaption>Shell<button hidden type="button" data-copy="sample-15" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-15">./air-dao --version
 ./air-dao --ir examples/orders.air</pre></figure>
-<p class="result"><b data-en="Expected result">预期结果</b><span data-en="The first command prints ">第一条显示 </span><code>air 1.1.0</code><span data-en=" and the second returns ">，第二条输出 </span><code>139.5</code><span data-en=".">。</span></p>
+<p class="result"><b data-en="Expected result">预期结果</b><span data-en="The first command prints ">第一条显示 </span><code>air 1.1.1</code><span data-en=" and the second returns ">，第二条输出 </span><code>139.5</code><span data-en=".">。</span></p>
 <p><span data-en="The recipe reads five orders and five payments. Only A, B and D reach the 19.50 threshold. Their shortfalls total 139.50. ">这份配方读了 5 笔订单和 5 笔付款。只有 A、B、D 的差额达到 19.50，三笔合计 139.50。</span><a href="#tables" data-en="See missing records and calculations →">查看漏单与计算明细 →</a></p>
 <h3 data-en="3. Read the instructions your agent runs">3　读懂 AI 执行的指令</h3>
 <p><span data-en="Write one instruction per line. Start with the operation, give the result a ">每行一条指令。先写动作，再给结果起一个 </span><code data-en="@name">@名字</code><span data-en=", then specify inputs and conditions. Use ">，后面写输入和条件。用 </span><code>view</code><span data-en=" for one result or "> 查看结果，用 </span><code>return</code><span data-en=" for several."> 一次取回多份结果。</span></p>

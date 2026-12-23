@@ -13,6 +13,11 @@ fail() {
 register_air_mcp() (
     cd "$work" || exit 1
     client=$1
+    # Keep pinned pre-1.1.1 installers compatible. Never rewrite an existing registration.
+    case "$version" in
+        1.0.*|1.1.0*) mode=full; set -- --mcp ;;
+        *) mode=compact; set -- --mcp --simp ;;
+    esac
     command -v "$client" >/dev/null 2>&1 || fail "$client CLI not found in PATH"
     existing() {
         printf 'AIR: %s already has a server named air. Kept it unchanged. Check its path and permissions.\n' "$client" >&2
@@ -31,7 +36,7 @@ register_air_mcp() (
             fi
             grep -Fxq "Error: No MCP server named 'air' found." "$work/status" ||
                 fail 'Cannot verify Codex configuration. Check codex mcp get air'
-            codex mcp add air -- "$program" --mcp >/dev/null 2>&1 ||
+            codex mcp add air -- "$program" "$@" >/dev/null 2>&1 ||
                 fail 'Codex registration failed'
             codex mcp get air --json >/dev/null 2>&1 ||
                 fail 'Cannot confirm Codex registration'
@@ -43,7 +48,7 @@ register_air_mcp() (
             check_air_json() {
                 node -e '
                     const fs = require("node:fs"), path = require("node:path");
-                    const [client, phase, program] = process.argv.slice(1);
+                    const [client, phase, program, mode] = process.argv.slice(1);
                     const user = require("node:os").homedir();
                     const home = client === "gemini" ? process.env.GEMINI_CLI_HOME || user
                                                       : process.env.CLAUDE_CONFIG_DIR || user;
@@ -70,10 +75,11 @@ register_air_mcp() (
                         }
                     } else {
                         const s = servers.air;
-                        if (!s || s.command !== program || !Array.isArray(s.args) ||
-                            s.args.length !== 1 || s.args[0] !== "--mcp") process.exit(1);
+                        const expected = mode === "compact" ? ["--mcp", "--simp"] : ["--mcp"];
+                        if (!s || s.command !== program ||
+                            JSON.stringify(s.args) !== JSON.stringify(expected)) process.exit(1);
                     }
-                ' "$client" "$1" "$program" >/dev/null 2>&1
+                ' "$client" "$1" "$program" "$mode" >/dev/null 2>&1
             }
             check_air_json before || {
                 case "$?" in
@@ -83,10 +89,10 @@ register_air_mcp() (
                 fail "Cannot verify $client user settings. Use manual setup"
             }
             if [ "$client" = claude ]; then
-                claude mcp add --transport stdio --scope user air -- "$program" --mcp >/dev/null 2>&1 ||
+                claude mcp add --transport stdio --scope user air -- "$program" "$@" >/dev/null 2>&1 ||
                     fail 'Claude Code registration failed'
             else
-                gemini mcp add --scope user --transport stdio air "$program" -- --mcp >/dev/null 2>&1 ||
+                gemini mcp add --scope user --transport stdio air "$program" -- "$@" >/dev/null 2>&1 ||
                     fail 'Gemini CLI registration failed'
             fi
             check_air_json after || fail "Cannot confirm $client registration"
@@ -98,7 +104,7 @@ register_air_mcp() (
 install_air_dao() (
     case "$#" in 0) client=none ;; 1) client=$1 ;; *) fail "Choose one client" ;; esac
     case "$client" in none|codex|claude|gemini) ;; *) fail "Expected codex, claude or gemini" ;; esac
-    version=1.1.0
+    version=1.1.1
     tag=dao-$version
     repo=Auntie233/AIR-Dao
     prefix=${AIR_PREFIX:-"${HOME:?}/.local"}
@@ -123,19 +129,19 @@ install_air_dao() (
         *) fail "Unsupported CPU: $cpu" ;;
     esac
     platform=$os-$arch
-    asset=air-dao-$version-$platform-r2.$suffix
+    asset=air-dao-$version-$platform.$suffix
     case "$platform" in
-        linux-x86_64) expected=80dfac7ed8364e4fab7bc5e8defc449d3c1b57ff6f1a6ebf0f5c9c46b54a07df ;;
-        linux-aarch64) expected=528ba492510e78a86c91df1eedfc34318ee266641910e174508e1b22df4d7685 ;;
-        windows-x86_64) expected=36aff3daad72a2be515566d846a944b7333d7cefe70038a5d181103f71402fad ;;
-        windows-aarch64) expected=c48fd9406a9b7c3b32009e0a19c1fb9582ffc557dd8f5cda729ad322574b1063 ;;
-        macos-x86_64) expected=196a5b684618a6b3b0e27bca0b292619264a9e2ee63c837e3644b609d44aae3b ;;
-        macos-aarch64) expected=dc37a08f5f03b88c8690abe25000b7b87b28a4062ce8b98858fb6c1efdcf6c11 ;;
+        linux-x86_64) expected=663590e5e4678125782998cd4959400c141c06d2ba2998c6410196d3d6e25371 ;;
+        linux-aarch64) expected=42aae966842e11114cfdc00418577e9b84e92cbf72461c1dc5193ccca24ced3e ;;
+        windows-x86_64) expected=f77d61e06303c4926d588b73b9a3b88666304fcd07cb9bd8fc7cbcc03a554a8a ;;
+        windows-aarch64) expected=5eb6ad3b08feb9c71c47d85c71ba6ece1e26126c4c95ca7e96d6d4f4404f40b9 ;;
+        macos-x86_64) expected=e1cffeb32931df1b48b6d0c18cc7145c1bd3e84d67ce62c0324a91678af25ff8 ;;
+        macos-aarch64) expected=3be8d4b2985b1a53ad7e56bfe365c6fb157959a2b05b4bb8e49ac7cafd0fc4a7 ;;
         *) fail "No archive for $platform" ;;
     esac
 
     base=$prefix/share/air-dao
-    dest=$base/$version-$platform-r2
+    dest=$base/$version-$platform
     bin=$prefix/bin/$exe
     mkdir -p "$base"
     work=$(mktemp -d "$base/.install.XXXXXXXX")
@@ -164,7 +170,7 @@ install_air_dao() (
     fi
     chmod 700 "$stage/$exe"
     info=$("$stage/$exe" --version)
-    # A repacked 1.1.0 reports exactly one version line.
+    # 1.1.1 reports exactly one version line.
     [ "$info" = "air $version" ] || fail 'Unexpected executable version'
 
     mkdir -p "$prefix/bin"

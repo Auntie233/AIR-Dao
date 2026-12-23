@@ -16,8 +16,8 @@ function chooseClient() {
         'Installs AIR only. Select a client to connect it too. Linux, WSL2, macOS or Windows Git Bash.');
   const target = client || t('我正在使用的 AI 客户端','my current AI client');
   get('instructions').textContent = t(
-    '请在本机安装 AIR Dao 1.1.0，接入' + target + '。先确认系统和客户端，阅读官网安装脚本 https://air.auntie.top/install.sh 再执行。保留已有配置，不授予项目文件权限。如果不支持自动接入，先说明可选方案。\n\n完成后请用 AIR 统计这三笔订单的合计金额（元） 12、8、15。告诉我实际调用结果。如果需要重启客户端，请说明重启后怎样验证。',
-    'Install AIR Dao 1.1.0 locally and connect it to ' + target + '. Check the system and client first. Review https://air.auntie.top/install.sh before running it. Keep existing configuration and grant no project file access. Explain options first if automatic setup is unavailable.\n\nUse AIR to total these three order amounts (CNY) 12, 8, 15. Report the actual result. If a restart is required, explain how to verify the connection afterwards.');
+    '请在本机安装 AIR Dao 1.1.1，接入' + target + '。先确认系统和客户端，阅读官网安装脚本 https://air.auntie.top/install.sh 再执行。保留已有配置，不授予项目文件权限。如果不支持自动接入，先说明可选方案。\n\n完成后请用 AIR 统计这三笔订单的合计金额（元） 12、8、15。告诉我实际调用结果。如果需要重启客户端，请说明重启后怎样验证。',
+    'Install AIR Dao 1.1.1 locally and connect it to ' + target + '. Check the system and client first. Review https://air.auntie.top/install.sh before running it. Keep existing configuration and grant no project file access. Explain options first if automatic setup is unavailable.\n\nUse AIR to total these three order amounts (CNY) 12, 8, 15. Report the actual result. If a restart is required, explain how to verify the connection afterwards.');
   resetCopy(get('install-copy'));
 }
 get('clients').addEventListener('change', chooseClient);
@@ -80,8 +80,8 @@ function showReplay() {
   get('due').href='/docs/demo/'+orders;
   get('paid').href='/docs/demo/'+paid;
   get('command').textContent = t(
-    '请把下列三个文件下载到独立临时目录。检查配方后，用 AIR Dao 1.1.0 执行它。依次传入应收表、实收表、门槛 '+amount+'。报告漏付、无对应订单的付款，以及达到门槛的订单编号和差额合计。不要改动我的项目。',
-    'Download the three files below into a fresh temporary folder. Review the recipe and run it in AIR Dao 1.1.0 with the orders file, payments file and '+amount+' as positional inputs. Report missing and unmatched payments, qualifying IDs and total shortfall. Leave my project unchanged.') + '\n' +
+    '请把下列三个文件下载到独立临时目录。检查配方后，用 AIR Dao 1.1.1 执行它。依次传入应收表、实收表、门槛 '+amount+'。报告漏付、无对应订单的付款，以及达到门槛的订单编号和差额合计。不要改动我的项目。',
+    'Download the three files below into a fresh temporary folder. Review the recipe and run it in AIR Dao 1.1.1 with the orders file, payments file and '+amount+' as positional inputs. Report missing and unmatched payments, qualifying IDs and total shortfall. Leave my project unchanged.') + '\n' +
     ['reconcile.air', orders, paid].map(name => 'https://air.auntie.top/docs/demo/' + name).join('\n');
   resetCopy(get('copy'));
 }
