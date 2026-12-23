@@ -1,7 +1,7 @@
 const language = document.getElementById('language');
 const labels = [...document.querySelectorAll('[data-label-en]')].map(el => [el, el.getAttribute('aria-label')]);
 const translated = [...document.querySelectorAll('[data-en]')].map(el => [el, el.tagName === 'META' ? el.content : el.textContent]);
-const localizedPaths = new Set(['/', '/docs/', '/docs/benchmarks/', '/docs/benchmarks/method.html']);
+const localizedPaths = new Set(['/', '/docs/', '/docs/reference.html', '/docs/benchmarks/archive.html', '/docs/benchmarks/', '/docs/benchmarks/method.html']);
 const localizedLinks = [...document.querySelectorAll('a[href^="/"]')].filter(link =>
   link.origin === location.origin && localizedPaths.has(link.pathname)
 );

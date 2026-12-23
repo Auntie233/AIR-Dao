@@ -1,8 +1,8 @@
-const referenceSections = new Set(['contents', 'start', 'agent', 'mcp', 'session', 'tables', 'source', 'kit', 'recipes', 'catalog', 'performance', 'help']);
+const referenceSections = new Set(['contents', 'start', 'agent', 'mcp', 'session', 'platforms', 'tables', 'source', 'kit', 'recipes', 'catalog', 'performance', 'help']);
 const choices = document.querySelectorAll('.choices a');
 function showCase() {
   if (referenceSections.has(location.hash.slice(1))) {
-    location.replace('reference.html' + location.hash);
+    location.replace('reference.html' + location.search + location.hash);
     return;
   }
   const active = Array.from(choices).find(link => link.hash === location.hash) || choices[0];

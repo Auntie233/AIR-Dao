@@ -6,8 +6,8 @@
 <meta name="description" data-en="How we benchmarked AIR Dao 1.1.0 and CPython 3.14.4. Download the measurements and the script, and see how transferring data between processes affects timing." content="AIR Dao 1.1.0 正式版与 CPython 3.14.4 实测。对比新进程、常驻查询和跨进程传输的成本。">
 <title data-en="Benchmark methods and measurements · AIR Dao 1.1.0 · Taihao × Codex">开发者参考 · 计时方法与原始记录 · AIR Dao Docs · Taihao × Codex</title>
 <link rel="stylesheet" href="../docs.css">
-<script defer src="../docs.js?v=2"></script>
-<script defer src="../language.js"></script>
+<script defer src="../docs.js?v=3"></script>
+<script defer src="../language.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
@@ -41,7 +41,7 @@
 <p><span data-en="AIR loads the program with ">AIR 用 </span><code>--ir</code><span data-en=". Python uses "> 加载程序。Python 用 </span><code>-S</code><span data-en=" to skip site initialization and "> 跳过 site 初始化，用 </span><code>csv.reader</code><span data-en=" to aggregate as it reads, without building a second input table. We time from just before process creation through receiving the result and process exit, including imports, reading, parsing, computation and output. The operating system may cache the file."> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</span></p>
 <h3 data-en="Repeat queries with both inputs in memory">连续追问，两边都保留数据</h3>
 <p><span data-en="AIR retains its input table. The Python process keeps a list of tuples with numbers already converted to integers, accumulates totals using ">AIR 会话保留输入表。Python 常驻进程保留已转换好整数的元组列表，用 </span><code>defaultdict</code><span data-en=" and sorts by product ID. Both recompute all results and exchange identical bytes over standard input and output pipes. Python runs a fixed function while AIR parses each request. Timing ends when the full reply arrives. AIR releases the output separately, outside the timer. This test excludes the initial load, model inference and MCP."> 累加，按编号排序。两边都重新计算完整结果，通过标准输入输出管道收发相同字节。Python 收到请求后直接运行固定函数，AIR 每次解析指令。计时到收到完整回复为止，AIR 在计时外单独释放输出对象。首次加载、模型推理和 MCP 不在此项内。</span></p>
-<p><span data-en="This synthetic test covers one grouping task. It does not cover pandas, Polars or databases. Matching on valid inputs does not establish equivalent handling of invalid data. ">这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。</span><a href="/docs/reference.html#performance" data-en="Compare different AIR implementations (中文)">另看 AIR 内部不同写法的对照</a><span data-en=".">。</span></p>
+<p><span data-en="This synthetic test covers one grouping task. It does not cover pandas, Polars or databases. Matching on valid inputs does not establish equivalent handling of invalid data. ">这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。</span><a href="/docs/reference.html#performance" data-en="Compare different AIR implementations">另看 AIR 内部不同写法的对照</a><span data-en=".">。</span></p>
 </section>
 <section id="repeat">
 <h2 data-en="Reproduce the grouping benchmark">万行分组的复测与记录</h2>
@@ -63,7 +63,7 @@
 <p data-en="For 900 rows, building and encoding the first request alone took 0.543 ms. Counting in Python took 0.138 ms. The follow-up reused the AIR table but still required a round trip. At 9,000 rows the payload exceeded the 64 KiB frame limit. Each query sent 10 batches and combined the counts. For this simple count, keeping the data in the original process was faster.">900 行时，首次构造并编码请求就需 0.543 毫秒，Python 就地统计只用 0.138 毫秒。追问可复用 AIR 表，仍需跨进程往返。9,000 行超出 64 KiB 单帧上限，两次都拆为 10 批传输，再合并计数。对这种简单统计，数据留在原进程更省时。</p>
 <p><span data-en="WSL2 x86_64, CPython 3.14.4. The synthetic samples repeat nine log entries 1, 100 and 1,000 times. Each round used three warm-up pairs and 30 measured pairs in alternating order. We report the median of three round medians. Timing excludes the initial decoding, service startup and final cleanup. ">WSL2 x86_64，CPython 3.14.4。合成样本为 9 行日志的 1、100、1,000 倍。每轮预热 3 对，轮换执行 30 对，取三轮中位数的中位数。不计初始解码、服务启动与末次清理。</span><a href="resident-1.1.0.csv" download data-en="Download timings by path (µs)">下载各路径汇总（微秒）</a><span data-en=". The python rows are from paired rounds, python-only from separate runs and batches from batched MCP requests.">。其中 python 为同轮测量，python-only 为单独测量，batches 为分批 MCP。</span></p>
 </section>
-<p><a href="archive.html" data-en="Development archive · Preview experiments (中文) →">开发记录 · 预览版实验归档 →</a></p>
+<p><a href="/docs/benchmarks/archive.html" data-en="Development archive · Preview experiments →">开发记录 · 预览版实验归档 →</a></p>
 </article></main>
 <footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="#compare" data-en="Back to top ↑">回到顶部 ↑</a><a href="/docs/" data-en="Back to cases">返回使用案例</a></footer>
 </body>
