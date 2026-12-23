@@ -2,6 +2,8 @@
 
 **这次的探索，下次直接用。** 用 AIR 查源码、核对数据、预览补丁，把验证过的步骤保存成可以换参重放的配方。
 
+[Docs 使用文档](https://air.auntie.top/docs/) · [内置配方](https://air.auntie.top/docs/#kit) · [性能实测与复现](https://air.auntie.top/docs/#performance)
+
 ## 一键安装正式版
 
 ```sh

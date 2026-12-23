@@ -92,19 +92,32 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
  .benefits{padding:30px 0 36px}.reasons{grid-template-columns:1fr;gap:24px;margin-top:26px}
  .reasons article{display:grid;grid-template-columns:36px 1fr;gap:4px 14px}
  .reasons svg{width:34px;height:34px;grid-row:span 2}.reasons h3{margin:0;font-size:19px}
- .reasons p{font-size:15px}.cutoffs:not([hidden]){margin:0 0 18px}
+ .reasons article>a{grid-column:2;margin-top:3px}.reasons p{font-size:15px}.cutoffs:not([hidden]){margin:0 0 18px}
 }
 @media(max-width:380px){nav{gap:10px;font-size:13px}header{gap:8px}.brand{font-size:19px;gap:7px}.seal{width:30px;height:30px}}
+nav .docs{color:var(--jade);font-weight:700}
+.metrics{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;padding:48px 0;border-bottom:1px solid var(--line)}
+.metrics h2{margin:12px 0}.metrics p{color:var(--muted)}
+.metrics a,.reasons a{color:var(--jade);display:inline-block;margin-top:12px;font-weight:600;font-size:15px}
+.chart{margin:0;min-width:0}
+.measure{display:grid;align-items:center;grid-template-columns:130px 1fr 86px;gap:14px;padding:10px 0;font-size:15px}
+.measure i{background:#dfe7db;border-radius:3px;overflow:hidden}
+.measure i:before{content:"";display:block;height:13px;width:var(--value);background:var(--jade);border-radius:3px}
+.measure:first-child i:before{background:#76948a}
+.measure strong{text-align:right;font:600 16px var(--mono)}
+.chart figcaption{margin-top:12px}
+@media(max-width:850px){nav{gap:14px}.metrics{display:block;padding:36px 0}.chart{margin-top:18px}}
+@media(max-width:550px){nav .why{display:none}.measure{grid-template-columns:110px 1fr 74px;gap:8px;font-size:14px}.measure strong{font-size:14px}}
 </style>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
-<nav><a href="#install">一键安装</a><a href="#why">为什么用 AIR</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
+<nav><a href="#install">一键安装</a><a class="why" href="#why">为什么用 AIR</a><a class="secondary" href="#performance">性能实测</a><a class="docs" href="/docs/">Docs 文档</a><a class="secondary" href="#download">手动下载</a><a class="secondary" href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="hero">
 <div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.0</div>
 <h1>这次的探索，<br><span>下次直接用。</span></h1>
-<p class="intro">为 AI 设计的本地中间语言。查源码、核对数据、预览补丁。把做对的步骤存成一份 .air 配方，换个模型也能接着用。</p>
+<p class="intro">AIR Dao 是给 AI 用的本地中间语言。用它查源码、核对数据、预览补丁。选定结果，AIR 就能从已记录的探索中提取做法，存成下一个模型能复用的 .air 配方。</p>
 <div class="install" id="install">
 <div class="row"><h2>一键安装正式版</h2>
 <a href="https://github.com/Auntie233/AIR-Dao/blob/main/install.sh" class="note">查看脚本 ↗</a></div>
@@ -117,7 +130,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
 <button type="button" id="install-copy" class="primary" aria-live="polite" hidden>复制安装命令</button></div>
 <p class="note" id="mode" aria-live="polite">免登录，无需 sudo。支持 Linux、WSL2、macOS 和 Windows Git Bash。</p>
-<div class="links"><a href="#download">手动下载 ↓</a><a href="https://github.com/Auntie233/AIR-Dao#接入-mcp">接入 MCP ↗</a><a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">旧版 1.0.0 ↗</a></div>
+<div class="links"><a href="/docs/">快速上手 →</a><a href="/docs/#mcp">接入 MCP</a><a href="/docs/#kit">9 个内置配方</a><a href="#download">手动下载 ↓</a></div>
 </div>
 <svg class="art" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
@@ -148,17 +161,17 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h25v19H5zM10 14h13M10 20h7M11 32h24V16"/><circle cx="25" cy="20" r="3"/></svg>
 <h3>追问时，复用上一步的结果</h3>
-<p>找出调用某个接口的文件，再查其中哪些写了日志。AIR 在本地会话里保留命中结果，AI 用一个名字就能继续筛选，无需把整批源码发回对话。</p>
+<p>找出调用某个接口的文件，再查其中哪些写了日志。AIR 在本地会话里保留命中结果，AI 用一个名字就能继续筛选，无需把整批源码发回对话。</p><a href="/docs/#source">试试跨文件检索 →</a>
 </article>
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h8c7 0 5 16 13 16h8M5 24h8c6 0 6-16 13-16h4M8 32h26" stroke-dasharray="2 5" opacity=".5"/><path d="M5 8h8c7 0 5 16 13 16h8m-6-6 6 6-6 6"/><circle cx="6" cy="8" r="3"/></svg>
 <h3>留下做法，省去试错</h3>
-<p>开启历史记录后，选定最终结果，<code>freeze</code> 会沿着依赖找回必要步骤，跳过无关尝试。把文件和阈值设为参数，下次换数据就能跑。</p>
+<p>开启历史记录后，选定最终结果，<code>freeze</code> 会沿着依赖找回必要步骤，跳过无关尝试。把文件和阈值设为参数，下次换数据就能跑。</p><a href="/docs/#recipes">从探索到重放 →</a>
 </article>
 <article>
 <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 5h18l7 7v23H7zM24 5v9h8M13 22l5 5 9-10"/><circle cx="14" cy="12" r="3"/></svg>
 <h3>换个模型，也能核对再用</h3>
-<p>在 Linux 或 macOS 上，新会话能按用途查找私库配方，核对通过的样本测试，再照着示例换参。配方改动后需重新验证。</p>
+<p>在 Linux 或 macOS 上，新会话能按用途查找私库配方，核对通过的样本测试，再照着示例换参。配方改动后需重新验证。</p><a href="/docs/#catalog">验证并查找配方 →</a>
 </article>
 </div>
 </section>
@@ -174,6 +187,17 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <pre id="command">./air-dao --ir examples/orders.air</pre>
 <div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">达标订单 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
 </section>
+<section class="metrics" id="performance" aria-labelledby="perf-title">
+<div><div class="kicker">AIR DAO 1.1.0 · 实测</div>
+<h2 id="perf-title">一万行订单，三个指标</h2>
+<p>按 100 个商品编号统计笔数、件数和金额。一次分组就能算完三项。继续追问时，复用已加载的表，省去启动和读表的时间。</p>
+<a href="/docs/#performance">查看测试条件和复测步骤 →</a></div>
+<figure class="chart">
+<div class="measure">三次分组再关联<i style="--value:100%"></i><strong>7.24 ms</strong></div>
+<div class="measure">一次分组<i style="--value:89.3%"></i><strong>6.46 ms</strong></div>
+<div class="measure">复用表再分组<i style="--value:16.8%"></i><strong>1.21 ms</strong></div>
+<figcaption class="note">WSL2 · 5 轮，每轮各 51 次，取各轮中位数的中位数。前两项含进程启动和 CSV 读入，第三项在同一会话内重新计算。三份 JSON 正文完全相同。</figcaption>
+</figure></section>
 <section id="download">
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
 <div class="systems">
@@ -190,7 +214,7 @@ footer{padding:22px 0 32px;border-top:1px solid var(--line);flex-wrap:wrap;gap:1
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/air-dao-1.1.0-windows-aarch64-r2.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">查看平台验证范围</a></p>
+<p class="note">解压前核对 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/SHA256SUMS-r2">SHA-256</a>。发行包未签名或公证。<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">查看平台验证范围</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">旧版 1.0.0 ↗</a></p>
 </section>
 </main>
 <footer><span>联合制作人 · Taihao × Codex</span><a href="https://github.com/Auntie233/AIR-Dao">GitHub ↗</a><a href="https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE">© 2026 · 保留所有权利</a></footer>
