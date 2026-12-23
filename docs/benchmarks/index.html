@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="用同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒。100 行结果完全一致。把同一道题发给你的 AI 试试。">
-<title>一万行订单实测 · AIR Dao 1.1.0 · Taihao × Codex</title>
+<meta name="description" data-en="AIR Dao 1.1.0 grouped 10,000 order rows in 5.42 ms. The Python standard library took 33.49 ms. All 100 results matched. Try it with your own AI." content="用同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒。100 行结果完全一致。把同一道题发给你的 AI 试试。">
+<title data-en="10,000-row benchmark · AIR Dao 1.1.0 · Taihao × Codex">一万行订单实测 · AIR Dao 1.1.0 · Taihao × Codex</title>
 <link rel="stylesheet" href="../cases.css">
 <style>
 main{padding:clamp(30px,5vw,58px) 0 35px}
 h1{margin-top:12px;text-wrap:balance}
-h1 span{white-space:nowrap}
+h1 .duration{white-space:nowrap;color:var(--jade)}
+h1 .suffix{color:inherit;white-space:normal}
 .intro{max-width:46em;font-size:clamp(16px,1.6vw,19px)}
 .pair{margin:28px 0 16px}
 .pair>div+div{border-left:1px solid var(--line)}
@@ -30,39 +31,40 @@ h1 span{white-space:nowrap}
  .try{align-items:flex-start;flex-direction:column}
 }
 </style>
+<script defer src="../language.js"></script>
 </head>
 <body>
 <header>
 <a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航"><a class="wide" href="/#why">产品优势</a><a href="/docs/">案例</a><a class="wide" href="/#performance">性能实测</a><a class="start" href="/#install">一键安装</a></nav>
+<nav aria-label="站点导航" data-label-en="Main navigation"><a class="wide" href="/#why" data-en="Why AIR">产品优势</a><a href="/docs/" data-en="Cases">案例</a><a class="wide" href="/#performance" data-en="Speed">性能实测</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
 </header>
 <main id="compare">
-<div class="label">AIR Dao 1.1.0　与　Python 3.14.4 标准库实测</div>
-<h1>一万行订单，<span>5.42 毫秒</span>汇总。</h1>
-<p class="intro">每款商品卖了多少件，收了多少钱？我们让 AIR 和 Python 分别处理同一份模拟订单，逐行核对了 100 款商品的订单行数、件数和销售额。<b>所有结果完全一致。</b></p>
-<section class="pair" id="paired" aria-label="两种场景下的工具耗时">
+<div class="label" data-en="AIR Dao 1.1.0 vs. Python 3.14.4 standard library">AIR Dao 1.1.0　与　Python 3.14.4 标准库实测</div>
+<h1><span data-en="10,000 order rows in ">一万行订单，</span><span class="duration" data-en="5.42 ms">5.42 毫秒</span><span class="suffix" data-en=".">汇总。</span></h1>
+<p class="intro"><span data-en="How many units did each product sell, and how much revenue did it generate? We used the same sample orders and checked row counts, quantities and sales totals for all 100 products. ">每款商品卖了多少件，收了多少钱？我们让 AIR 和 Python 分别处理同一份模拟订单，逐行核对了 100 款商品的订单行数、件数和销售额。</span><b data-en="Every result matched.">所有结果完全一致。</b></p>
+<section class="pair" id="paired" aria-label="两种场景下的工具耗时" data-label-en="Tool timings for two starting conditions">
 <div>
-<h2>从同一份文件开始</h2>
-<p class="result">AIR 用时少了约 84%</p>
-<p>从启动工具、读取文件到拿到全部结果。</p>
-<div class="row">AIR<div class="track"><i style="width:16.2%"></i></div><b>5.42 毫秒</b></div>
-<div class="row python">Python<div class="track"><i></i></div><b>33.49 毫秒</b></div>
+<h2 data-en="From the same local file">从同一份文件开始</h2>
+<p class="result" data-en="AIR took about 84% less time">AIR 用时少了约 84%</p>
+<p data-en="Includes startup, reading the file and returning every result.">从启动工具、读取文件到拿到全部结果。</p>
+<div class="row">AIR<div class="track"><i style="width:16.2%"></i></div><b data-en="5.42 ms">5.42 毫秒</b></div>
+<div class="row python">Python<div class="track"><i></i></div><b data-en="33.49 ms">33.49 毫秒</b></div>
 </div>
 <div>
-<h2>数据已加载，再算一次</h2>
-<p class="result">AIR 用时少了约 36%</p>
-<p>两边都保留原始数据，重新汇总全部订单。</p>
-<div class="row">AIR<div class="track"><i style="width:64%"></i></div><b>0.88 毫秒</b></div>
-<div class="row python">Python<div class="track"><i></i></div><b>1.37 毫秒</b></div>
+<h2 data-en="With data already loaded">数据已加载，再算一次</h2>
+<p class="result" data-en="AIR took about 36% less time">AIR 用时少了约 36%</p>
+<p data-en="Both tools kept the inputs in memory and recalculated all totals.">两边都保留原始数据，重新汇总全部订单。</p>
+<div class="row">AIR<div class="track"><i style="width:64%"></i></div><b data-en="0.88 ms">0.88 毫秒</b></div>
+<div class="row python">Python<div class="track"><i></i></div><b data-en="1.37 ms">1.37 毫秒</b></div>
 </div>
 </section>
-<p class="note">每组以该组的 Python 耗时为基准，条形越短越快。WSL2 上各测 5 轮，每轮 40 次，取各轮中位数的中位数。只计工具处理时间，不含下载和 AI 思考、回复时间。</p>
+<p class="note" data-en="Each chart uses its own Python time as the baseline. Shorter bars mean less time. We ran five rounds of 40 trials per tool on WSL2 and report the median of the round medians. Timings exclude downloads, AI reasoning and response generation.">每组以该组的 Python 耗时为基准，条形越短越快。WSL2 上各测 5 轮，每轮 40 次，取各轮中位数的中位数。只计工具处理时间，不含下载和 AI 思考、回复时间。</p>
 <section class="try">
-<div><h2>换你的 AI 来算这份订单。</h2><p>数据和问题都准备好了，复制给 AI，就能对照答案。</p></div>
-<a href="/docs/#sales">试跑一万行订单 →</a>
+<div><h2 data-en="Try it with your AI.">换你的 AI 来算这份订单。</h2><p data-en="Copy the prompt and sample data link, then check the answer.">数据和问题都准备好了，复制给 AI，就能对照答案。</p></div>
+<a href="/docs/#sales" data-en="Try 10,000 rows →">试跑一万行订单 →</a>
 </section>
-<div class="more" id="repeat"><a href="../sales.csv" download>下载模拟订单</a><a href="method.html#paired">查看计时方法和原始记录</a><a id="resident" href="method.html#resident">开发者集成参考</a></div>
+<div class="more" id="repeat"><a href="../sales.csv" download data-en="Download sample CSV">下载模拟订单</a><a href="/docs/benchmarks/method.html#paired" data-en="Method and measurements">查看计时方法和原始记录</a><a id="resident" href="/docs/benchmarks/method.html#resident" data-en="Host integration test">开发者集成参考</a></div>
 </main>
-<footer><span>联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><nav aria-label="更多资料"><a href="../reference.html">技术参考</a><a href="/">返回首页</a></nav></footer>
+<footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><nav aria-label="更多资料" data-label-en="More resources"><a href="../reference.html" data-en="Technical reference (中文)">技术参考</a><a href="/" data-en="Home">返回首页</a></nav></footer>
 </body>
 </html>

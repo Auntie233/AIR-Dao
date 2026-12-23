@@ -131,7 +131,7 @@ async function suggestPlatform() {
 }
 function render() {
   for (const link of document.querySelectorAll('a[href^="/docs/"]')) {
-    if (link.pathname === "/docs/") link.setAttribute('href', link.pathname + (english ? '?lang=en' : '') + link.hash);
+    if (link.pathname === "/docs/" || link.pathname === "/docs/benchmarks/") link.setAttribute('href', link.pathname + (english ? '?lang=en' : '') + link.hash);
   }
   document.documentElement.lang=t('zh-CN','en');
   for(const [node,zh] of translated) node.textContent=t(zh,node.dataset.en);

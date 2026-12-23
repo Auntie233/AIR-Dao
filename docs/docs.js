@@ -1,5 +1,6 @@
 if (navigator.clipboard) {
   for (const box of document.querySelectorAll('figure')) {
+    if (box.querySelector('[data-copy]')) continue;
     const code = box.querySelector('pre');
     const copy = document.createElement('button');
     copy.type = 'button';

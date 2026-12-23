@@ -6,7 +6,8 @@
 <meta name="description" data-en="Try AIR Dao with your AI. Copy example prompts, check the answers and see measured times for slow requests, payments and 10,000 order rows." content="复制一道题发给 AI，看看 AIR Dao 查慢接口、找漏款、汇总一万行订单要多久。附示例数据、参考答案和正式版实测。">
 <title data-en="Examples · AIR Dao 1.1.0 · Taihao × Codex">使用案例 · AIR Dao 1.1.0 · Taihao × Codex</title>
 <link rel="stylesheet" href="cases.css">
-<script defer src="cases.js"></script>
+<script defer src="language.js"></script>
+<script defer src="cases.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -82,7 +83,7 @@
 <div class="follow"><div><div class="label" data-en="Same orders, identical 100-row result">同一份订单，同样的 100 行汇总</div><p data-en="How long did Python take?">换成 Python 要多久？</p></div>
 <div><p data-en="Starting from the same local file, AIR took 5.42 ms and Python took 33.49 ms.">从本地文件开始，AIR 用了 5.42 毫秒，Python 用了 33.49 毫秒。</p><small data-en="With data already loaded, recalculating took 0.88 ms for AIR and 1.37 ms for Python.">数据都已载入时，再算一次分别用了 0.88 和 1.37 毫秒。</small></div></div>
 </section>
-<p class="note"><span data-en="These local AIR Dao 1.1.0 medians exclude downloads, AI reasoning and response generation. ">以上为 AIR Dao 1.1.0 在本机处理示例数据的实测中位数，不含下载、AI 思考和回复时间。</span><a href="benchmarks/" data-en="Compare with Python (中文) →">查看与 Python 的对照实测 →</a></p>
+<p class="note"><span data-en="These local AIR Dao 1.1.0 medians exclude downloads, AI reasoning and response generation. ">以上为 AIR Dao 1.1.0 在本机处理示例数据的实测中位数，不含下载、AI 思考和回复时间。</span><a href="/docs/benchmarks/" data-en="Compare with Python →">查看与 Python 的对照实测 →</a></p>
 <details><summary data-en="How did we measure these times?">这些时间是怎么测的？</summary>
 <p data-en="For the first two tasks, we ran five independent sessions on Linux x86-64 with five warm-ups and 51 measured runs each. We report the median of the session medians. Timing starts when the client sends prepared data or a follow-up and ends when it receives the result. This includes communication and excludes service startup. The initial payment check took three requests. Follow-ups reused data in the same session.">前两题在 Linux x86-64 的 5 个独立会话中各预热 5 轮、测 51 轮，取各会话中位数的中位数。计时从客户端发送已整理好的数据或追问开始，到收到工具结果为止，包含通信，不含服务启动。对账首问含 3 次请求。追问在同一会话复用数据。</p>
 <p data-en="For the 10,000-row task, we timed startup, reading the local file, grouping and returning all 100 rows. Selecting the first three products, converting to CNY and writing the answer were outside the timer. Times vary by device and approach.">万行订单按本地文件计时，包含启动、读取、分组和输出全部 100 行。挑选前三款、换算成元和组织回答不计入。设备和 AI 选择的做法都会影响耗时。</p></details>

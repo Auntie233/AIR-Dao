@@ -71,3 +71,12 @@ footer span{color:var(--muted)}
 header nav .start{padding:8px 14px;background:var(--jade);color:white;border-radius:8px;font-weight:600}
 header nav .start:hover{background:#104e43;text-decoration:none}
 @media(max-width:740px){header .wide{display:none}header nav .start{padding:7px 10px}}
+#language{color:var(--ink);border-color:var(--line);font-weight:600;padding:5px 9px}
+#language:hover{background:#e2eee1}
+@media(max-width:390px){
+  .wrap,header nav{gap:7px}
+  #language{padding:4px 6px}
+  .brand{font-size:17px;gap:5px}
+  header nav{font-size:13px}
+  header nav .start{padding:7px 8px}
+}
