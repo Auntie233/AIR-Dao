@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="预览版实验归档。从日志计数到十二轮跨会话接力，对照 AIR Dao 和 Python 的执行时间、工具往返和完整解题成本。">
+<title>预览版实验归档 · AIR Dao Docs · Taihao × Codex</title>
+<link rel="stylesheet" href="../docs.css">
+<script defer src="../docs.js"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
+<nav aria-label="站点导航"><a href="/" class="wide">首页</a><a href="/docs/">Docs</a><a class="jump" href="#contents">目录 ↓</a><a href="/#install" class="wide">一键安装</a><a class="wide" href="/docs/agent.md">AI 速查表</a></nav>
+</div></header>
+<main>
+<aside id="contents"><nav aria-label="实验目录">
+<strong>历史实验 · 1.1 预览版</strong>
+<a href="#compare">实验范围</a>
+<a href="#resident">数据已在 Python</a>
+<a href="#logs">日志关联与生成测试</a>
+<a href="#relay">十二轮 AI 接力</a>
+<a href="#choice">AI 主动选了什么</a>
+</nav></aside>
+<article>
+<section id="compare">
+<div class="eyebrow">AIR DAO &nbsp; / &nbsp; ARCHIVE</div>
+<h1>预览版实验归档</h1>
+<p class="lead">本页保留开发阶段的观测记录。版本、输入和测量条件不同，不能据此判断正式版的表现。</p>
+<p><a href="./">查看 1.1.0 正式版实测 →</a></p>
+</section>
+<section id="resident">
+<div class="eyebrow">PREVIEW.1 / PREVIEW.2</div>
+<h2>日志在哪里，影响工具选择</h2>
+<p>两次实验都按状态码筛选日志，再按错误码计数。第一次从管道拿到原始数据，第二次从 Python 里已经解码好的字典列表开始。</p>
+<h3>从管道启动新进程 · Preview.1</h3>
+<table><thead><tr><th>输入</th><th>AIR</th><th>Python</th></tr></thead><tbody>
+<tr><td>9 行</td><td>2.46 ms</td><td>34.45 ms</td></tr>
+<tr><td>9,000 行</td><td>9.84 ms</td><td>51.12 ms</td></tr>
+</tbody></table>
+<p>两边输入字节相同，核对各项计数，输出包装不同。含启动、传入、运行、输出和退出。每轮预热 2 次、正式测 30 次。<a href="pipe.csv" download>分轮 P50、P95 和进程峰值</a>。</p>
+<h3>Python 已经有对象 · Preview.2</h3>
+<table><thead><tr><th>已解码行数</th><th>AIR · 常驻 MCP</th><th>Python 就地统计</th></tr></thead><tbody>
+<tr><td>9 行</td><td>0.597 / 0.470</td><td>0.030 / 0.006</td></tr>
+<tr><td>900 行</td><td>5.139 / 0.506</td><td>0.192 / 0.098</td></tr>
+<tr><td>9,000 行</td><td>58.536 / 58.462</td><td>1.702 / 1.099</td></tr>
+</tbody></table>
+<p>每格为首次查询 / 修改条件后查询的中位耗时，单位毫秒。条件从状态码 ≥ 500 改为 ≥ 503，命中数也变了。900 行首次传数，光构造和编码请求就用了 0.742 毫秒。小批量第二次可复用 <code>@in</code>。9,000 行超出单帧上限，需分 10 批，改条件后还要重新传输。</p>
+<p>从 Python 已持有对象计到取得同型字典，含必要的传输和往返，不含初始解析、最终清理。每轮预热 3 对、正式测 30 对。以上两项均为 WSL 下 CPython 3.14.4，取三轮 P50 的中位数。<a href="in-memory.csv" download>各路径计时汇总（微秒）</a>。</p>
+</section>
+<section id="logs">
+<div class="eyebrow">PREVIEW.4 / PREVIEW.6</div>
+<h2>分析异常，关联订单，生成测试</h2>
+<p>常驻的 Rust 宿主和 Python 函数每次都从相同的原始 JSON 与 CSV 开始。统计 5xx、找缺单、关联订单并生成 Rust 测试断言，核验三张表和断言文本的完整输出。</p>
+<table><thead><tr><th>日志量</th><th>AIR 普通调用</th><th>AIR 复用计划</th><th>Python</th></tr></thead><tbody>
+<tr><td>6 条</td><td>0.290</td><td>0.150</td><td>0.104</td></tr>
+<tr><td>900 条</td><td>0.716</td><td>0.526</td><td>0.707</td></tr>
+<tr><td>9,000 条</td><td>3.809</td><td>3.516</td><td>6.570</td></tr>
+<tr><td>30,000 条</td><td>17.308</td><td>16.677</td><td>22.268</td></tr>
+</tbody></table>
+<p>表中是 Preview.6 的热调用 P50，单位毫秒。每轮预热 4 次、正式测 40 次。复用计划指 Rust 宿主持有已准备的配方，每批仍重新解析数据。CLI 和 MCP 不会自动走这条路径。6 条日志时首次准备在内的调用为 0.623 毫秒，Python 首次为 0.188 毫秒。</p>
+<p>更早的 Preview.4 在 6、900、9,000 条时普通调用均落后于同场 Python，9,000 条分别为 11.055 和 5.981 毫秒。当时每轮正式测 35 次。两个版本的结果仅作各自同场比较。</p>
+<p>均取三轮中位数，不计进程启动、外部取数、跨进程传输和判分。普通 AIR 的重置时间另计，Python 用常规标准库实现，没有额外模拟全部校验。分轮数据还收录同一任务的其他匹配量和数据形态。<a href="logs.csv" download>下载分轮数据</a>，plain 为 Preview.4 普通调用，current 和 held 为 Preview.6 普通调用和复用计划。</p>
+</section>
+<section id="relay">
+<div class="eyebrow">PREVIEW.6 / PREVIEW.7</div>
+<h2>程序跑得快，AI 就交卷得快吗？</h2>
+<p>两场实验各有三组，每组十二轮，每轮使用同一模型的新上下文，不继承聊天记录。两组分别用 AIR、Python，第三组自由选择。每组从空库开始，宿主为各组提供相同的程序和说明卡片交接机制。每场同轮使用相同任务与输入。</p>
+<table><thead><tr><th>累计用时</th><th>AIR</th><th>Python</th><th>自由选择</th></tr></thead><tbody>
+<tr><td>第一场 · P6</td><td>168.38 s</td><td>70.43 s</td><td>75.28 s</td></tr>
+<tr><td>第二场 · P7</td><td>94.86 s</td><td>85.16 s</td><td>81.79 s</td></tr>
+</tbody></table>
+<p>每组每场都通过了 12 道公开题及 24 份预设隐藏输入。第一场有一道非重叠搜索题，AIR 组花了 98.34 秒。事后另加的 32 次源码样本执行中，AIR 组通过 24 次，另两组各 32 次。重复使用的 AIR 答卷在超过 256 处命中时有缺陷。第二场换了题，不能用两场总时间之差来评价版本进步。</p>
+<h3>第二场，时间都花在了哪里？</h3>
+<p>三类任务为计算连续帧间隔、检查翻译缺项、计算像素交集。每组新写 3 次、原样调用 6 次、修改 3 次。</p>
+<table><thead><tr><th>阶段或指标</th><th>AIR</th><th>Python</th></tr></thead><tbody>
+<tr><td>首次解决 3 题</td><td>33.68 s</td><td>20.45 s</td></tr>
+<tr><td>原样复用 6 次</td><td>28.98 s</td><td>34.91 s</td></tr>
+<tr><td>修改规则 3 次</td><td>32.20 s</td><td>29.80 s</td></tr>
+<tr><td>其中公开执行与核验</td><td>0.142 s</td><td>0.416 s</td></tr>
+<tr><td>提交源码</td><td>1,020 B</td><td>3,855 B</td></tr>
+<tr><td>查阅帮助</td><td>7 次</td><td>0 次</td></tr>
+<tr><td>宿主往返</td><td>38 次</td><td>33 次</td></tr>
+</tbody></table>
+<p>AIR 组少交约 74% 的源码字节，累计解题却多用 9.70 秒。六次复用的时间优势集中在两轮少读旧稿的任务上，另四轮 AIR 合计 24.30 秒，Python 23.55 秒。样本不足以推出长期收益。</p>
+<p>解题时间从领题到公开终试结束，包含生成、调度、等待和工具往返，不含新上下文启动及隐藏回放。公开执行与核验包含隔离、启动和判分，已经计入总时间。第一场此项为 AIR 0.118 秒、Python 0.457 秒。源码字节不含说明卡、帮助、旧稿和调用命令，不能折算成 Token 或费用。两场都未单独测量原生 <code>freeze</code> 的收益。</p>
+<p><a href="relay.csv" download>下载两场逐轮记录</a>。free 为自由组，时间单位为微秒，hidden 为通过的预设隐藏输入数，事后补测单列。</p>
+</section>
+<section id="choice">
+<div class="eyebrow">PREVIEW.7 / PREVIEW.13</div>
+<h2>AI 会主动选 AIR 吗？</h2>
+<p>在两场接力的自由组里，十二轮都用了 Python。两场领题时先列 Python，再列 AIR，两场的参与者都接触过含 AIR 经验的本机指令。每场只有前三轮从空白开始，后九轮已有 Python 程序可接手。把十二轮看成十二次独立的首次选择，会高估样本量。</p>
+<p>后来在 Preview.13 的两道配方复用题里，宿主预先展示了匹配的能力。八个独立上下文中，两个选了 AIR，六个选了 Python，八份首答都正确。两个选择 AIR 的上下文都看到了填好参数的示例。两组为事后追加，每种展示条件只有一次观察。参与者有本机 AIR 相关背景，不能据此估计陌生模型的采用率，也不能确定哪一条提示导致选择变化。</p>
+<p><a href="/docs/#agent">查看给智能体的调用示例 →</a></p>
+</section>
+</article></main>
+<footer><span>联合制作人 · Taihao × Codex</span><a href="#compare">回到顶部 ↑</a><a href="/docs/">返回使用文档</a></footer>
+</body>
+</html>

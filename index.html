@@ -195,20 +195,19 @@ nav .docs{color:var(--jade);font-weight:700}
 <div class="output result" aria-live="polite" aria-atomic="true"><span id="orders">预期 · 达标 A、B、D</span><strong id="sum">合计 139.5</strong></div></div>
 </section>
 <section class="metrics" id="performance" aria-labelledby="perf-title">
-<div><div class="kicker">AIR DAO &nbsp; / &nbsp; PYTHON</div>
-<h2 id="perf-title">AI 选哪种工具更快？</h2>
-<p>同一万行订单，分组求三项指标，AIR 在这次实测中更快。但数据已经在 Python 手里，只要做一次简单计数，转交 AIR 的时间就可能超过计算本身。</p>
-<a href="/docs/benchmarks/">看完整对照、分轮记录和复测方法 →</a></div>
+<div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
+<h2 id="perf-title">AI 处理一万行订单要多久？</h2>
+<p>让 AI 按商品统计笔数、件数和金额。两边用同一份 CSV，返回相同的 100 行 JSON。这里测的是工具执行时间，不含模型思考。</p>
+<a href="/docs/benchmarks/">查看正式版对照和复测脚本 →</a></div>
 <div class="chart">
-<table aria-label="AIR 与 Python 执行及 AI 解题耗时">
-<thead><tr><th>任务与版本</th><th>AIR</th><th>Python</th></tr></thead>
+<table aria-label="一万行 CSV 分组耗时">
+<thead><tr><th>数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
 <tbody>
-<tr><th>万行分组 · 新进程<small>1.1.0 · 启动至退出</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
-<tr><th>万行分组 · 已加载<small>1.1.0 · 常驻进程</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
-<tr><th>Python 已有 900 行日志<small>Preview.2 · 传到 MCP 或就地统计</small></th><td>5.139 ms</td><td><strong>0.192 ms</strong></td></tr>
-<tr><th>AI 接力完成 12 轮任务<small>Preview.7 · 含思考、调度与工具往返</small></th><td>94.86 s</td><td><strong>85.16 s</strong></td></tr>
+<tr><th>从文件开始<small>新进程，含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
+<tr><th>双方都已加载<small>常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
 </tbody></table>
-<p class="note">前三行取各轮中位数的中位数，末行是整组累计时间。仅比较同一行，粗体为用时较短的一方。</p>
+<p class="note">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。</p>
+<a href="/docs/benchmarks/#resident">数据已在 Python 手里时，值得转交吗？ →</a>
 </div></section>
 <section id="download">
 <div class="row"><h2>选择你的平台</h2><a href="https://github.com/Auntie233/AIR-Dao/blob/main/INSTALL.md">一键安装与离线安装 ↗</a></div>
