@@ -98,7 +98,7 @@ register_air_mcp() (
 install_air_dao() (
     case "$#" in 0) client=none ;; 1) client=$1 ;; *) fail "Choose one client" ;; esac
     case "$client" in none|codex|claude|gemini) ;; *) fail "Expected codex, claude or gemini" ;; esac
-    version=1.1.0-preview.13
+    version=1.1.0
     tag=dao-$version
     repo=Auntie233/AIR-Dao
     prefix=${AIR_PREFIX:-"${HOME:?}/.local"}
@@ -125,12 +125,12 @@ install_air_dao() (
     platform=$os-$arch
     asset=air-dao-$version-$platform.$suffix
     case "$platform" in
-        linux-x86_64) expected=90bd8a4722d332af53fa430e58fd1b621f56155e4ee644decde1c6b083bf1fd6 ;;
-        linux-aarch64) expected=f8452b6205f6aa231fea9611db0142c4861783a496b9e0025903e8e4b4a9dcc8 ;;
-        windows-x86_64) expected=e7c779d2046648f880f5251169cb2dbaee86248ba2eea6f471efb939ae912d62 ;;
-        windows-aarch64) expected=f3e076d53ed1785e0176cd8cf5d913e95425a58221dc9fa6ce0c4c95d901c2d6 ;;
-        macos-x86_64) expected=1753db29170920e94a9e02121f7d4326d7dde68041aaec315fdf90252184e685 ;;
-        macos-aarch64) expected=93d2865c95650534b38331a6958b6ef7dcd9319e19fb991e98badef56d409573 ;;
+        linux-x86_64) expected=fa670ac7f5fd9d36eb9857fedaed8d3a6ba1efa968a1fc8787349f0db139ad76 ;;
+        linux-aarch64) expected=5e3e229486c881b899d014ab395ec92fe9fed000a463ad4f6242138c576cef01 ;;
+        windows-x86_64) expected=038671bb20d092a287b67c50a9cd96143bd463a40d854a4cfa0d76ed76bc618c ;;
+        windows-aarch64) expected=59e700fe816ec46084c14aead91ec21b0d8d5a3eab7f12f415af8429153c23cf ;;
+        macos-x86_64) expected=d7f53eb4217e444025a1f980c5253709d292af7a5dfd4c1b30d6c19f844a687a ;;
+        macos-aarch64) expected=61867fd832163a5413e3d35a56da81e9c9068bae9740a6877a7242b98be00aa3 ;;
         *) fail "No archive for $platform" ;;
     esac
 

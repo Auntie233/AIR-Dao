@@ -1,6 +1,6 @@
-# AIR Dao 1.1.0-preview.13 安装
+# AIR Dao 1.1.0 安装
 
-## 一键安装预览版
+## 一键安装正式版
 
 ```sh
 curl -fsSL https://air.auntie.top/install.sh | sh
@@ -8,7 +8,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh
 
 无需 GitHub 账号、gh、sudo、Rust 或 Python。请在 Linux、WSL2、macOS 的终端或 Windows Git Bash 执行。自动选择 x64 或 ARM64。安装需要 curl、sh、tar、sha256sum 或 shasum 等常用工具，Windows Git Bash 还需 unzip。无需改动系统配置。
 
-[查看脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [预览版发行包与 SHA256SUMS](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0-preview.13)
+[查看脚本](https://github.com/Auntie233/AIR-Dao/blob/main/install.sh) · [正式版发行包与 SHA256SUMS](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0)
 
 ## 一键安装并配置 MCP
 
@@ -37,13 +37,13 @@ curl -fsSL https://air.auntie.top/install.sh | sh -s -- gemini
 
 ## 固定版本与自动化安装
 
-官网短命令默认安装预览版，发行包从 GitHub Releases 下载。安装成功后会打印版本和程序路径。默认情况下，管道的退出码可能掩盖下载失败。自动化任务建议用下面的命令锁定 1.1.0-preview.13，脚本下载失败时会返回非零退出码。
+官网短命令默认安装正式版，发行包从 GitHub Releases 下载。安装成功后会打印版本和程序路径。默认情况下，管道的退出码可能掩盖下载失败。自动化任务建议用下面的命令锁定 1.1.0，脚本下载失败时会返回非零退出码。
 
 ```sh
-(s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/install.sh) && sh -c "$s")
+(s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/install.sh) && sh -c "$s")
 ```
 
-需要[稳定版 1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) 时，使用该版本的独立安装命令。
+需要[旧版 1.0.0](https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0) 时，使用该版本的独立安装命令。
 
 ```sh
 (s=$(curl -qfsSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.0.0/install.sh) && sh -c "$s")
@@ -54,7 +54,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh -s -- gemini
 希望分步执行时，先下载，阅读脚本后再运行。若下载失败，请先检查网络及 GitHub 可达性。
 
 ```sh
-curl -qfSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0-preview.13/install.sh -o install.sh
+curl -qfSL https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.0/install.sh -o install.sh
 ```
 
 仅在下载成功并检查本次下载的脚本后，运行下面这条命令。
@@ -83,10 +83,14 @@ AIR_PACKAGE_DIR="$PWD" sh ./install.sh
 ./air-dao --ir examples/orders.air
 ```
 
-版本应为 1.1.0-preview.13，对账结果应为 139.5。MCP 客户端使用绝对路径和参数 `["--mcp"]`，默认不共享文件。配置示例见安装目录中的 README.md。Windows 原生客户端可在 Git Bash 中用 `cygpath -m "$PWD/air-dao.exe"` 取得路径。
+版本应为 1.1.0，对账结果应为 139.5。MCP 客户端使用绝对路径和参数 `["--mcp"]`，默认不共享文件。配置示例见安装目录中的 README.md。Windows 原生客户端可在 Git Bash 中用 `cygpath -m "$PWD/air-dao.exe"` 取得路径。
+
+手动解压时请使用空目录，保留压缩包根目录的文件。使用 tar 时不要加 `--strip-components=1`。
+
+升级后检查实际运行的路径和 `--version`。已有同名命令和 MCP 配置会保留旧路径。Linux 和 macOS 私库用户请在可信宿主上确认原验证样本仍适用，再用安装器打印的 1.1.0 绝对路径执行 `"/absolute/path/to/air-dao" --catalog PATH --verify NAME < cases.json`。旧版本的验证记录显示为 `stale`，重新验证通过后才会生成调用示例。
 
 ## 重装与卸载
 
 相同版本目录内容不同会停止，换空前缀即可。意外中断后若产生 .lock 空目录，请先确认没有安装进程再移除该空目录。卸载前先确认 bin 下的命令和本版程序确为同一文件，仅移除安装器创建的链接及对应版本目录。保留原有命令、用户程序与数据。
 
-联合制作人 · Taihao × Codex　[权利说明](https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0-preview.13/LICENSE)
+联合制作人 · Taihao × Codex　[权利说明](https://github.com/Auntie233/AIR-Dao/blob/dao-1.1.0/LICENSE)
