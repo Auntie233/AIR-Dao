@@ -3,68 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="AIR Dao 1.1.0 grouped 10,000 order rows in 5.42 ms. The Python standard library took 33.49 ms. All 100 results matched. Try it with your own AI." content="用同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒。100 行结果完全一致。把同一道题发给你的 AI 试试。">
-<title data-en="10,000-row benchmark · AIR Dao 1.1.0 · Taihao × Codex">一万行订单实测 · AIR Dao 1.1.0 · Taihao × Codex</title>
-<link rel="stylesheet" href="../cases.css">
-<style>
-main{padding:clamp(30px,5vw,58px) 0 35px}
-h1{margin-top:12px;text-wrap:balance}
-h1 .duration{white-space:nowrap;color:var(--jade)}
-h1 .suffix{color:inherit;white-space:normal}
-.intro{max-width:46em;font-size:clamp(16px,1.6vw,19px)}
-.pair{margin:28px 0 16px}
-.pair>div+div{border-left:1px solid var(--line)}
-.result{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.04em;color:var(--jade);font-weight:680}
-.row{display:grid;grid-template-columns:4.2em 1fr 6.1em;gap:10px;align-items:center;margin-top:16px;font-size:15px;font-variant-numeric:tabular-nums}
-.row b{text-align:right}
-.track{background:#e6ede4;border-radius:5px}
-.track i{display:block;background:var(--jade);height:12px;border-radius:inherit}
-.python i{background:#72867e}
-.try{background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px clamp(20px,3vw,36px);margin-top:26px}
-.try p{color:#cce6d8;margin-top:5px}
-.try a{display:inline-block;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:650;color:var(--ink);background:#baf1ce;white-space:nowrap}
-.try a:hover{background:white}
-.more{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px}
-@media(max-width:760px){
- .pair>div+div{border:0;border-top:1px solid var(--line)}
- .row{gap:6px;font-size:14px}
- .try{align-items:flex-start;flex-direction:column}
-}
-</style>
+<meta name="description" data-en="AIR Dao 1.1.0 grouped 10,000 order rows in 5.42 ms vs 33.49 ms for the Python standard library. All 100 SKU totals matched. Includes reproducible scripts." content="同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒，100 行结果完全一致。附完整复测脚本与分轮原始记录。">
+<title data-en="Benchmarks · AIR Dao · Taihao × Codex">性能实测 · AIR Dao · Taihao × Codex</title>
+<link rel="stylesheet" href="../cases.css?v=111r2">
 <script defer src="../language.js?v=2"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航" data-label-en="Main navigation"><a class="wide" href="/#why" data-en="Why AIR">产品优势</a><a href="/docs/" data-en="Cases">案例</a><a class="wide" href="/#performance" data-en="Speed">性能实测</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
+<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<nav aria-label="主导航" data-label-en="Main navigation">
+<a class="secondary" href="/#compare" data-en="Why AIR">为什么用 AIR</a>
+<a class="secondary" href="/#handoff" data-en="Recipes">配方接力</a>
+<a href="/docs/" data-en="Cases">使用案例</a>
+<a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a>
+<button type="button" id="language" hidden lang="en">EN</button>
+<a class="primary" href="/#install" data-en="Install">一键安装</a>
+</nav>
 </header>
+
 <main id="compare">
-<div class="label" data-en="AIR Dao 1.1.0 vs. Python 3.14.4 standard library">AIR Dao 1.1.0　与　Python 3.14.4 标准库实测</div>
-<h1><span data-en="10,000 order rows in ">一万行订单，</span><span class="duration" data-en="5.42 ms">5.42 毫秒</span><span class="suffix" data-en=".">汇总。</span></h1>
-<p class="intro"><span data-en="How many units did each product sell, and how much revenue did it generate? We used the same sample orders and checked row counts, quantities and sales totals for all 100 products. ">每款商品卖了多少件，收了多少钱？我们让 AIR 和 Python 分别处理同一份模拟订单，逐行核对了 100 款商品的订单行数、件数和销售额。</span><b data-en="Every result matched.">所有结果完全一致。</b></p>
-<section class="pair" id="paired" aria-label="两种场景下的工具耗时" data-label-en="Tool timings for two starting conditions">
-<div>
-<h2 data-en="From the same local file">从同一份文件开始</h2>
-<p class="result" data-en="AIR took about 84% less time">AIR 用时少了约 84%</p>
-<p data-en="Includes startup, reading the file and returning every result.">从启动工具、读取文件到拿到全部结果。</p>
-<div class="row">AIR<div class="track"><i style="width:16.2%"></i></div><b data-en="5.42 ms">5.42 毫秒</b></div>
-<div class="row python">Python<div class="track"><i></i></div><b data-en="33.49 ms">33.49 毫秒</b></div>
-</div>
-<div>
-<h2 data-en="With data already loaded">数据已加载，再算一次</h2>
-<p class="result" data-en="AIR took about 36% less time">AIR 用时少了约 36%</p>
-<p data-en="Both tools kept the inputs in memory and recalculated all totals.">两边都保留原始数据，重新汇总全部订单。</p>
-<div class="row">AIR<div class="track"><i style="width:64%"></i></div><b data-en="0.88 ms">0.88 毫秒</b></div>
-<div class="row python">Python<div class="track"><i></i></div><b data-en="1.37 ms">1.37 毫秒</b></div>
-</div>
+<div class="kicker" data-en="AIR DAO 1.1.0 VS CPYTHON 3.14.4">AIR DAO 1.1.0 对照 CPYTHON 3.14.4 标准库</div>
+<h1><span data-en="10,000 order rows in ">一万行订单，</span><em data-en="5.42 ms.">5.42 毫秒汇总。</em></h1>
+<p class="intro"><span data-en="How many rows, units and sales did each product generate? Both AIR and the Python standard library processed the exact same CSV and were checked across all 100 SKUs. ">每款商品卖了多少笔、多少件、多少钱？AIR 与 Python 标准库分别处理同一份模拟订单，逐行核对 100 款商品的全部指标——</span><strong data-en="Every single result matched byte for byte.">结果完全一致。</strong></p>
+
+<section class="bench-grid" id="paired" aria-label="两种起点下的工具耗时" data-label-en="Tool timings for two starting conditions">
+<article class="bench-card">
+<h2 data-en="From the same local file">从同一份本地文件开始</h2>
+<div class="bench-big" data-en="84% less time">省时约 84%</div>
+<p class="note" data-en="Includes process startup, CSV reading, grouping and returning all 100 rows.">含进程启动、读取文件、多指标分组与输出全部 100 行。</p>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:16.2%"></i></div><b data-en="5.42 ms">5.42 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="33.49 ms">33.49 ms</b></div>
+</article>
+
+<article class="bench-card">
+<h2 data-en="With data already loaded">双方都已加载，再算一次</h2>
+<div class="bench-big" data-en="36% less time">省时约 36%</div>
+<p class="note" data-en="Both persistent processes kept the raw data in memory and recomputed all totals.">两边常驻进程均已持有原始数据，重新汇总全部 100 款商品。</p>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:64.2%"></i></div><b data-en="0.88 ms">0.88 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="1.37 ms">1.37 ms</b></div>
+</article>
 </section>
-<p class="note" data-en="Each chart uses its own Python time as the baseline. Shorter bars mean less time. We ran five rounds of 40 trials per tool on WSL2 and report the median of the round medians. Timings exclude downloads, AI reasoning and response generation.">每组以该组的 Python 耗时为基准，条形越短越快。WSL2 上各测 5 轮，每轮 40 次，取各轮中位数的中位数。只计工具处理时间，不含下载和 AI 思考、回复时间。</p>
-<section class="try">
-<div><h2 data-en="Try it with your AI.">换你的 AI 来算这份订单。</h2><p data-en="Copy the prompt and sample data link, then check the answer.">数据和问题都准备好了，复制给 AI，就能对照答案。</p></div>
+
+<p class="note" data-en="Each card scales relative to Python's time in that mode. Shorter bars are faster. Five rounds of 40 alternating runs on WSL2 (median of round medians). Tool time only — excludes downloads and model inference.">每张卡片以该场景下 Python 耗时为基准，条越短越快。WSL2 上各测 5 轮、每轮交替跑 40 次，取各轮中位数的中位数；仅计工具耗时，不含下载与 AI 推理时间。</p>
+
+<section class="bench-cta">
+<div>
+<h2 data-en="Run the same 10,000 rows with your own AI.">把同一份一万行订单发给你的 AI 试跑。</h2>
+<p data-en="Prompt, sample CSV link and expected totals are ready to copy.">问题、模拟订单链接与前三款核对基准都已备好，复制就能测。</p>
+</div>
 <a href="/docs/#sales" data-en="Try 10,000 rows →">试跑一万行订单 →</a>
 </section>
-<div class="more" id="repeat"><a href="../sales.csv" download data-en="Download sample CSV">下载模拟订单</a><a href="/docs/benchmarks/method.html#paired" data-en="Method and measurements">查看计时方法和原始记录</a><a id="resident" href="/docs/benchmarks/method.html#resident" data-en="Host integration test">开发者集成参考</a></div>
+
+<div class="meta-row" id="repeat">
+<div>
+<a href="../sales.csv" download data-en="Download sales.csv ↓">下载模拟订单 CSV ↓</a> ·
+<a href="/docs/benchmarks/method.html#paired" data-en="Methodology &amp; scripts →">查看计时方法与复测脚本 →</a> ·
+<a id="resident" href="/docs/benchmarks/method.html#resident" data-en="Cross-process transfer test →">宿主跨进程传输实测 →</a> ·
+<a href="/docs/benchmarks/archive.html" data-en="Preview archive →">历史预览版归档 →</a>
+</div>
+</div>
 </main>
-<footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><nav aria-label="更多资料" data-label-en="More resources"><a href="/docs/reference.html" data-en="Technical reference">技术参考</a><a href="/" data-en="Home">返回首页</a></nav></footer>
+
+<footer>
+<span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span>
+<div class="foot-links">
+<a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a>
+<a href="/docs/reference.html" data-en="Technical reference">技术参考</a>
+<a href="/docs/agent.md" data-en="For AI">AI 速查表</a>
+<a href="/" data-en="Home">返回首页</a>
+</div>
+</footer>
 </body>
 </html>

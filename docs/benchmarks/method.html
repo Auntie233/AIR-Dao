@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" data-en="How we benchmarked AIR Dao 1.1.0 and CPython 3.14.4. Download the measurements and the script, and see how transferring data between processes affects timing." content="AIR Dao 1.1.0 正式版与 CPython 3.14.4 实测。对比新进程、常驻查询和跨进程传输的成本。">
 <title data-en="Benchmark methods and measurements · AIR Dao 1.1.0 · Taihao × Codex">开发者参考 · 计时方法与原始记录 · AIR Dao Docs · Taihao × Codex</title>
-<link rel="stylesheet" href="../docs.css">
+<link rel="stylesheet" href="../docs.css?v=111r2">
 <script defer src="../docs.js?v=3"></script>
 <script defer src="../language.js?v=2"></script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航" data-label-en="Main navigation"><a class="wide" href="/#why" data-en="Why AIR">产品优势</a><a class="wide" href="/docs/" data-en="Cases">案例</a><a class="wide" href="/#performance" data-en="Speed">性能实测</a><a class="jump" href="#contents" data-en="Menu ↓">目录 ↓</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
+<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<nav aria-label="主导航" data-label-en="Main navigation"><a class="wide" href="/#compare" data-en="Why AIR">为什么用 AIR</a><a class="wide" href="/#handoff" data-en="Recipes">配方接力</a><a class="wide" href="/docs/" data-en="Cases">使用案例</a><a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a><a class="jump" href="#contents" data-en="Menu ↓">目录 ↓</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
 </div></header>
 <main>
 <aside id="contents"><nav aria-label="实验目录" data-label-en="Benchmark contents">

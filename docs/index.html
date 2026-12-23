@@ -3,91 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="Try AIR Dao with your AI. Copy example prompts, check the answers and see measured times for slow requests, payments and 10,000 order rows." content="复制一道题发给 AI，看看 AIR Dao 查慢接口、找漏款、汇总一万行订单要多久。附示例数据、参考答案和正式版实测。">
-<title data-en="Examples · AIR Dao 1.1.0 · Taihao × Codex">使用案例 · AIR Dao 1.1.0 · Taihao × Codex</title>
-<link rel="stylesheet" href="cases.css">
+<meta name="description" data-en="Real workflows you can send directly to an AI connected to AIR Dao 1.1.1: 10,000-row CSV grouping, exact decimal reconciliation, and read-only source patch previews." content="AIR Dao 1.1.1 实战案例：一万行订单 CSV 汇总、双表精确十进制对账、代码库定位与只读补丁预览。复制任务发给接入 AIR 的 AI，直接对照实测结果。">
+<title data-en="Cases · AIR Dao 1.1.1 · Taihao × Codex">使用案例 · AIR Dao 1.1.1 · Taihao × Codex</title>
+<link rel="stylesheet" href="cases.css?v=111r2">
 <script defer src="language.js?v=2"></script>
-<script defer src="cases.js?v=3"></script>
+<script defer src="cases.js?v=4"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="/"><span class="seal">道</span>AIR Dao</a>
-<nav aria-label="站点导航" data-label-en="Main navigation"><a class="wide" href="/#why" data-en="Why AIR">产品优势</a><a href="/docs/" data-en="Cases">案例</a><a class="wide" href="/#performance" data-en="Speed">性能实测</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
-</header>
-<main>
-<h1><span data-en="Pick a task. ">选个任务，</span><span data-en="Send it to your AI.">发给 AI。</span></h1>
-<p class="intro"><span data-en="Send a prompt to an AI connected to AIR, then check the answer. New to AIR? ">复制问题发给已接入 AIR 的 AI，看看它查得对不对。还没装？</span><a href="/#install" data-en="Choose your AI and install AIR →">选好你的 AI 客户端，一键安装 →</a></p>
-<nav class="choices" aria-label="选择一个示例" data-label-en="Choose an example">
-<a href="#slow" data-en="Slow requests">查慢接口</a><a href="#orders" data-en="Payments">查漏款</a><a href="#sales" data-en="10,000 rows">汇总一万行订单</a>
+<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<nav aria-label="主导航" data-label-en="Main navigation">
+<a class="secondary" href="/#compare" data-en="Why AIR">为什么用 AIR</a>
+<a class="secondary" href="/#handoff" data-en="Recipes">配方接力</a>
+<a href="/docs/" aria-current="page" data-en="Cases">使用案例</a>
+<a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a>
+<button type="button" id="language" hidden lang="en">EN</button>
+<a class="primary" href="/#install" data-en="Install">一键安装</a>
 </nav>
-<section id="slow" aria-labelledby="slow-title">
+</header>
+
+<main>
+<div class="kicker" data-en="REAL WORKFLOWS · AIR DAO 1.1.1">真实场景 · AIR DAO 1.1.1</div>
+<h1><span data-en="Three real tasks. ">三道真活，</span><em data-en="Send one to your AI.">直接交给你的 AI 试跑。</em></h1>
+<p class="intro"><span data-en="Skip toy arithmetic. Copy any workflow below to an AI connected to AIR Dao 1.1.1 and verify its output against the expected result. Need to set up AIR first? ">不拿口算题凑数。选一个真实工作场景发给已接入 AIR Dao 1.1.1 的 AI，直接核对输出。还没安装？</span><a href="/#install" data-en="Install in one command →">回首页一键安装 →</a></p>
+
+<nav class="choices" aria-label="选择一个实战案例" data-label-en="Choose a case">
+<a href="#sales" data-en="10,000-row CSV">01 · 一万行订单汇总</a>
+<a href="#orders" data-en="Exact reconciliation">02 · 双表精确对账</a>
+<a href="#source" data-en="Code &amp; patch preview">03 · 源码定位与补丁</a>
+</nav>
+
+<section id="sales" class="case-shell" aria-labelledby="sales-title">
 <div class="pair">
 <div class="ask">
-<h2 id="slow-title" data-en="Checkout feels slow. Where should I look first?">结账卡顿，先查哪个接口？</h2>
-<p id="slow-task" data-en="Use AIR to check these 12 requests. For each endpoint, count requests that took at least one second. Which endpoint should I investigate first?">用 AIR 帮我看这 12 次请求。耗时达到 1 秒就算慢，每个接口各有几次慢请求？我应该优先排查哪个接口？</p>
-<p class="data" id="latency"><span data-en="Each row shows four response times in milliseconds.">每行是 4 次请求的耗时，单位是毫秒。</span><br><span data-en="Login   120, 180, 210, 160">登录　　120、180、210、160</span><br><span data-en="Cart   230, 310, 1150, 420">购物车　230、310、1150、420</span><br><span data-en="Payment   1000, 1250, 2400, 810">支付　　1000、1250、2400、810</span></p>
-<button hidden data-copy="slow-task latency" aria-live="polite" data-en="Copy prompt and data">复制问题和数据</button>
+<span class="ask-tag" data-en="CSV · MULTI-METRIC GROUP">本地大表 · 一次分组多指标</span>
+<h2 id="sales-title" data-en="Group 10,000 order rows across 100 SKUs">一万行模拟订单，按商品汇总笔数、件数与销售额</h2>
+<div class="prompt-box" id="sales-task">
+<span data-en="Use AIR to group these 10,000 sample orders by SKU. For each SKU, count rows, sum units and sum sales (cents is per-row total in fen, 100 fen = CNY 1). Tell me how many SKUs exist and show the first three in ascending SKU order, with sales in CNY. Use the attachment if provided, or download the CSV below.">请用 AIR 汇总这份一万行订单 CSV，按商品编号（sku）统计订单笔数、总件数和总销售额（cents 为单行金额，单位为分，100 分 = 1 元）。告诉我共有多少款商品，按编号升序列出前三款并将金额换算成元。有附件用附件，否则下载下方文件。</span>
+<span class="url">https://air.auntie.top/docs/sales.csv</span>
 </div>
+<div class="ask-actions">
+<button type="button" hidden data-copy="sales-task" aria-live="polite" data-en="Copy prompt &amp; link">复制问题和链接</button>
+<a href="sales.csv" download data-en="Download sales.csv (10k rows) ↓">下载 sales.csv（一万行）↓</a>
+</div>
+<p class="hint" data-en="Tip: If your AI has no web access, download sales.csv locally and attach or grant it to AIR.">提示：如果 AI 无法联网，可先下载 sales.csv 到本地再交给 AIR 读取。</p>
+</div>
+
 <div class="answer">
-<div class="label" data-en="Expected result">参考答案</div>
-<h3 data-en="Start with payment. 3 of 4 requests were slow.">先查支付，4 次里有 3 次慢。</h3>
-<div class="bars">
-<div><span data-en="Payment">支付</span><i style="--n:75%"></i><b>3 / 4</b></div>
-<div><span data-en="Cart">购物车</span><i style="--n:25%"></i><b>1 / 4</b></div>
-<div><span data-en="Login">登录</span><i style="--n:0%"></i><b>0 / 4</b></div>
-</div>
-<p data-en="One payment request took exactly one second, so it counts. The slowest took 2.4 seconds.">支付有一次刚好 1 秒，也算慢。最慢的那次用了 2.4 秒。</p>
-<div class="time"><span data-en="AIR filtering and counting ">AIR 筛选并统计 </span><strong data-en="0.30 ms">0.30 毫秒</strong></div>
-</div>
-</div>
-<div class="follow"><div><div class="label" data-en="Follow up without resending the data">接着问，不用再发数据</div><p id="slow-more" data-en="Which requests took more than two seconds?">那超过 2 秒的呢？</p><button hidden data-copy="slow-more" aria-live="polite" data-en="Copy follow-up">复制追问</button></div>
-<div><p data-en="Just one payment request, at 2.4 seconds.">只有支付接口的 1 次，耗时 2.4 秒。</p><small data-en="AIR filtered the previous results in 0.17 ms.">在上次的结果里筛选，用了 0.17 毫秒。</small></div></div>
-</section>
-<section id="orders" aria-labelledby="orders-title">
-<div class="pair">
-<div class="ask">
-<h2 id="orders-title" data-en="Did every order get paid today?">今天的订单，钱都到齐了吗？</h2>
-<p id="orders-task"><span data-en="Use AIR to reconcile these orders and payments. All amounts are in CNY.">用 AIR 帮我对账，金额单位是元。</span><br><span data-en="Due   A 80, B 120, C 90, D 39.50, E 39.49">应收　A 80，B 120，C 90，D 39.50，E 39.49</span><br><span data-en="Paid   A 60, B 20, D 20, E 20, F 30">实收　A 60，B 20，D 20，E 20，F 30</span></p>
-<p id="orders-rule" data-en="Which order has no payment? Which payment has no order? Among matched orders, list those underpaid by at least CNY 19.50 and total their shortfalls.">哪笔没到账？哪笔收款找不到订单？能对上的订单里，少付至少 19.50 元的有哪几笔，一共差多少？</p>
-<button hidden data-copy="orders-task orders-rule" aria-live="polite" data-en="Copy prompt and data">复制问题和数据</button>
-</div>
-<div class="answer">
-<div class="label" data-en="Expected result">参考答案</div>
-<h3 data-en="Three orders met the cutoff, with a total shortfall of CNY 139.50.">达到门槛的 3 笔合计差 139.50 元。</h3>
-<dl><dt>A</dt><dd data-en="CNY 20.00">20.00 元</dd><dt>B</dt><dd data-en="CNY 100.00">100.00 元</dd><dt>D</dt><dd data-en="CNY 19.50">19.50 元</dd></dl>
-<p data-en="Order C is unpaid (CNY 90). Payment F has no order (CNY 30). Both are reported separately. E is only CNY 19.49 short, just below the cutoff.">C 的 90 元没到账，F 的 30 元找不到订单。两笔单列。E 只差 19.49 元，没到门槛。</p>
-<div class="time"><span data-en="AIR loading and reconciliation ">AIR 读入两张表并对账 </span><strong data-en="0.75 ms">0.75 毫秒</strong></div>
-</div>
-</div>
-<div class="follow"><div><div class="label" data-en="Follow up without resending the data">接着问，不用再发数据</div><p id="orders-more" data-en="Only count shortfalls of CNY 20 or more. Which order drops out, and what is the new total shortfall?">只看少付至少 20 元的，哪笔被排除了？现在合计差多少？</p><button hidden data-copy="orders-more" aria-live="polite" data-en="Copy follow-up">复制追问</button></div>
-<div><p data-en="D drops out. A and B are short by CNY 120 in total.">去掉了 D，剩下 A、B，一共差 120 元。</p><small data-en="AIR reused both tables and recalculated in 0.30 ms.">复用两张表重新核对，用了 0.30 毫秒。</small></div></div>
-</section>
-<section id="sales" aria-labelledby="sales-title">
-<div class="pair">
-<div class="ask">
-<h2 id="sales-title" data-en="10,000 order rows. How did each product perform?">一万行订单，每款卖了多少？</h2>
-<p id="sales-task"><span data-en="Use AIR to group these sample orders by SKU. For each SKU, count the rows and sum the units and sales. The cents column is the total per row in fen (100 fen = CNY 1). Tell me how many SKUs there are and show the first three in ascending SKU order, with sales in CNY. Use the attachment if available or download the CSV here.">请用 AIR 分析这份模拟订单，按商品编号汇总订单行数、总件数和总销售额。单行金额以分计。告诉我共有几款商品，按编号升序列出前三款，金额换算成元。有附件就用附件，否则下载这份数据。</span><br>https://air.auntie.top/docs/sales.csv</p>
-<button hidden data-copy="sales-task" aria-live="polite" data-en="Copy prompt and link">复制问题和链接</button>
-<small><span data-en="Your AI needs local file access and AIR. If it cannot access the web, ">这题需要 AI 能读取本地文件并运行 AIR。不能联网时，可</span><a href="sales.csv" download data-en="download the sample CSV">下载模拟订单</a><span data-en=" and attach it to your message.">发给它。</span></small>
-</div>
-<div class="answer">
-<div class="label" data-en="Expected result">参考答案</div>
-<h3 data-en="10,000 rows cover 100 products.">一万行订单，汇总出 100 款商品。</h3>
-<table aria-label="按商品编号排序的前三款" data-label-en="First three products by SKU"><thead><tr><th data-en="SKU">编号</th><th data-en="Rows">行数</th><th data-en="Units">件数</th><th data-en="Sales (CNY)">销售额</th></tr></thead>
-<tbody><tr><td>S00</td><td>100</td><td>396</td><td data-en="464.50">464.50 元</td></tr>
+<div class="label" data-en="Verified answer">核对基准</div>
+<h3 data-en="10,000 rows grouped into 100 SKUs in one pass.">一万行覆盖 100 款商品，结果与 Python 标准库逐行一致。</h3>
+<table aria-label="按商品编号升序的前三款" data-label-en="First three products by SKU">
+<thead><tr><th data-en="SKU">商品编号</th><th data-en="Rows">订单笔数</th><th data-en="Units">总件数</th><th data-en="Sales (CNY)">销售额</th></tr></thead>
+<tbody>
+<tr><td>S00</td><td>100</td><td>396</td><td data-en="464.50">464.50 元</td></tr>
 <tr><td>S01</td><td>100</td><td>398</td><td data-en="465.50">465.50 元</td></tr>
-<tr><td>S02</td><td>100</td><td>400</td><td data-en="466.50">466.50 元</td></tr></tbody></table>
-<div class="time"><span data-en="AIR startup, file read and totals ">AIR 启动、读文件并汇总 </span><strong data-en="5.42 ms">5.42 毫秒</strong></div>
+<tr><td>S02</td><td>100</td><td>400</td><td data-en="466.50">466.50 元</td></tr>
+</tbody>
+</table>
+<p data-en="In 1.1.1, AIR returns compact column-first JSON arrays by default — saving context tokens even when inspecting all 100 rows.">1.1.1 默认输出表头只出现一次的紧凑数组，即使一次返回全部 100 行也大幅节省上下文 Token。</p>
+<div class="stat-bar">
+<span data-en="From local file (startup + read + group)">从本地文件开始（含启动与读取）</span>
+<strong data-en="5.42 ms">5.42 ms</strong>
 </div>
 </div>
-<div class="follow"><div><div class="label" data-en="Same orders, identical 100-row result">同一份订单，同样的 100 行汇总</div><p data-en="How long did Python take?">换成 Python 要多久？</p></div>
-<div><p data-en="Starting from the same local file, AIR took 5.42 ms and Python took 33.49 ms.">从本地文件开始，AIR 用了 5.42 毫秒，Python 用了 33.49 毫秒。</p><small data-en="With data already loaded, recalculating took 0.88 ms for AIR and 1.37 ms for Python.">数据都已载入时，再算一次分别用了 0.88 和 1.37 毫秒。</small></div></div>
+</div>
+<div class="follow">
+<div>
+<div class="label" data-en="Comparison">与 Python 同题对照</div>
+<p data-en="How fast is CPython 3.14.4 on the exact same CSV?">换成 Python 标准库跑同一份文件要多久？</p>
+</div>
+<div>
+<p data-en="AIR: 5.42 ms vs Python: 33.49 ms (-84%).">从本地文件开始：AIR 5.42 ms，Python 33.49 ms（省时约 84%）。</p>
+<small data-en="With both tables kept in memory: AIR 0.88 ms vs Python 1.37 ms.">常驻内存重算：AIR 0.88 ms，Python 1.37 ms。</small>
+</div>
+</div>
 </section>
-<p class="note"><span data-en="These local AIR Dao 1.1.0 medians exclude downloads, AI reasoning and response generation. ">以上为 AIR Dao 1.1.0 在本机处理示例数据的实测中位数，不含下载、AI 思考和回复时间。</span><a href="/docs/benchmarks/" data-en="Compare with Python →">查看与 Python 的对照实测 →</a></p>
-<details><summary data-en="How did we measure these times?">这些时间是怎么测的？</summary>
-<p data-en="For the first two tasks, we ran five independent sessions on Linux x86-64 with five warm-ups and 51 measured runs each. We report the median of the session medians. Timing starts when the client sends prepared data or a follow-up and ends when it receives the result. This includes communication and excludes service startup. The initial payment check took three requests. Follow-ups reused data in the same session.">前两题在 Linux x86-64 的 5 个独立会话中各预热 5 轮、测 51 轮，取各会话中位数的中位数。计时从客户端发送已整理好的数据或追问开始，到收到工具结果为止，包含通信，不含服务启动。对账首问含 3 次请求。追问在同一会话复用数据。</p>
-<p data-en="For the 10,000-row task, we timed startup, reading the local file, grouping and returning all 100 rows. Selecting the first three products, converting to CNY and writing the answer were outside the timer. Times vary by device and approach.">万行订单按本地文件计时，包含启动、读取、分组和输出全部 100 行。挑选前三款、换算成元和组织回答不计入。设备和 AI 选择的做法都会影响耗时。</p></details>
+
+<section id="orders" class="case-shell" aria-labelledby="orders-title" hidden>
+<div class="pair">
+<div class="ask">
+<span class="ask-tag" data-en="EXACT DECIMALS · BUILT-IN RECIPE">精确十进制 · 内置配方与追问</span>
+<h2 id="orders-title" data-en="Reconcile orders and payments — then raise the cutoff">双表对账：查漏付、无单收款，并按精确门槛汇总差额</h2>
+<div class="prompt-box" id="orders-task">
+<span data-en="Use AIR and base:reconcile to check these two tables (CNY).&#10;Orders (id,due): A 80, B 120, C 90, D 39.50, E 39.49&#10;Payments (id,paid): A 60, B 20, D 20, E 20, F 30&#10;Report unpaid orders and unmatched payments separately. For matched orders where due minus paid is at least 19.50, list the IDs and total shortfall.">请用 AIR 和内置配方 base:reconcile 核对以下两张表（金额单位为元）：</span>
+<span class="url" data-en="Due: A 80, B 120, C 90, D 39.50, E 39.49 · Paid: A 60, B 20, D 20, E 20, F 30">应收：A 80, B 120, C 90, D 39.50, E 39.49 · 实收：A 60, B 20, D 20, E 20, F 30</span>
+</div>
+<div class="prompt-box" id="orders-rule" data-en="Report unpaid orders and unmatched payments separately. Among matched orders, list every order underpaid by at least 19.50 and total the shortfall.">分别列出缺付款的订单与找不到订单的收款。只对匹配成功的订单，找出少付至少 19.50 元的编号，并给出差额合计。</div>
+<div class="ask-actions">
+<button type="button" hidden data-copy="orders-task orders-rule" aria-live="polite" data-en="Copy prompt &amp; data">复制对账任务</button>
+<a href="demo/reconcile.air" download data-en="Download reconcile.air ↓">下载 reconcile.air 配方 ↓</a>
+</div>
+<p class="hint" data-en="No file grants needed — your AI sends both tables directly over air_session and keeps them in memory for follow-ups.">无需授予本地文件权限：AI 可直接通过 air_session 传入两张表，后续追问改门槛无需重发数据。</p>
+</div>
+
+<div class="answer">
+<div class="label" data-en="Verified answer">核对基准</div>
+<h3 data-en="3 orders meet the 19.50 cutoff, totaling CNY 139.50.">3 笔达到门槛，合计差额 139.50 元。</h3>
+<div class="kv-grid">
+<div class="kv"><span>A</span><strong data-en="CNY 20.00">20.00 元</strong></div>
+<div class="kv"><span>B</span><strong data-en="CNY 100.00">100.00 元</strong></div>
+<div class="kv"><span>D</span><strong data-en="CNY 19.50">19.50 元</strong></div>
+</div>
+<p data-en="Order C (CNY 90) is unpaid; payment F (CNY 30) has no matching order — both are isolated cleanly. Order E is CNY 19.49 short, proving exact decimal boundary handling (zero float drift).">C（90 元）缺付款、F（30 元）找不到订单，均单独列出不混入差额。E 差 19.49 元恰好低于 19.50 门槛，全程精确十进制计算无浮点误差。</p>
+<div class="stat-bar">
+<span data-en="Load two tables + reconcile in session">读入两张表并完成对账</span>
+<strong data-en="0.75 ms">0.75 ms</strong>
+</div>
+</div>
+</div>
+<div class="follow">
+<div>
+<div class="label" data-en="Follow up without resending data">同一会话追问 · 不用重发数据</div>
+<p id="orders-more" data-en="Raise the cutoff to 20.00 and reuse the same tables. Which order drops out, and what is the new total?">把门槛提高到 20.00 元，复用刚才的表。哪笔被排除？新合计是多少？</p>
+<button type="button" hidden data-copy="orders-more" aria-live="polite" data-en="Copy follow-up">复制追问</button>
+</div>
+<div>
+<p data-en="D drops out; A and B total CNY 120.00.">D（差 19.50 元）被排除，剩下 A、B 合计差 120.00 元。</p>
+<small data-en="AIR reused both in-memory tables and recalculated in 0.30 ms.">复用会话内的两张表重算，耗时 0.30 ms。</small>
+</div>
+</div>
+</section>
+
+<section id="source" class="case-shell" aria-labelledby="source-title" hidden>
+<div class="pair">
+<div class="ask">
+<span class="ask-tag" data-en="READ-ONLY · UNIFIED DIFF">只读代码探索 · 锚点校验补丁</span>
+<h2 id="source-title" data-en="Locate outdated routes and preview a verified patch">定位旧接口引用，校验唯一锚点后只输出 Diff 补丁</h2>
+<div class="prompt-box" id="source-task" data-en="Create these three sample files in a temporary directory, then use AIR to: (1) find every line still calling /v1/cart, (2) verify which files are still on version=1.3, and (3) preview a unified diff bumping version=1.3 to version=1.4 without modifying any file.">在临时目录创建下面三份模拟文件，并用 AIR 完成三件事：① 找出仍在调用 /v1/cart 的文件和行号；② 检查哪些文件还停留在 version=1.3；③ 仅预览把 version=1.3 升级到 1.4 的补丁，绝不改动原文件。</div>
+<pre class="code-block" id="source-files">[web.txt]
+version=1.3
+GET /v1/cart
+
+[api.txt]
+version=1.3
+GET /v2/cart
+
+[test.txt]
+version=1.4
+GET /v1/cart</pre>
+<div class="ask-actions">
+<button type="button" hidden data-copy="source-task source-files" aria-live="polite" data-en="Copy task &amp; sample files">复制任务和样例</button>
+<a href="/docs/reference.html#source" data-en="Read source &amp; patch ops →">查看源码与补丁指令 →</a>
+</div>
+<p class="hint" data-en="AIR validates every anchor with expect unique and checks file digests before emitting a diff — it has no write-to-disk operation.">AIR 会用 expect unique 校验锚点唯一性并在出补丁前复查文件指纹，内核本身没有写盘指令。</p>
+</div>
+
+<div class="answer">
+<div class="label" data-en="Verified answer">核对基准</div>
+<h3 data-en="Two /v1/cart matches; only web.txt and api.txt change.">/v1/cart 命中 2 处；补丁只改 web.txt 与 api.txt 第 1 行。</h3>
+<p data-en="web.txt line 2 and test.txt line 2 still reference /v1/cart. test.txt is already on version=1.4, so the diff touches only the two 1.3 files:">web.txt 与 test.txt 的第 2 行仍在调用 /v1/cart；test.txt 已是 1.4，因此生成的补丁预览只改动两处：</p>
+<pre class="diff-preview">--- a/web.txt
++++ b/web.txt
+@@ -1,2 +1,2 @@
+<span class="diff-del">-version=1.3</span>
+<span class="diff-add">+version=1.4</span>
+ GET /v1/cart</pre>
+<pre class="diff-preview">--- a/api.txt
++++ b/api.txt
+@@ -1,2 +1,2 @@
+<span class="diff-del">-version=1.3</span>
+<span class="diff-add">+version=1.4</span>
+ GET /v2/cart</pre>
+<div class="stat-bar">
+<span data-en="Original files on disk">磁盘原文件状态</span>
+<strong data-en="0 bytes modified">0 字节改动</strong>
+</div>
+</div>
+</div>
+<div class="follow">
+<div>
+<div class="label" data-en="Next step · Scale to real repositories">真实项目用法</div>
+<p data-en="Grant a repo read-only via --project DIR --include .rs,.ts">接入大项目时，用 --project 目录 --include .java,.xml 按需只读索引。</p>
+</div>
+<div>
+<p data-en="Index paths first, search under a byte budget, and apply diffs only after human review.">先按扩展名索引路径，再用字节预算控上下文；补丁永远交由你和宿主审阅后再决定是否应用。</p>
+<small data-en="Default MCP connections grant access to zero files until you opt in.">默认 MCP 接入零文件权限，不主动配置不会读取任何项目代码。</small>
+</div>
+</div>
+</section>
+
+<div class="meta-row">
+<span data-en="Benchmark timings above were recorded on AIR Dao 1.1.0 (Linux x64 / WSL2) and exclude AI reasoning time.">上述耗时来自 AIR Dao 1.1.0 在本机（Linux x64 / WSL2）的实测中位数，不含 AI 思考与回复时间。</span>
+<a href="/docs/benchmarks/" data-en="Full benchmark vs Python →">查看与 Python 的完整对照实测 →</a>
+</div>
+<details>
+<summary data-en="How were the timings measured?">这些时间是怎么测的？</summary>
+<p data-en="The 10,000-row task timed cold startup, CSV reading, multi-metric grouping and returning all 100 rows across 5 rounds of 40 runs (median of medians). The reconciliation task ran 5 independent sessions of 51 runs each after 5 warm-ups, measuring client request to tool reply (excluding startup). Full methodology and reproduction scripts live on the benchmark page.">万行订单按本地冷启动计时，包含启动、读取 CSV、一次多指标分组及返回全部 100 行，5 轮各 40 次取中位数的中位数；对账任务在 5 个独立会话中各预热 5 轮、测 51 轮，计客户端发请求到收回复（不含服务启动）。完整计时脚本与分轮原始数据见性能实测页。</p>
+</details>
 </main>
-<footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><nav aria-label="更多资料" data-label-en="More resources"><a href="/docs/reference.html" data-en="Technical reference">技术参考</a><a href="agent.md" data-en="AI quick reference">AI 速查表（英文）</a><a href="/" data-en="Home">返回首页</a></nav></footer>
+
+<footer>
+<span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span>
+<div class="foot-links">
+<a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a>
+<a href="/docs/reference.html" data-en="Technical reference">技术参考</a>
+<a href="/docs/agent.md" data-en="For AI">AI 速查表</a>
+<a href="/" data-en="Home">返回首页</a>
+</div>
+</footer>
 </body>
 </html>
