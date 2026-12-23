@@ -81,15 +81,15 @@
   "mcpServers": {
     "air": {
       "command": "/absolute/path/air-dao",
-      "args": ["--mcp", "--simp"]
+      "args": ["--mcp"]
     }
   }
 }</pre></figure>
-<p><span data-en="Local file access is off by default. Use ">默认没有本地文件权限，新客户端推荐加 </span><code>--simp</code><span data-en=" for compact replies, or "> 精简回显，需要 </span><code>structuredContent</code><span data-en=" with "> 时改用 </span><code>--full</code><span data-en=". Choose one of the following three ">。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
-<figure><figcaption><span data-en="JSON · Snapshot a file at startup">JSON · 启动时复制指定文件</span><button hidden type="button" data-copy="sample-11" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-11">["--mcp","--simp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
+<p><span data-en="Local file access is off by default. Compact replies are on by default; add ">默认没有本地文件权限，1.1.1 默认即精简回显，需要 </span><code>structuredContent</code><span data-en=" with "> 时再加 </span><code>--full</code><span data-en=". Choose one of the following three ">。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
+<figure><figcaption><span data-en="JSON · Snapshot a file at startup">JSON · 启动时复制指定文件</span><button hidden type="button" data-copy="sample-11" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-11">["--mcp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
 <p><span data-en="Use ">用 </span><code>load @o orders.csv</code><span data-en=" to read the snapshot. Include the extension in the alias. You can grant up to 32 files totaling 16 MiB. Setting only "> 读取，别名要带扩展名。最多 32 份文件，合计 16 MiB。仅设置 </span><code>--root</code><span data-en=" does not grant directory access. Use both snapshots below for the file-based reconciliation example."> 不会开放整个目录。要运行文件版对账示例，用下面两份快照。</span></p>
-<figure><figcaption><span data-en="JSON · Two snapshots for reconciliation">JSON · 两份对账快照</span><button hidden type="button" data-copy="sample-12" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-12">["--mcp","--simp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
-<figure><figcaption><span data-en="JSON · Read project files on demand">JSON · 按需读取项目源码</span><button hidden type="button" data-copy="sample-13" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-13">["--mcp","--simp","--project","/absolute/project","--include",".java,.xml"]</pre></figure>
+<figure><figcaption><span data-en="JSON · Two snapshots for reconciliation">JSON · 两份对账快照</span><button hidden type="button" data-copy="sample-12" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-12">["--mcp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
+<figure><figcaption><span data-en="JSON · Read project files on demand">JSON · 按需读取项目源码</span><button hidden type="button" data-copy="sample-13" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-13">["--mcp","--project","/absolute/project","--include",".java,.xml"]</pre></figure>
 <p><span data-en="Choose a trusted directory. All visible matching files are readable, including new files and those ignored by Git. The default read budget is 256 MiB per request and 1 GiB per connection. Project mode excludes snapshots and private catalogs. Use ">使用可信目录。所有匹配的可见文件都可读，包括后来新增及 Git 忽略的文件。默认读取预算为每次请求 256 MiB、每个连接 1 GiB。项目模式不能同时使用快照或私库。用 </span><code>stats</code><span data-en=" to check usage."> 查看用量。</span></p>
 </details>
 </section>

@@ -13,11 +13,7 @@ fail() {
 register_air_mcp() (
     cd "$work" || exit 1
     client=$1
-    # Keep pinned pre-1.1.1 installers compatible. Never rewrite an existing registration.
-    case "$version" in
-        1.0.*|1.1.0*) mode=full; set -- --mcp ;;
-        *) mode=compact; set -- --mcp --simp ;;
-    esac
+    set -- --mcp
     command -v "$client" >/dev/null 2>&1 || fail "$client CLI not found in PATH"
     existing() {
         printf 'AIR: %s already has a server named air. Kept it unchanged. Check its path and permissions.\n' "$client" >&2
@@ -48,7 +44,7 @@ register_air_mcp() (
             check_air_json() {
                 node -e '
                     const fs = require("node:fs"), path = require("node:path");
-                    const [client, phase, program, mode] = process.argv.slice(1);
+                    const [client, phase, program] = process.argv.slice(1);
                     const user = require("node:os").homedir();
                     const home = client === "gemini" ? process.env.GEMINI_CLI_HOME || user
                                                       : process.env.CLAUDE_CONFIG_DIR || user;
@@ -75,11 +71,10 @@ register_air_mcp() (
                         }
                     } else {
                         const s = servers.air;
-                        const expected = mode === "compact" ? ["--mcp", "--simp"] : ["--mcp"];
                         if (!s || s.command !== program ||
-                            JSON.stringify(s.args) !== JSON.stringify(expected)) process.exit(1);
+                            JSON.stringify(s.args) !== JSON.stringify(["--mcp"])) process.exit(1);
                     }
-                ' "$client" "$1" "$program" "$mode" >/dev/null 2>&1
+                ' "$client" "$1" "$program" >/dev/null 2>&1
             }
             check_air_json before || {
                 case "$?" in
@@ -131,12 +126,12 @@ install_air_dao() (
     platform=$os-$arch
     asset=air-dao-$version-$platform.$suffix
     case "$platform" in
-        linux-x86_64) expected=663590e5e4678125782998cd4959400c141c06d2ba2998c6410196d3d6e25371 ;;
-        linux-aarch64) expected=42aae966842e11114cfdc00418577e9b84e92cbf72461c1dc5193ccca24ced3e ;;
-        windows-x86_64) expected=f77d61e06303c4926d588b73b9a3b88666304fcd07cb9bd8fc7cbcc03a554a8a ;;
-        windows-aarch64) expected=5eb6ad3b08feb9c71c47d85c71ba6ece1e26126c4c95ca7e96d6d4f4404f40b9 ;;
-        macos-x86_64) expected=e1cffeb32931df1b48b6d0c18cc7145c1bd3e84d67ce62c0324a91678af25ff8 ;;
-        macos-aarch64) expected=3be8d4b2985b1a53ad7e56bfe365c6fb157959a2b05b4bb8e49ac7cafd0fc4a7 ;;
+        linux-x86_64) expected=abb386e96896ed0584058d5fab1071839c3d3f034022c291ec6ecacef0983df1 ;;
+        linux-aarch64) expected=4cccb4d7eacf4043ac58d74943442e46c028ba9cf80eb9edcb9439760167d621 ;;
+        windows-x86_64) expected=d27470b5c19ea012f59820f6b877ec68d0461f697f30e1d0669a7c8663af63c4 ;;
+        windows-aarch64) expected=b870206b2e92b1f6a27b84d4b43d384f793cf466d1874b3766ad2bff271e9191 ;;
+        macos-x86_64) expected=62c17d8657492c75eb6f13e8454c46cf90fd908798e113d143e81cbc815b9a94 ;;
+        macos-aarch64) expected=23ba0554456b6da4b352de6c595b83a2a04f4875ad89a907530d31b6cc677115 ;;
         *) fail "No archive for $platform" ;;
     esac
 

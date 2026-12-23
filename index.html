@@ -3,194 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="让 AI 用 AIR 核对订单、查代码、预览修改，把做对的步骤保存下来。下次换数据、换模型，照样能用。适用于 Codex、Claude Code 和 Gemini CLI。">
+<meta name="description" content="AIR Dao 1.1.1：面向 Codex、Claude Code 与 Gemini CLI 的原生 MCP 本地执行内核。算得快、省 Token，把验证过的核对与检索步骤存成跨模型可复用的 .air 配方。">
 <title>AIR Dao 1.1.1 · Taihao × Codex</title>
-<link rel="stylesheet" href="/home.css?v=111">
-<script defer src="/home.js?v=4"></script>
+<link rel="stylesheet" href="/home.css?v=111r2">
+<script defer src="/home.js?v=5"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="#"><span class="seal">道</span>AIR Dao</a>
+<a class="brand" href="#"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
 <nav aria-label="主导航">
-<a class="secondary" href="#why" data-en="Why AIR">产品优势</a>
-<a href="/docs/" data-en="Cases">案例</a>
-<a class="secondary" href="#performance" data-en="Speed">性能实测</a>
+<a class="secondary" href="#compare" data-en="Why AIR">为什么用 AIR</a>
+<a class="secondary" href="#handoff" data-en="Recipes">配方接力</a>
+<a href="/docs/" data-en="Cases">使用案例</a>
+<a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a>
 <button type="button" id="language" hidden lang="en">EN</button>
 <a class="primary" href="#install" data-en="Install">一键安装</a>
 </nav>
 </header>
+
 <main>
 <section class="hero">
-<div class="headline">
-<div class="kicker">AIR DAO &nbsp; / &nbsp; 1.1.1 <span data-en="Local tools for AI">给 AI 用的本地工具</span></div>
-<h1><span data-en="Solve it once.">这次的探索，</span><br><em data-en="Use it again.">下次直接用。</em></h1>
-<p class="intro" data-en="Let your AI check orders, trace code and save what worked. Give the recipe to another AI and run it on new data.">让 AI 对账、查代码，把做对的步骤存成配方。下次换一批数据，甚至换一个 AI，也能接着用。</p>
-<p class="promise" data-en="Just ask in your own words. Your AI writes AIR.">你只管提需求，无需学习 AIR。</p>
+<div class="hero-copy">
+<div class="kicker">AIR DAO 1.1.1 &nbsp;·&nbsp; <span data-en="NATIVE MCP · ZERO DEPENDENCIES">原生 MCP · 零依赖单文件</span></div>
+<h1><span data-en="Local tools for AI.">给 AI 的本地手脚。</span><br><em data-en="Solve it once. Use it again.">做对一次，下次直接用。</em></h1>
+<p class="intro" data-en="A native MCP execution engine for Codex, Claude Code and Gemini CLI. Ask in your own words — your AI checks data, searches code, previews patches and saves verified steps as reusable .air recipes.">面向 Codex、Claude Code 与 Gemini CLI 的本地执行内核。你照常用自然语言提需求，AI 用 AIR 核数据、查代码、出补丁，并把跑通的步骤存成换个模型也能用的 .air 配方。</p>
+
+<div class="install" id="install">
+<div class="install-head">
+<div id="clients" hidden role="radiogroup" aria-label="选择 AI 客户端">
+<label><input type="radio" name="client" value="" checked><span data-en="CLI only">仅安装</span></label>
+<label><input type="radio" name="client" value="codex"><span>Codex</span></label>
+<label><input type="radio" name="client" value="claude"><span>Claude Code</span></label>
+<label><input type="radio" name="client" value="gemini"><span>Gemini CLI</span></label>
 </div>
-<a class="ring" href="#why" aria-label="看看 AI 如何接力">
-<svg class="art" viewBox="0 0 600 500" aria-hidden="true">
+<button type="button" class="outline" id="assist" hidden data-en="Ask AI to install">让 AI 帮我装</button>
+</div>
+<div class="snippet">
+<span class="prompt-sign" aria-hidden="true">$</span>
+<pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
+<button type="button" id="install-copy" class="primary" data-copy="quick" data-en="Copy" hidden>复制</button>
+</div>
+<div class="install-foot">
+<p class="note" id="mode" aria-live="polite">支持 Linux、WSL2、macOS 与 Windows Git Bash。此命令仅安装 AIR。</p>
+<div class="actions"><a href="#download" data-en="Manual download ↓">手动下载 ↓</a><a href="/install.sh" download data-en="Inspect script ↓">查看脚本 ↓</a></div>
+</div>
+</div>
+</div>
+
+<div class="hero-stage">
+<svg class="watermark" viewBox="0 0 600 500" aria-hidden="true">
 <defs>
 <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".8">
 <stop stop-color="#002f2c"/><stop offset=".53" stop-color="#00816c"/><stop offset="1" stop-color="#78ae86"/>
 </linearGradient>
 <path id="wind" d="M 96 251 C 110 27 530 11 515 246 C 501 459 114 494 96 251Z"/>
-<g id="threads" fill="none" stroke="url(#ink)" stroke-width="1.55">
-<use href="#wind"/><use href="#wind" transform="rotate(2 300 250)"/>
-<use href="#wind" transform="rotate(4 300 250)"/><use href="#wind" transform="rotate(6 300 250)"/>
-<use href="#wind" transform="rotate(8 300 250)"/><use href="#wind" transform="rotate(10 300 250)"/>
+<g id="threads" fill="none" stroke="url(#ink)" stroke-width="1.35">
+<use href="#wind"/><use href="#wind" transform="rotate(3 300 250)"/>
+<use href="#wind" transform="rotate(6 300 250)"/><use href="#wind" transform="rotate(9 300 250)"/>
 </g>
-<g id="arc"><use href="#threads"/><use href="#threads" transform="rotate(12 300 250)"/>
-<use href="#threads" transform="rotate(24 300 250)"/><use href="#threads" transform="rotate(36 300 250)"/></g>
+<g id="arc"><use href="#threads"/><use href="#threads" transform="rotate(14 300 250)"/><use href="#threads" transform="rotate(28 300 250)"/></g>
 </defs>
-<circle cx="300" cy="250" r="232" fill="none" stroke="#aabfb1" stroke-dasharray="1 6"/>
-<path d="M 27 250 H 573 M 300 6 V 494" stroke="#dce3d8"/>
-<g transform="rotate(-26 300 250)">
-<use href="#arc"/><use href="#arc" transform="rotate(48 300 250)"/><use href="#arc" transform="rotate(96 300 250)"/><use href="#arc" transform="rotate(144 300 250)"/>
+<circle cx="300" cy="250" r="232" fill="none" stroke="#8aa897" stroke-dasharray="2 7"/>
+<g transform="rotate(-24 300 250)">
+<use href="#arc"/><use href="#arc" transform="rotate(60 300 250)"/><use href="#arc" transform="rotate(120 300 250)"/>
 </g>
-<circle cx="462" cy="85" r="12" fill="#c0462b"/>
-<text x="300" y="278" font-size="105" font-family="Georgia,serif" font-style="italic" fill="#103e35" text-anchor="middle">Dao</text>
+<circle cx="462" cy="85" r="10" fill="#b63c24"/>
 </svg>
-<span data-en="Watch a recipe change hands ↓">看看 AI 如何接力 ↓</span></a>
-<div class="facts">
-<a href="#performance"><b>5.42 <small>ms</small></b><span data-en="10,000 rows grouped">万行订单汇总</span></a>
-<a href="#performance"><b>84%</b><span data-en="Less time vs Python¹">比 Python 省时¹</span></a>
-<a href="#download"><b>≈ 3 <small>MiB</small></b><span data-en="Download size">发行包大小</span></a>
-<a href="#download"><b>6</b><span data-en="Desktop builds">桌面发行包</span></a>
-</div>
-<a class="basis" href="#performance" data-en="¹ Local file to result, including startup. Tool time only. See test →">¹ 同一份本地文件，含启动和读取。仅计工具耗时。查看实测 →</a>
-<div class="install" id="install">
-<div class="row"><h2 data-en="Choose your AI">选择你的 AI</h2><button class="outline" id="assist" hidden data-en="Ask AI to install">让 AI 帮我安装</button></div>
-<div id="clients" hidden>
-<label><input type="radio" name="client" value="codex"><span>Codex</span></label>
-<label><input type="radio" name="client" value="claude"><span>Claude Code</span></label>
-<label><input type="radio" name="client" value="gemini"><span>Gemini CLI</span></label>
-<label><input type="radio" name="client" value="" checked><span data-en="Other / CLI">其他 / 仅安装</span></label>
-</div>
-<div class="snippet"><pre id="quick">curl -fsSL https://air.auntie.top/install.sh | sh</pre>
-<button type="button" id="install-copy" class="primary" data-copy="quick" data-en="Copy command" hidden>复制安装命令</button></div>
-<p class="note" id="mode" aria-live="polite">Linux、WSL2、macOS 或 Windows Git Bash。此命令只安装 AIR。</p>
-<div class="actions"><a href="#download" data-en="Manual download ↓">手动下载 ↓</a><a href="/install.sh" download data-en="Download script ↓">下载脚本 ↓</a><a href="#compact" data-en="What’s new in 1.1.1 ↓">1.1.1 精简回显 ↓</a></div>
-</div>
-</section>
-<dialog id="setup" aria-labelledby="setup-title">
-<form method="dialog"><button class="outline" data-en="Close" autofocus>关闭</button></form>
-<h2 id="setup-title" data-en="Send this to your AI">复制给你的 AI</h2>
-<p id="instructions"></p>
-<button class="primary" data-copy="instructions" data-en="Copy request" hidden>复制安装请求</button>
-</dialog>
-<section class="metrics" id="performance">
-<div><div class="kicker">AIR DAO 1.1.0 &nbsp; / &nbsp; CPYTHON 3.14.4</div>
-<h2 data-en="10,000 order rows in 5.42 ms.">一万行订单，5.42 毫秒汇总。</h2>
-<p data-en="The same file, all 100 products checked. AIR and the Python standard library returned identical counts, quantities and sales totals. Starting from a file, AIR took about 84% less time.">同一份模拟订单，逐一核对 100 款商品的笔数、件数和销售额。AIR 与 Python 标准库的结果完全一致。从文件开始，AIR 用时少了约 84%。</p>
-<a href="/docs/benchmarks/" data-en="See the benchmark →">查看正式版对照实测 →</a></div>
-<div class="chart">
-<table><thead><tr><th data-en="Start">数据起点</th><th>AIR Dao</th><th>Python</th></tr></thead>
-<tbody>
-<tr><th><span data-en="Local CSV">从文件开始</span><small data-en="Includes startup and reading">含启动和读取</small></th><td><strong>5.42 ms</strong></td><td>33.49 ms</td></tr>
-<tr><th><span data-en="Both loaded">双方都已加载</span><small data-en="Recompute in memory">常驻进程，重新计算</small></th><td><strong>0.88 ms</strong></td><td>1.37 ms</td></tr>
-</tbody></table>
-<p class="note" data-en="WSL2 · Median of five round medians, 40 runs each. Tool time only.">WSL2 · 5 轮各 40 次，取各轮中位数的中位数。仅计工具耗时。</p>
-<a href="/docs/#sales" data-en="Try the same data →">把这份订单发给你的 AI 试试 →</a>
-</div></section>
-<section id="why">
-<div class="kicker" data-en="RECIPE REPLAY">配方接力</div>
-<h2 data-en="New chat. New AI. Same rules.">换个 AI，昨天的做法还能用。</h2>
-<p class="lede" data-en="Save the steps you verified as a local .air file. Give a new chat access to the recipe and fresh orders without sharing the old conversation.">把核对过的步骤存成一个本地 .air 文件。新对话只要能读取这份配方和新订单，就能按原来的规则重算，无需翻聊天记录。</p>
-<div class="replay" id="example">
-<div class="controls">
-<h3 data-en="Try the handoff">试试换人接手</h3>
-<div id="batches" hidden>
-<button data-day="1" aria-pressed="true"><span data-en="Day 1 · Create">第一天 · 创建</span><b>Codex</b></button>
-<button data-day="2" aria-pressed="false"><span data-en="Day 2 · Reuse">第二天 · 复用</span><b>Gemini CLI</b></button>
-<button data-day="3" aria-pressed="false"><span data-en="Day 3 · Reuse">第三天 · 复用</span><b>Claude Code</b></button>
-</div>
-<div id="cutoffs" hidden>
-<span data-en="Minimum shortfall (CNY)">少付至少（元）</span>
-<button aria-pressed="true" data-amount="19.50">19.50</button>
-<button aria-pressed="false" data-amount="20.00">20.00</button>
-<button aria-pressed="false" data-amount="50.00">50.00</button>
-</div>
-</div>
-<div class="conversation">
-<div class="who" data-en="You">你</div>
-<p id="question">帮我查清漏付、多出的付款和少付至少 19.50 元的订单。把核对方法存下来。</p>
-<div aria-live="polite" aria-atomic="true">
-<div class="who" id="actor">Codex</div>
-<h3 id="sum">3 笔达到门槛，合计差 139.50 元</h3>
-<p id="orders">A、B、D 达到门槛。C 未到账，F 找不到订单。</p>
-<div class="receipt"><span id="status">已提取对账配方</span><a href="/docs/demo/reconcile.air" download>reconcile.air ↓</a></div>
-</div>
-<div class="files"><a id="due" href="/docs/demo/day1-orders.csv" download data-en="Orders ↓">应收表 ↓</a><a id="paid" href="/docs/demo/day1-paid.csv" download data-en="Payments ↓">实收表 ↓</a></div>
-</div>
-</div>
-<div class="fine"><p class="note" data-en="Illustrative chat. These are recorded AIR 1.1.0 results from separate sessions using the same recipe. No live model runs here.">对话为情景演示。结果来自 AIR 1.1.0 在独立会话中重放同一配方的实测，网页不调用模型。</p><button id="copy" class="outline" hidden data-copy="command" data-en="Copy replay request">复制给 AI 复跑</button></div>
-<p id="command" hidden></p>
-<noscript><a href="/docs/#orders">试试对账案例 →</a></noscript>
-</section>
-<section id="work">
-<div class="kicker" data-en="DEVELOPMENT">开发现场</div>
-<h2 data-en="Shipping a new version? Ask your AI.">准备发版？把检查交给 AI。</h2>
-<p class="lede" data-en="Choose a check. The sample project is included in the request. Your AI needs a local terminal with AIR installed.">选一项检查，复制给能在本地运行 AIR 的 AI。问题里自带模拟项目，无需提供自己的代码。</p>
-<div class="tasks">
-<div id="checks" hidden>
-<button data-task="0" aria-pressed="true" data-en="Find the old API">找旧接口</button>
-<button data-task="1" aria-pressed="false" data-en="Compare fields">核对前后端字段</button>
-<button data-task="2" aria-pressed="false" data-en="Preview a version bump">预览版本更新</button>
-</div>
-<p id="challenge">哪些文件还在引用旧版购物车接口？</p>
-<details><summary data-en="View the sample project">查看模拟项目</summary><pre id="samples">[web.txt]
-version=1.3
-GET /v1/cart
-id,total,phone
 
-[api.txt]
-version=1.3
-GET /v2/cart
-id,total,mobile
+<div class="terminal" aria-label="AIR Dao 实时输出示例">
+<div class="term-bar">
+<div class="term-tabs" id="stage-tabs" role="tablist">
+<button type="button" role="tab" data-tab="simp" aria-selected="true" data-en="Compact output">精简回显</button>
+<button type="button" role="tab" data-tab="recipe" aria-selected="false" data-en="Recipe handoff">配方重放</button>
+<button type="button" role="tab" data-tab="patch" aria-selected="false" data-en="Patch preview">补丁预览</button>
+</div>
+<span class="term-tag">air-dao 1.1.1</span>
+</div>
 
-[test.txt]
-version=1.4
-GET /v1/cart</pre></details>
-<p id="job" hidden></p>
-<p id="expected">web.txt 和 test.txt 的第 2 行都引用了旧接口。</p>
-<button class="primary" hidden data-copy="job" data-en="Copy task and files">复制问题和样例</button>
+<div class="term-body" data-panel="simp">
+<div class="term-label" data-en="Single value · --full JSON vs 1.1.1 default">单值汇总 · 完整回显（--full）vs 1.1.1 默认回显</div>
+<pre class="code-muted">{"columns":["sum"],"total":1,"shown":1,"truncated":false,"next":null,"rows":[{"sum":56}]}</pre>
+<div class="term-arrow"><span data-en="1.1.1 default compact reply">1.1.1 默认回显</span><b data-en="-60% tokens">-60% Token</b></div>
+<pre class="code-bright">56</pre>
+<div class="term-label" data-en="Table · column header printed once by default">表格结果 · 默认只返回一次列名</div>
+<pre class="code-bright">[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
 </div>
-<div class="links"><a href="/docs/#slow" data-en="Check slow requests →">查慢接口 →</a><a href="/docs/#orders" data-en="Find missing payments →">查漏款 →</a><a href="/docs/#sales" data-en="Try 10,000 rows →">试跑一万行订单 →</a></div>
-</section>
-<section id="privacy">
-<h2 data-en="Your recipes stay with you.">做法留在你手里。</h2>
-<div class="trust">
-<div><h3 data-en="Runs locally">本地运行</h3><p data-en="AIR runs offline. Your AI client may send prompts and results to its provider.">AIR 在本机处理数据，无需联网。发给 AI 的内容和返回结果仍受所用客户端的数据政策约束。</p></div>
-<div><h3 data-en="You choose the files">文件由你授权</h3><p data-en="The default AIR connection has no file access. Source edits are shown as patches for review.">默认接入的 AIR 服务无权读取你的项目。按需授权后，源码修改以补丁形式供你预览。</p></div>
-<div><h3 data-en="Save only what you choose">需要时再保存</h3><p data-en="Recording starts off. Enable it before exploring, then ask your AI to extract a recipe. Check file paths and values before sharing.">操作记录默认关闭。探索前让 AI 开启记录，验证后再提取配方。分享前检查文件路径和敏感内容。</p></div>
+
+<div class="term-body" data-panel="recipe" hidden>
+<div class="term-label" data-en="Saved once from an exploration (reconcile.air)">一次探索冻结成的 6 行配方（reconcile.air）</div>
+<pre class="code-bright">args 3
+input @orders load
+input @paid load
+arg @_arg3_3
+call @m @x @d @s base:reconcile @orders @paid @_arg3_3
+return @m @x @d @s</pre>
+<div class="term-arrow"><span data-en="Replay on new data with any model">换数据、换模型，脱离聊天记录直接重放</span><b>139.5</b></div>
+</div>
+
+<div class="term-body" data-panel="patch" hidden>
+<div class="term-label" data-en="Verify unique anchors before generating a diff">唯一锚点校验，只输出补丁预览</div>
+<pre class="code-bright">read @f examples/orders.air
+find @cut @f "19.50"
+expect @cut unique
+replace @cut "20.00"
+diff</pre>
+<div class="term-arrow"><span data-en="Original files stay untouched">原文件零改动，是否应用由你决定</span><b data-en="Read-only">只读安全</b></div>
+</div>
+</div>
+</div>
+
+<div class="proof-strip">
+<a href="#compare"><b>5.42 <small>ms</small></b><span data-en="10k-row CSV group · 84% faster vs Python">万行 CSV 汇总 · 比 Python 快 84%</span></a>
+<a href="#compare"><b>-60%</b><span data-en="Fewer reply tokens by default">1.1.1 默认精简回显，省去冗余键名</span></a>
+<a href="#download"><b>≈ 3 <small>MiB</small></b><span data-en="Single offline binary · no runtime">单文件离线运行 · 无需 Python / Rust</span></a>
+<a href="#principles"><b data-en="0 files">0 权限</b><span data-en="No default file access · patch preview only">默认不读项目 · 改代码只出补丁</span></a>
 </div>
 </section>
+
+<section id="compare">
+<div class="section-head">
+<div>
+<div class="kicker" data-en="WHY NOT JUST PYTHON?">为什么不只让 AI 写 Python？</div>
+<h2 data-en="Faster from disk. Leaner in context.">算得更快，吐给模型的字更少。</h2>
+</div>
+<p class="lede" data-en="If your data is already in Python memory, keep simple math there. When your AI repeatedly scans local files, reconciles tables or chases context limits, AIR cuts both runtime and token overhead.">数据已经在 Python 内存里时，简单计算留在原地就好。但当 AI 需要反复读大文件、核对多张表、或节省上下文 Token 时，AIR 能把耗时和回显同时压下来。</p>
+</div>
+
+<div class="split-cards">
+<article class="card">
+<div class="card-top">
+<h3 data-en="Execution speed">执行耗时对比</h3>
+<span class="pill" data-en="10,000 CSV rows · 100 SKUs">10,000 行订单 · 100 款商品</span>
+</div>
+<div class="bars">
+<div class="bar-group">
+<div class="bar-title"><span data-en="From local file (includes startup &amp; read)">从本地文件开始（含启动与读取）</span><b class="accent">-84%</b></div>
+<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:16.2%"></div></div><span class="bar-val strong">5.42 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">33.49 ms</span></div>
+</div>
+<div class="bar-group">
+<div class="bar-title"><span data-en="In-memory recompute (both loaded)">常驻进程，已加载表重算</span><b class="accent">-36%</b></div>
+<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:64.2%"></div></div><span class="bar-val strong">0.88 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">1.37 ms</span></div>
+</div>
+</div>
+<div class="card-foot">
+<span class="note" data-en="Identical results verified across all 100 SKUs. Tool time only.">与 Python 标准库逐行核对一致，仅计工具耗时。</span>
+<a href="/docs/benchmarks/" data-en="Benchmark &amp; scripts →">查看实测与复测脚本 →</a>
+</div>
+</article>
+
+<article class="card">
+<div class="card-top">
+<h3 data-en="Token efficiency">回显 Token 对比</h3>
+<span class="pill" data-en="Default in 1.1.1">1.1.1 默认启用</span>
+</div>
+<div class="diff-box">
+<div class="diff-item">
+<div class="diff-head"><span data-en="Full JSON (--full)">完整回显（--full）</span><span class="mono-muted">180 tokens</span></div>
+<pre>{"columns":["video","n"],"total":3,"shown":3,"truncated":false,"next":null,"rows":[{"video":"v03","n":14},{"video":"v07","n":23},{"video":"v12","n":19}]}</pre>
+</div>
+<div class="diff-item good">
+<div class="diff-head"><span data-en="1.1.1 default compact reply">1.1.1 默认精简回显</span><span class="mono-jade">72 tokens · -60%</span></div>
+<pre>[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
+</div>
+</div>
+<div class="card-foot">
+<span class="note" data-en="Measured on 3 queries over 10,000 subtitles. Single values return raw numbers. Add --full for full metadata or structuredContent.">万条字幕三次查询实测；单值直接返回数字。需要完整元数据或 structuredContent 时加 --full。</span>
+<a href="/docs/reference.html#mcp" data-en="MCP format details →">查看 MCP 回显说明 →</a>
+</div>
+</article>
+</div>
+</section>
+
+<section id="handoff">
+<div class="section-head">
+<div>
+<div class="kicker" data-en="CROSS-MODEL RECIPES">跨模型配方接力</div>
+<h2 data-en="New chat. New model. Exact same rules.">换数据，换模型，规则一丝不差。</h2>
+</div>
+<p class="lede" data-en="When your AI finishes an exploration, freeze traces only the steps that mattered into a plain .air recipe — stripping out dead ends so another model can replay it without your chat history.">探索完成后，一条 freeze 只保留抵达最终结果的依赖步骤、自动剔除走过的岔路，存成本地 .air 文件。下一个 AI 无需翻聊天记录，直接换数据、换参数重算。</p>
+</div>
+
+<div class="handoff-shell">
+<div class="handoff-bar">
+<div class="cutoff-wrap" id="cutoffs" hidden>
+<span data-en="Try changing the shortfall threshold (CNY):">试试调整少付门槛（元）：</span>
+<button type="button" aria-pressed="true" data-amount="19.50">19.50</button>
+<button type="button" aria-pressed="false" data-amount="20.00">20.00</button>
+<button type="button" aria-pressed="false" data-amount="50.00">50.00</button>
+</div>
+<a class="recipe-chip" href="/docs/demo/reconcile.air" download>reconcile.air ↓</a>
+</div>
+
+<div class="relay-grid">
+<article class="relay-card" data-day="0">
+<div class="relay-head"><span class="step-badge" data-en="Day 1 · Extract">第一天 · 沉淀配方</span><strong>Codex</strong></div>
+<div class="relay-metric" id="sum-0">3 笔达标 · 差额 139.50 元</div>
+<p class="relay-detail" id="detail-0">订单 A、B、D 达标。C 未到账，F 无对应订单。</p>
+<div class="relay-files"><a href="/docs/demo/day1-orders.csv" download data-en="Orders ↓">应收表 ↓</a><a href="/docs/demo/day1-paid.csv" download data-en="Payments ↓">实收表 ↓</a></div>
+</article>
+
+<article class="relay-card" data-day="1">
+<div class="relay-head"><span class="step-badge" data-en="Day 2 · Reuse">第二天 · 直接复用</span><strong>Gemini CLI</strong></div>
+<div class="relay-metric" id="sum-1">3 笔达标 · 差额 94.50 元</div>
+<p class="relay-detail" id="detail-1">订单 G、H、J 达标。每笔付款均已对齐，无漏付。</p>
+<div class="relay-files"><a href="/docs/demo/day2-orders.csv" download data-en="Orders ↓">应收表 ↓</a><a href="/docs/demo/day2-paid.csv" download data-en="Payments ↓">实收表 ↓</a></div>
+</article>
+
+<article class="relay-card" data-day="2">
+<div class="relay-head"><span class="step-badge" data-en="Day 3 · Reuse">第三天 · 换参重算</span><strong>Claude Code</strong></div>
+<div class="relay-metric" id="sum-2">2 笔达标 · 差额 80.00 元</div>
+<p class="relay-detail" id="detail-2">订单 L、N 达标。P 未到账，Q 无对应订单。</p>
+<div class="relay-files"><a href="/docs/demo/day3-orders.csv" download data-en="Orders ↓">应收表 ↓</a><a href="/docs/demo/day3-paid.csv" download data-en="Payments ↓">实收表 ↓</a></div>
+</article>
+</div>
+
+<div class="handoff-foot">
+<p class="note" data-en="Recorded results from independent AIR sessions replaying the same recipe. No live model runs on this page.">以上均为独立会话重放同一配方的实测结果，网页不调用模型。</p>
+<div class="handoff-actions">
+<button type="button" id="copy-replay" class="outline" hidden data-copy="replay-prompt" data-en="Copy replay prompt for AI">复制给 AI 现场复跑</button>
+<a href="/docs/#orders" data-en="More AI cases →">更多实战案例 →</a>
+</div>
+</div>
+<p id="replay-prompt" hidden></p>
+</div>
+</section>
+
+<section id="principles">
+<div class="section-head">
+<div>
+<div class="kicker" data-en="CAPABILITIES &amp; BOUNDARIES">能力与克制</div>
+<h2 data-en="Built for three jobs. Guided by three boundaries.">做好三件事，也守住三条底线。</h2>
+</div>
+<p class="lede" data-en="AIR stays intentionally small: fast local computation, safe source inspection, and explicit trust boundaries.">AIR 刻意保持极小：专注本地数据计算、只读源码探索与可控补丁生成，把网络、数据库与写盘决定权永远留给宿主和人。</p>
+</div>
+
+<div class="pillars">
+<article class="pillar">
+<span class="pillar-num">01</span>
+<h3 data-en="Tables, logs &amp; exact decimals">表格、日志与精确对账</h3>
+<p data-en="Pipe CSV, JSON or JSONL from stdin or MCP. Run multi-metric grouping, stable sorting, joins and exact decimal math in one pass. Quick text greps still belong to rg.">支持标准输入与 MCP 直传 CSV、JSON、JSONL，一次完成多指标分组、稳定排序、关联与精确十进制对账。单次简单文本搜索仍直接用 rg。</p>
+</article>
+
+<article class="pillar">
+<span class="pillar-num">02</span>
+<h3 data-en="Source search &amp; patch previews">源码定位与补丁预览</h3>
+<p data-en="Index repositories by extension, cap returned context with byte budgets, verify unique anchors and output unified diffs. AIR never mutates your source files directly.">按扩展名索引代码库、用字节预算控制上下文、校验锚点唯一性并生成标准补丁。AIR 只出 Diff 预览，绝不自行改动原文件。</p>
+</article>
+
+<article class="pillar">
+<span class="pillar-num">03</span>
+<h3 data-en="Offline by design, zero default access">纯离线运行，默认零文件权限</h3>
+<p data-en="No network access, no telemetry, and no file grants out of the box. Share specific snapshots via --file or trusted repos via --project only when you choose to.">无需联网、无遥测，默认接入无法读取任何本机文件。仅在你显式配置 --file 快照或 --project 目录后，AIR 才按范围只读访问。</p>
+</article>
+</div>
+
+<div class="quick-links">
+<a href="/docs/#slow" data-en="Case: Trace slow logs →">案例：排查慢接口日志 →</a>
+<a href="/docs/#sales" data-en="Case: Group 10,000 rows →">案例：汇总一万行订单 →</a>
+<a href="/docs/reference.html" data-en="Technical reference →">开发者技术参考 →</a>
+<a href="/docs/agent.md" data-en="Agent cheat sheet (Markdown) →">AI 速查表（Markdown）→</a>
+</div>
+</section>
+
 <section id="download">
-<div class="row"><h2 data-en="Download AIR Dao">选择你的平台</h2><a href="/INSTALL.md" download data-en="Setup guide (中文) ↓">下载安装说明 ↓</a></div>
+<div class="row">
+<div>
+<div class="kicker">DOWNLOAD &nbsp;·&nbsp; 1.1.1</div>
+<h2 data-en="Prebuilt binaries for six desktop targets">六个桌面平台预编译发行包</h2>
+</div>
+<div class="dl-links">
+<a href="/INSTALL.md" download data-en="Install &amp; uninstall guide ↓">安装与卸载说明 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/SHA256SUMS">SHA256SUMS ↓</a>
+</div>
+</div>
 <p class="note" id="suggest" hidden></p>
 <div class="systems">
 <div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
+<div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-x86_64.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-aarch64.tar.gz">ARM64 ↓</a>
 </div>
+</div>
 <div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
+<div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-x86_64.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-aarch64.tar.gz">ARM64 ↓</a>
 </div>
+</div>
 <div class="system"><h3>Windows</h3><p>zip</p>
+<div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-x86_64.zip">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-aarch64.zip">ARM64 ↓</a>
 </div>
 </div>
-<p class="note"><span data-en="Verify before extracting">解压前核对</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/SHA256SUMS">SHA-256</a> · <span data-en="Unsigned and not notarized.">发行包未签名或公证。</span> <a href="/docs/reference.html#platforms" data-en="Platform testing">查看平台验证范围</a></p>
-</section>
-<section id="compact">
-<div class="kicker">AIR DAO 1.1.1</div>
-<h2 data-en="Shorter help by default. 60% fewer reply tokens with --simp.">默认速查帮助，--simp 精简 60% 回显 Token</h2>
-<p data-en="1.1.1 ships compact --help by default (--full --help for the full guide) and connects new MCP clients with --mcp --simp. Your AI gets 184 directly for a count of 184 missing translations, and each table lists column names just once. Existing CLI commands and bare --mcp keep full output (--mcp --full for structuredContent).">1.1.1 默认使用速查帮助（--full --help 展开完整帮助），并为新注册的 MCP 客户端默认启用 --mcp --simp。开启 --simp 后，AI 问有多少条字幕漏译，AIR 直接回答 184；再追问漏译最多的五个视频、漏译时长最长的三条字幕，每张表只返回一次列名。原有 CLI 命令和裸 --mcp 保持完整输出（需要 structuredContent 时可用 --mcp --full）。</p>
-<p class="note" data-en="Three queries on 10,000 synthetic subtitles across 20 videos (measured on 1.2.0-preview.1 with the same --simp format): 180 tokens by default vs 72 with --simp (o200k_base), result text only.">20 个视频、10,000 条模拟字幕的三次查询实测（基于同款 --simp 格式的 1.2.0-preview.1）：默认回显 180 Token，精简后 72 Token。按 o200k_base 计算，仅统计结果文本。</p>
-<p class="note"><a href="#install" data-en="Install 1.1.1 ↑">一键安装 1.1.1 ↑</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1" data-en="1.1.1 release notes">1.1.1 发行页</a> · <span data-en="Earlier releases:">历史版本：</span> <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">1.1.0</a> · <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">1.0.0</a></p>
+</div>
+<p class="note">
+<span data-en="Verify SHA-256 before extracting. Binaries are unsigned and not notarized.">解压前请核对 SHA-256。发行包未做代码签名或公证。</span>
+<a href="/docs/reference.html#platforms" data-en="Platform test coverage">查看平台验证范围</a> ·
+<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1" data-en="1.1.1 release notes">1.1.1 发行页</a> ·
+<span data-en="Archive:">历史版本：</span>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">1.1.0</a> ·
+<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">1.0.0</a>
+</p>
 </section>
 </main>
-<footer><span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span><a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a><a href="/docs/reference.html" data-en="Technical reference">技术参考</a><a href="/LICENSE" download data-en="© 2026 · All rights reserved">© 2026 · 保留所有权利</a></footer>
-</body></html>
+
+<dialog id="setup" aria-labelledby="setup-title">
+<form method="dialog"><button type="submit" class="outline" data-en="Close" autofocus>关闭</button></form>
+<h2 id="setup-title" data-en="Send this to your AI">复制给你的 AI</h2>
+<p id="instructions"></p>
+<button type="button" class="primary" data-copy="instructions" data-en="Copy request" hidden>复制安装请求</button>
+</dialog>
+
+<footer>
+<span data-en="Created by Taihao × Codex">联合制作人 · Taihao × Codex</span>
+<div class="foot-links">
+<a href="mailto:hahama01@gmail.com">hahama01@gmail.com</a>
+<a href="/docs/reference.html" data-en="Technical reference">技术参考</a>
+<a href="/docs/agent.md" data-en="For AI">AI 速查表</a>
+<a href="/LICENSE" download data-en="© 2026 · All rights reserved">© 2026 · 保留所有权利</a>
+</div>
+</footer>
+</body>
+</html>

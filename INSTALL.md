@@ -2,7 +2,7 @@
 
 ## 一键安装正式版
 
-1.1.1 默认使用速查帮助（`--full --help` 展开完整帮助），并为新注册的 MCP 客户端默认启用精简回显（`--mcp --simp`）。原有 CLI 命令和裸 `--mcp` 保持完整输出；需要 `structuredContent` 的客户端可改用 `["--mcp","--full"]`。新版使用独立目录，已有命令和 MCP 配置不会自动切换。
+1.1.1 默认全面启用精简回显与速查帮助（`--mcp`、`--session`、`-e`、`--ir` 与 `--help` 均无需再加 `--simp`）。需要完整 JSON 元数据、完整帮助或 MCP `structuredContent` 时，加上 `--full` 即可（`--simp` 保留兼容）。新版使用独立目录，已有命令和 MCP 配置不会自动切换。
 
 ```sh
 curl -fsSL https://air.auntie.top/install.sh | sh
@@ -32,7 +32,7 @@ curl -fsSL https://air.auntie.top/install.sh | sh -s -- gemini
 ```
 
 - 请先确保对应的 `codex`、`claude` 或 `gemini` 在 PATH 中。Claude Code 和 Gemini CLI 注册时需要 `node` 检查用户配置，运行 AIR 本身无需 Node.js。含注释的 JSON、旧版 Claude 配置、链接文件或带环境变量引用的 Gemini MCP 配置请[手动接入](https://github.com/Auntie233/AIR-Dao#接入-mcp)。
-- 安装器调用所选 CLI，把本次安装的程序绝对路径和参数 `--mcp --simp` 注册为用户级 stdio 服务 `air`。不授予项目或文件访问权限，不跳过客户端的确认流程。不要同时用其他程序编辑客户端配置。
+- 安装器调用所选 CLI，把本次安装的程序绝对路径和参数 `--mcp` 注册为用户级 stdio 服务 `air`（1.1.1 默认即精简回显）。不授予项目或文件访问权限，不跳过客户端的确认流程。不要同时用其他程序编辑客户端配置。
 - 如果已有同名服务，会保留旧配置并提示检查。此时请核实原命令和权限，特别是旧版本路径或已禁用的配置。注册失败会返回非零状态，已装好的 AIR 仍可使用。修复后可用相同命令重试。
 - 重启客户端，查看 `air_session`，试发 `{"program":"find-cap base:* brief"}`。每页最多返回八个内置能力。若 `next` 为 `base:review-batch`，再发送 `{"program":"find-cap base:* base:review-batch :brief"}` 查看下一页。桌面客户端需与对应 CLI 共用配置，否则请按说明手动接入。
 - 卸载前先确认 `air` 指向本次安装，按客户端执行 `codex mcp remove air`、`claude mcp remove --scope user air` 或 `gemini mcp remove --scope user air`。保留自己已有的配置。
@@ -85,7 +85,7 @@ AIR_PACKAGE_DIR="$PWD" sh ./install.sh
 ./air-dao --ir examples/orders.air
 ```
 
-版本应为 1.1.1，对账结果应为 139.5。MCP 客户端推荐使用绝对路径和参数 `["--mcp","--simp"]`，默认不共享文件（需要 `structuredContent` 时改用 `["--mcp","--full"]`）。配置示例见安装目录中的 README.md。Windows 原生客户端可在 Git Bash 中用 `cygpath -m "$PWD/air-dao.exe"` 取得路径。
+版本应为 1.1.1，对账结果应为 139.5。MCP 客户端使用绝对路径和参数 `["--mcp"]` 即可默认启用精简回显，默认不共享文件（需要 `structuredContent` 时改用 `["--mcp","--full"]`）。配置示例见安装目录中的 README.md。Windows 原生客户端可在 Git Bash 中用 `cygpath -m "$PWD/air-dao.exe"` 取得路径。
 
 手动解压时请使用空目录，保留压缩包根目录的文件。使用 tar 时不要加 `--strip-components=1`。
 
