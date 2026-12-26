@@ -45,7 +45,7 @@ else:
     for request in sys.stdin:
         print(report(data), flush=True)
 '''
-commands = {"AIR": [AIR, "--ir", "sales.air"],
+commands = {"AIR": [AIR, "--full", "--ir", "sales.air"],
             "Python": [sys.executable, "-S", "sales.py"]}
 tick = json.dumps(QUERY).encode() + b"\n"
 clock = time.perf_counter_ns
@@ -63,7 +63,7 @@ def timed(mode, ref):
     jobs = {}
     try:
         if mode == "session":
-            for name, cmd in (("AIR", [AIR, "--session"]),
+            for name, cmd in (("AIR", [AIR, "--full", "--session"]),
                               ("Python", commands["Python"] + ["worker"])):
                 jobs[name] = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE)
             if not json.loads(send(jobs["AIR"], b"load @t sales.csv\n")).get("ok"):

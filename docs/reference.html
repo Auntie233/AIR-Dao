@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="Set up native MCP, work with CSV files and logs, preview patches and extract reusable AIR Dao 1.1.1 recipes. Includes benchmark scripts." content="AIR Dao 1.1.1 开发者技术参考。安装原生 MCP、分析 CSV 和日志、检索源码、预览补丁，从会话提取可验证的 .air 配方。附性能实测与复现步骤。">
-<title data-en="Technical reference · AIR Dao 1.1.1 · Taihao × Codex">开发者技术参考 · AIR Dao 1.1.1 · Taihao × Codex</title>
+<meta name="description" data-en="Set up native MCP, work with CSV files and logs, preview patches and extract reusable AIR Dao 1.2.0 recipes. Includes benchmark scripts." content="AIR Dao 1.2.0 开发者技术参考。安装原生 MCP、分析 CSV 和日志、检索源码、预览补丁，从会话提取可验证的 .air 配方。附性能实测与复现步骤。">
+<title data-en="Technical reference · AIR Dao 1.2.0 · Taihao × Codex">开发者技术参考 · AIR Dao 1.2.0 · Taihao × Codex</title>
 <link rel="stylesheet" href="docs.css?v=111r2">
 <script defer src="docs.js?v=3"></script>
 <script defer src="/docs/language.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap">
-<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.2.0</span></a>
 <nav aria-label="主导航" data-label-en="Main navigation"><a class="wide" href="/#compare" data-en="Why AIR">为什么用 AIR</a><a class="wide" href="/#handoff" data-en="Recipes">配方接力</a><a class="wide" href="/docs/" data-en="Cases">使用案例</a><a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a><a class="jump" href="#contents" data-en="Menu ↓">目录 ↓</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
 </div></header>
 <main>
@@ -34,7 +34,7 @@
 </nav></aside>
 <article>
 <section id="start">
-<div class="eyebrow">AIR DAO &nbsp; / &nbsp; AGENT DOCS &nbsp; / &nbsp; 1.1.1</div>
+<div class="eyebrow">AIR DAO &nbsp; / &nbsp; AGENT DOCS &nbsp; / &nbsp; 1.2.0</div>
 <h1 data-en="AIR technical reference">AIR 技术参考</h1>
 <p class="lead" data-en="Give your AI a task and tell it how to check the answer. It can use AIR to explore local data, try rules and verify results. Follow up using the same tables, or pass a tested recipe to another model.">你给出任务和判断标准。AI 用 AIR 在本地取数据、试规则、核对结果。追问时，AI 可以直接引用上一次的表。换个模型，验证过的做法也能跟着走。</p>
 <div class="flow"><a href="#mcp" data-en="Connect a client">接入客户端</a><span>→</span><a href="#agent" data-en="Agent examples">AI 调用示例</a><span>→</span><a href="#recipes" data-en="Extract a recipe">提取配方</a><span>→</span><a href="/docs/benchmarks/" data-en="Compare with Python">对比 Python</a></div>
@@ -85,7 +85,7 @@
     }
   }
 }</pre></figure>
-<p><span data-en="Local file access is off by default. Compact replies are on by default; add ">默认没有本地文件权限，1.1.1 默认即精简回显，需要 </span><code>structuredContent</code><span data-en=" with "> 时再加 </span><code>--full</code><span data-en=". Choose one of the following three ">。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
+<p><span data-en="Local file access is off by default. Compact replies are on by default; add ">默认没有本地文件权限，1.2.0 默认即精简回显，需要 </span><code>structuredContent</code><span data-en=" with "> 时再加 </span><code>--full</code><span data-en=". Choose one of the following three ">。下面三组 </span><code>args</code><span data-en=" arrays, adjust the paths and restart the connection."> 任选一组，替换路径后重启连接。</span></p>
 <figure><figcaption><span data-en="JSON · Snapshot a file at startup">JSON · 启动时复制指定文件</span><button hidden type="button" data-copy="sample-11" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-11">["--mcp","--root","/absolute/package","--file","orders=examples/orders.csv"]</pre></figure>
 <p><span data-en="Use ">用 </span><code>load @o orders.csv</code><span data-en=" to read the snapshot. Include the extension in the alias. You can grant up to 32 files totaling 16 MiB. Setting only "> 读取，别名要带扩展名。最多 32 份文件，合计 16 MiB。仅设置 </span><code>--root</code><span data-en=" does not grant directory access. Use both snapshots below for the file-based reconciliation example."> 不会开放整个目录。要运行文件版对账示例，用下面两份快照。</span></p>
 <figure><figcaption><span data-en="JSON · Two snapshots for reconciliation">JSON · 两份对账快照</span><button hidden type="button" data-copy="sample-12" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-12">["--mcp","--root","/absolute/package","--file","due=examples/due.csv","--file","paid=examples/paid.csv"]</pre></figure>
@@ -100,12 +100,13 @@
 <p><span data-en="Use Linux, WSL2, macOS or Git Bash on Windows. To configure Codex, Claude Code or Gemini CLI at the same time, ">在 Linux、WSL2、macOS 或 Windows Git Bash 中运行。想顺便配置 Codex、Claude Code 或 Gemini CLI，可直接在</span><a href="/#install" data-en="select your client on the home page">首页选择客户端</a><span data-en=" and copy its command.">，复制对应命令。</span></p>
 <figure><figcaption>Shell<button hidden type="button" data-copy="sample-14" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-14">curl -fsSL https://air.auntie.top/install.sh | sh</pre></figure>
 <p><span data-en="The installer verifies the package for your platform and prints the version and executable path. AIR runs offline without Python or Rust. You can also ">安装器会校验对应平台的发行包，打印版本和可执行文件路径。运行时无需 Python、Rust 或联网。也可以</span><a href="/#download" data-en="download the package">手动下载</a><span data-en=" and extract it yourself.">并解压。</span></p>
-<p id="platforms"><b data-en="Platform coverage for 1.1.1">1.1.1 平台验证范围</b><span data-en=" We tested bundled examples, project reads, native MCP, compact output and installer checks on Linux x64. We cross-compiled and checked the packages for Linux ARM64, Windows x64, Windows ARM64 and both macOS targets. They still need testing on those devices. Private catalogs are unavailable on Windows.">　Linux x64 已运行随包示例、项目读取、原生 MCP、精简回显和安装器测试。Linux ARM64、Windows x64、Windows ARM64 和两种 macOS 版本完成了交叉构建和发行包校验，尚未在对应设备上运行。Windows 不开放私有配方目录。</span></p>
+<p id="platforms"><b data-en="Platform coverage for 1.2.0">1.2.0 平台验证范围</b><span data-en=" Bundled examples and project access were tested on Linux and Windows x64. Linux ARM64, Windows ARM64 and both macOS packages were cross-compiled and inspected only. Windows does not support private catalogs.">　Linux 和 Windows x64 实测了随包示例与项目授权。Linux ARM64、Windows ARM64 和两个 macOS 包仅交叉编译及静态校验。Windows 不开放私有配方目录。</span></p>
+<p><code>air-dao --guide native jsonl</code><span data-en=" prints one example. Other topics include logs, csv, json and sqlite. Only pass --allow-io --ir FILE for trusted scripts. This allows file, network and process access. Keep air-host beside air-dao on Linux."> 输出一段原生脚本示例。还可选 logs、csv、json、sqlite。仅对可信脚本使用 --allow-io --ir FILE，它允许文件、网络与进程操作。Linux 需保留同目录 air-host。</span></p>
 <h3 data-en="2. Run the bundled examples">2　运行随包示例</h3>
 <p><span data-en="Open the directory containing the executable shown by the installer. Check for ">进入安装器打印的程序所在目录，确认旁边有 </span><code>examples/</code><span data-en=" beside it. Start the CLI examples here. Later you’ll create a separate practice directory for recipes. In Git Bash on Windows, replace ">。下文终端示例默认从这个目录开始，保存配方时会另建练习目录。Windows Git Bash 可把 </span><code>./air-dao</code><span data-en=" with "> 写成 </span><code>./air-dao.exe</code><span data-en=".">。</span></p>
 <figure><figcaption>Shell<button hidden type="button" data-copy="sample-15" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="sample-15">./air-dao --version
 ./air-dao --ir examples/orders.air</pre></figure>
-<p class="result"><b data-en="Expected result">预期结果</b><span data-en="The first command prints ">第一条显示 </span><code>air 1.1.1</code><span data-en=" and the second returns ">，第二条输出 </span><code>139.5</code><span data-en=".">。</span></p>
+<p class="result"><b data-en="Expected result">预期结果</b><span data-en="The first command prints ">第一条显示 </span><code>air 1.2.0</code><span data-en=" and the second returns ">，第二条输出 </span><code>139.5</code><span data-en=".">。</span></p>
 <p><span data-en="The recipe reads five orders and five payments. Only A, B and D reach the 19.50 threshold. Their shortfalls total 139.50. ">这份配方读了 5 笔订单和 5 笔付款。只有 A、B、D 的差额达到 19.50，三笔合计 139.50。</span><a href="#tables" data-en="See missing records and calculations →">查看漏单与计算明细 →</a></p>
 <h3 data-en="3. Read the instructions your agent runs">3　读懂 AI 执行的指令</h3>
 <p><span data-en="Write one instruction per line. Start with the operation, give the result a ">每行一条指令。先写动作，再给结果起一个 </span><code data-en="@name">@名字</code><span data-en=", then specify inputs and conditions. Use ">，后面写输入和条件。用 </span><code>view</code><span data-en=" for one result or "> 查看结果，用 </span><code>return</code><span data-en=" for several."> 一次取回多份结果。</span></p>
@@ -238,8 +239,8 @@ return @regions_1</pre></figure>
 </section>
 <section id="performance">
 <h2 data-en="When should you use AIR or Python?">AIR 与 Python 怎么选？</h2>
-<p data-en="In the paired 10,000-row CSV test, AIR and Python returned the same result in 0.88 ms and 1.37 ms respectively with data loaded. For logs already in Python, sending them over MCP can cost more than counting in place. Agents also spend time consulting help and checking answers.">一万行 CSV 的成对实测中，AIR 和 Python 常驻后分别用 0.88 和 1.37 毫秒返回同一份结果。换成 Python 已经读入的日志，转交 MCP 的成本又可能高过直接计数。AI 完成任务还要花时间查帮助和验证判断。</p>
-<p><a href="/docs/benchmarks/method.html" data-en="See the 1.1.0 methodology and reproduction script →">查看 1.1.0 计时方法与复测脚本 →</a></p>
+<p data-en="In the paired 10,000-row CSV test, AIR and Python returned the same result in 0.46 ms and 0.82 ms respectively with data loaded. For logs already in Python, sending them over MCP can cost more than counting in place. Agents also spend time consulting help and checking answers.">一万行 CSV 的成对实测中，AIR 和 Python 常驻后分别用 0.46 和 0.82 毫秒返回同一份结果。换成 Python 已经读入的日志，转交 MCP 的成本又可能高过直接计数。AI 完成任务还要花时间查帮助和验证判断。</p>
+<p><a href="/docs/benchmarks/method.html" data-en="See the 1.2.0 methodology and reproduction script →">查看 1.2.0 计时方法与复测脚本 →</a></p>
 <h3 data-en="How much does the program matter?">同一版本内，写法影响多大？</h3>
 <p data-en="We measured these AIR variants separately in an earlier test. Keep these figures separate from the paired Python comparison. The AIR Dao 1.1.0 Linux x64 release read 10,000 synthetic CSV rows and calculated row counts, units and sales for 100 product IDs. All three variants returned the full 100 rows with byte-identical JSON bodies. Session frames add a trailing newline.">下面是较早单独测量的 AIR 内部对照，不能与上面的 Python 配对数据混算。用 AIR Dao 1.1.0 Linux x64 正式包读取一万行合成 CSV，按 100 个商品编号统计笔数、件数、金额。三种写法都返回完整的 100 行，JSON 正文逐字节一致（会话另带帧末换行）。</p>
 <table><thead><tr><th data-en="Approach">运行方式</th><th data-en="Median">中位数</th><th>P95</th><th data-en="Timed interval">计时范围</th></tr></thead><tbody>

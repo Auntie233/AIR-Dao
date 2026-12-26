@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="AIR Dao 1.1.0 grouped 10,000 order rows in 5.42 ms vs 33.49 ms for the Python standard library. All 100 SKU totals matched. Includes reproducible scripts." content="同一份一万行模拟订单，AIR Dao 1.1.0 汇总耗时 5.42 毫秒，Python 标准库耗时 33.49 毫秒，100 行结果完全一致。附完整复测脚本与分轮原始记录。">
+<meta name="description" data-en="AIR Dao 1.2.0 grouped 10,000 order rows in 2.90 ms vs 18.03 ms for the Python standard library. All 100 SKU totals matched. Includes reproducible scripts." content="同一份一万行模拟订单，AIR Dao 1.2.0 汇总耗时 2.90 毫秒，Python 标准库耗时 18.03 毫秒，100 行结果完全一致。附完整复测脚本与分轮原始记录。">
 <title data-en="Benchmarks · AIR Dao · Taihao × Codex">性能实测 · AIR Dao · Taihao × Codex</title>
 <link rel="stylesheet" href="../cases.css?v=111r2">
 <script defer src="../language.js?v=2"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.2.0</span></a>
 <nav aria-label="主导航" data-label-en="Main navigation">
 <a class="secondary" href="/#compare" data-en="Why AIR">为什么用 AIR</a>
 <a class="secondary" href="/#handoff" data-en="Recipes">配方接力</a>
@@ -22,8 +22,8 @@
 </header>
 
 <main id="compare">
-<div class="kicker" data-en="AIR DAO 1.1.0 VS CPYTHON 3.14.4">AIR DAO 1.1.0 对照 CPYTHON 3.14.4 标准库</div>
-<h1><span data-en="10,000 order rows in ">一万行订单，</span><em data-en="5.42 ms.">5.42 毫秒汇总。</em></h1>
+<div class="kicker" data-en="AIR DAO 1.2.0 VS CPYTHON 3.12.3">AIR DAO 1.2.0 对照 CPYTHON 3.12.3 标准库</div>
+<h1><span data-en="10,000 order rows in ">一万行订单，</span><em data-en="2.90 ms.">2.90 毫秒汇总。</em></h1>
 <p class="intro"><span data-en="How many rows, units and sales did each product generate? Both AIR and the Python standard library processed the exact same CSV and were checked across all 100 SKUs. ">每款商品卖了多少笔、多少件、多少钱？AIR 与 Python 标准库分别处理同一份模拟订单，逐行核对 100 款商品的全部指标——</span><strong data-en="Every single result matched byte for byte.">结果完全一致。</strong></p>
 
 <section class="bench-grid" id="paired" aria-label="两种起点下的工具耗时" data-label-en="Tool timings for two starting conditions">
@@ -31,16 +31,16 @@
 <h2 data-en="From the same local file">从同一份本地文件开始</h2>
 <div class="bench-big" data-en="84% less time">省时约 84%</div>
 <p class="note" data-en="Includes process startup, CSV reading, grouping and returning all 100 rows.">含进程启动、读取文件、多指标分组与输出全部 100 行。</p>
-<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:16.2%"></i></div><b data-en="5.42 ms">5.42 ms</b></div>
-<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="33.49 ms">33.49 ms</b></div>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:16.1%"></i></div><b data-en="2.90 ms">2.90 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="18.03 ms">18.03 ms</b></div>
 </article>
 
 <article class="bench-card">
 <h2 data-en="With data already loaded">双方都已加载，再算一次</h2>
-<div class="bench-big" data-en="36% less time">省时约 36%</div>
+<div class="bench-big" data-en="44% less time">省时约 44%</div>
 <p class="note" data-en="Both persistent processes kept the raw data in memory and recomputed all totals.">两边常驻进程均已持有原始数据，重新汇总全部 100 款商品。</p>
-<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:64.2%"></i></div><b data-en="0.88 ms">0.88 ms</b></div>
-<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="1.37 ms">1.37 ms</b></div>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:55.8%"></i></div><b data-en="0.46 ms">0.46 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b data-en="0.82 ms">0.82 ms</b></div>
 </article>
 </section>
 

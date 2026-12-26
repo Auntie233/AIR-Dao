@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AIR Dao 1.1.1：面向 Codex、Claude Code 与 Gemini CLI 的原生 MCP 本地执行内核。算得快、省 Token，把验证过的核对与检索步骤存成跨模型可复用的 .air 配方。">
-<title>AIR Dao 1.1.1 · Taihao × Codex</title>
+<meta name="description" content="AIR Dao 1.2.0：面向 Codex、Claude Code 与 Gemini CLI 的原生 MCP 本地执行内核。算得快、省 Token，把验证过的核对与检索步骤存成跨模型可复用的 .air 配方。">
+<title>AIR Dao 1.2.0 · Taihao × Codex</title>
 <link rel="stylesheet" href="/home.css?v=111r2">
-<script defer src="/home.js?v=5"></script>
+<script defer src="/home.js?v=6"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="#"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<a class="brand" href="#"><span class="seal">道</span>AIR Dao<span class="ver">1.2.0</span></a>
 <nav aria-label="主导航">
 <a class="secondary" href="#compare" data-en="Why AIR">为什么用 AIR</a>
 <a class="secondary" href="#handoff" data-en="Recipes">配方接力</a>
@@ -24,7 +24,7 @@
 <main>
 <section class="hero">
 <div class="hero-copy">
-<div class="kicker">AIR DAO 1.1.1 &nbsp;·&nbsp; <span data-en="NATIVE MCP · ZERO DEPENDENCIES">原生 MCP · 零依赖单文件</span></div>
+<div class="kicker">AIR DAO 1.2.0 &nbsp;·&nbsp; <span data-en="NATIVE MCP · ZERO DEPENDENCIES">原生 MCP · 无需安装运行时</span></div>
 <h1><span data-en="Local tools for AI.">给 AI 的本地手脚。</span><br><em data-en="Solve it once. Use it again.">做对一次，下次直接用。</em></h1>
 <p class="intro" data-en="A native MCP execution engine for Codex, Claude Code and Gemini CLI. Ask in your own words — your AI checks data, searches code, previews patches and saves verified steps as reusable .air recipes.">面向 Codex、Claude Code 与 Gemini CLI 的本地执行内核。你照常用自然语言提需求，AI 用 AIR 核数据、查代码、出补丁，并把跑通的步骤存成换个模型也能用的 .air 配方。</p>
 
@@ -57,7 +57,7 @@
 <stop stop-color="#002f2c"/><stop offset=".53" stop-color="#00816c"/><stop offset="1" stop-color="#78ae86"/>
 </linearGradient>
 <path id="wind" d="M 96 251 C 110 27 530 11 515 246 C 501 459 114 494 96 251Z"/>
-<g id="threads" fill="none" stroke="url(#ink)" stroke-width="1.35">
+<g id="threads" fill="none" stroke="url(#ink)" stroke-width="0.72">
 <use href="#wind"/><use href="#wind" transform="rotate(3 300 250)"/>
 <use href="#wind" transform="rotate(6 300 250)"/><use href="#wind" transform="rotate(9 300 250)"/>
 </g>
@@ -77,13 +77,13 @@
 <button type="button" role="tab" data-tab="recipe" aria-selected="false" data-en="Recipe handoff">配方重放</button>
 <button type="button" role="tab" data-tab="patch" aria-selected="false" data-en="Patch preview">补丁预览</button>
 </div>
-<span class="term-tag">air-dao 1.1.1</span>
+<span class="term-tag">air-dao 1.2.0</span>
 </div>
 
 <div class="term-body" data-panel="simp">
-<div class="term-label" data-en="Single value · --full JSON vs 1.1.1 default">单值汇总 · 完整回显（--full）vs 1.1.1 默认回显</div>
+<div class="term-label" data-en="Single value · --full JSON vs 1.2.0 default">单值汇总 · 完整回显（--full）vs 1.2.0 默认回显</div>
 <pre class="code-muted">{"columns":["sum"],"total":1,"shown":1,"truncated":false,"next":null,"rows":[{"sum":56}]}</pre>
-<div class="term-arrow"><span data-en="1.1.1 default compact reply">1.1.1 默认回显</span><b data-en="-60% tokens">-60% Token</b></div>
+<div class="term-arrow"><span data-en="1.2.0 default compact reply">1.2.0 默认回显</span><b data-en="Single number">单值</b></div>
 <pre class="code-bright">56</pre>
 <div class="term-label" data-en="Table · column header printed once by default">表格结果 · 默认只返回一次列名</div>
 <pre class="code-bright">[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
@@ -113,9 +113,9 @@ diff</pre>
 </div>
 
 <div class="proof-strip">
-<a href="#compare"><b>5.42 <small>ms</small></b><span data-en="10k-row CSV group · 84% faster vs Python">万行 CSV 汇总 · 比 Python 快 84%</span></a>
-<a href="#compare"><b>-60%</b><span data-en="Fewer reply tokens by default">1.1.1 默认精简回显，省去冗余键名</span></a>
-<a href="#download"><b>≈ 3 <small>MiB</small></b><span data-en="Single offline binary · no runtime">单文件离线运行 · 无需 Python / Rust</span></a>
+<a href="#compare"><b>2.90 <small>ms</small></b><span data-en="10k-row CSV group · 84% less time than Python">万行 CSV 汇总 · 比 Python 少用 84% 时间</span></a>
+<a href="#compare"><b>-57%</b><span data-en="Fewer reply tokens by default">1.2.0 默认精简回显，省去冗余键名</span></a>
+<a href="#download"><b>6 <small>builds</small></b><span data-en="Linux · macOS · Windows, x64 and ARM64">三平台 · 无需 Python 或 Rust</span></a>
 <a href="#principles"><b data-en="0 files">0 权限</b><span data-en="No default file access · patch preview only">默认不读项目 · 改代码只出补丁</span></a>
 </div>
 </section>
@@ -138,13 +138,13 @@ diff</pre>
 <div class="bars">
 <div class="bar-group">
 <div class="bar-title"><span data-en="From local file (includes startup &amp; read)">从本地文件开始（含启动与读取）</span><b class="accent">-84%</b></div>
-<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:16.2%"></div></div><span class="bar-val strong">5.42 ms</span></div>
-<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">33.49 ms</span></div>
+<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:16.1%"></div></div><span class="bar-val strong">2.90 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">18.03 ms</span></div>
 </div>
 <div class="bar-group">
-<div class="bar-title"><span data-en="In-memory recompute (both loaded)">常驻进程，已加载表重算</span><b class="accent">-36%</b></div>
-<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:64.2%"></div></div><span class="bar-val strong">0.88 ms</span></div>
-<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">1.37 ms</span></div>
+<div class="bar-title"><span data-en="In-memory recompute (both loaded)">常驻进程，已加载表重算</span><b class="accent">-44%</b></div>
+<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:55.8%"></div></div><span class="bar-val strong">0.46 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">0.82 ms</span></div>
 </div>
 </div>
 <div class="card-foot">
@@ -156,20 +156,20 @@ diff</pre>
 <article class="card">
 <div class="card-top">
 <h3 data-en="Token efficiency">回显 Token 对比</h3>
-<span class="pill" data-en="Default in 1.1.1">1.1.1 默认启用</span>
+<span class="pill" data-en="Default in 1.2.0">1.2.0 默认启用</span>
 </div>
 <div class="diff-box">
 <div class="diff-item">
-<div class="diff-head"><span data-en="Full JSON (--full)">完整回显（--full）</span><span class="mono-muted">180 tokens</span></div>
+<div class="diff-head"><span data-en="Full JSON (--full)">完整回显（--full）</span><span class="mono-muted">56 tokens</span></div>
 <pre>{"columns":["video","n"],"total":3,"shown":3,"truncated":false,"next":null,"rows":[{"video":"v03","n":14},{"video":"v07","n":23},{"video":"v12","n":19}]}</pre>
 </div>
 <div class="diff-item good">
-<div class="diff-head"><span data-en="1.1.1 default compact reply">1.1.1 默认精简回显</span><span class="mono-jade">72 tokens · -60%</span></div>
+<div class="diff-head"><span data-en="1.2.0 default compact reply">1.2.0 默认精简回显</span><span class="mono-jade">24 tokens · -57%</span></div>
 <pre>[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
 </div>
 </div>
 <div class="card-foot">
-<span class="note" data-en="Measured on 3 queries over 10,000 subtitles. Single values return raw numbers. Add --full for full metadata or structuredContent.">万条字幕三次查询实测；单值直接返回数字。需要完整元数据或 structuredContent 时加 --full。</span>
+<span class="note" data-en="Three groups as shown, o200k_base. Add --full for full metadata or structuredContent.">上方三组结果实测，使用 o200k_base。需要完整元数据或 structuredContent 时加 --full。</span>
 <a href="/docs/reference.html#mcp" data-en="MCP format details →">查看 MCP 回显说明 →</a>
 </div>
 </article>
@@ -270,40 +270,42 @@ diff</pre>
 <section id="download">
 <div class="row">
 <div>
-<div class="kicker">DOWNLOAD &nbsp;·&nbsp; 1.1.1</div>
+<div class="kicker">DOWNLOAD &nbsp;·&nbsp; 1.2.0</div>
 <h2 data-en="Prebuilt binaries for six desktop targets">六个桌面平台预编译发行包</h2>
 </div>
 <div class="dl-links">
 <a href="/INSTALL.md" download data-en="Install &amp; uninstall guide ↓">安装与卸载说明 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/SHA256SUMS">SHA256SUMS ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/SHA256SUMS">SHA256SUMS ↓</a>
 </div>
 </div>
 <p class="note" id="suggest" hidden></p>
+<p class="note" data-en="Try air-dao --guide native logs for a runnable example. On Linux keep air-host beside air-dao. Only use --allow-io with trusted scripts.">用 air-dao --guide native logs 获取日志汇总示例。Linux 请将 air-host 与 air-dao 放在同一可信目录。仅对可信脚本使用 --allow-io。</p>
 <div class="systems">
 <div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
 <div class="arch-links">
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-linux-aarch64.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-linux-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-linux-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 </div>
 <div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
 <div class="arch-links">
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-x86_64.tar.gz">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-macos-aarch64.tar.gz">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-macos-x86_64.tar.gz">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-macos-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 </div>
 <div class="system"><h3>Windows</h3><p>zip</p>
 <div class="arch-links">
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-x86_64.zip">x64 ↓</a>
-<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.1.1/air-dao-1.1.1-windows-aarch64.zip">ARM64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-windows-x86_64.zip">x64 ↓</a>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-windows-aarch64.zip">ARM64 ↓</a>
 </div>
 </div>
 </div>
 <p class="note">
 <span data-en="Verify SHA-256 before extracting. Binaries are unsigned and not notarized.">解压前请核对 SHA-256。发行包未做代码签名或公证。</span>
 <a href="/docs/reference.html#platforms" data-en="Platform test coverage">查看平台验证范围</a> ·
-<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1" data-en="1.1.1 release notes">1.1.1 发行页</a> ·
+<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.2.0" data-en="1.2.0 release notes">1.2.0 发行页</a> ·
 <span data-en="Archive:">历史版本：</span>
+<a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1">1.1.1</a> ·
 <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.0">1.1.0</a> ·
 <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.0.0">1.0.0</a>
 </p>

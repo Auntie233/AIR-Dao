@@ -99,7 +99,7 @@ register_air_mcp() (
 install_air_dao() (
     case "$#" in 0) client=none ;; 1) client=$1 ;; *) fail "Choose one client" ;; esac
     case "$client" in none|codex|claude|gemini) ;; *) fail "Expected codex, claude or gemini" ;; esac
-    version=1.1.1
+    version=1.2.0
     tag=dao-$version
     repo=Auntie233/AIR-Dao
     prefix=${AIR_PREFIX:-"${HOME:?}/.local"}
@@ -126,12 +126,12 @@ install_air_dao() (
     platform=$os-$arch
     asset=air-dao-$version-$platform.$suffix
     case "$platform" in
-        linux-x86_64) expected=78ad72e157bdf6972de582621aa4694a379698cd3500b93661b38280dab4b8b5 ;;
-        linux-aarch64) expected=7fb9a88523b3a6760eacb1f079f1fc1dddeb13488a1f89fd5971e5b6e1cf2134 ;;
-        windows-x86_64) expected=83efb8777399c17585f6862feb6833804155dde52abcb84030596621f9727bcf ;;
-        windows-aarch64) expected=d1c92a338bbaa38f380453fe753e8a81ae62bae478b1b37b64adc59462f55a40 ;;
-        macos-x86_64) expected=6d1d5d9b70480620b03344aaa0cb7e0fa23f133fdab9bb1181bf45aa7e864645 ;;
-        macos-aarch64) expected=1409fd8363db29d8b174059234f4d5df79ef2684116e5634082a5405de5c18a9 ;;
+        linux-x86_64) expected=c79bf9392e39ff35999495e8c0a30d1722c5697eef4638872d39b602f8eae96a ;;
+        linux-aarch64) expected=9f44882df1968145716eab234196512e1159a1ec58ba61ae5e1dd93ef57f1b30 ;;
+        windows-x86_64) expected=63c654ebb9051b99227ee32a8a74e5d427007db0a3b850adaab59de179f40da7 ;;
+        windows-aarch64) expected=0e74e520fbfc9e947dcead3b3851340cd2c2eaa58ee16ddd385f696f3eb0f9cf ;;
+        macos-x86_64) expected=5c46f83cec5bc0a83d405f30c362733bba087c4569a9d57a71dea9dd3e07b8c5 ;;
+        macos-aarch64) expected=5ce6ccfb6e820ed2d8bcdbd382601d7050bbd5e0c4c62293cb7d491639fcd1dc ;;
         *) fail "No archive for $platform" ;;
     esac
 
@@ -164,8 +164,11 @@ install_air_dao() (
         tar -xzf "$archive" -C "$stage"
     fi
     chmod 700 "$stage/$exe"
+    if [ "$os" = linux ]; then
+        chmod 700 "$stage/air-host"
+    fi
     info=$("$stage/$exe" --version)
-    # 1.1.1 reports exactly one version line.
+    # 1.2.0 reports exactly one version line.
     [ "$info" = "air $version" ] || fail 'Unexpected executable version'
 
     mkdir -p "$prefix/bin"
@@ -175,6 +178,9 @@ install_air_dao() (
     if [ -L "$dest" ]; then
         fail "Refusing linked directory: $dest"
     elif [ -e "$dest" ]; then
+        if [ "$os" = linux ] && [ ! -x "$dest/air-host" ]; then
+            fail "Missing or non-executable host: $dest/air-host"
+        fi
         special=$(find "$dest" ! -type d ! -type f -print)
         [ -z "$special" ] || fail "Unexpected link or special file in $dest"
         if [ ! -x "$dest/$exe" ] || ! diff -qr "$stage" "$dest" >/dev/null; then
@@ -185,7 +191,12 @@ install_air_dao() (
     fi
     # Never replace a user command. A hard link also works in Git Bash.
     if [ ! -e "$bin" ] && [ ! -L "$bin" ]; then
-        ln "$dest/$exe" "$bin" || fail "Cannot link $bin. Use $dest/$exe"
+        # current_exe must locate the version-matched Linux host.
+        if [ "$os" = linux ]; then
+            ln -s "$dest/$exe" "$bin" || fail "Cannot link $bin. Use $dest/$exe"
+        else
+            ln "$dest/$exe" "$bin" || fail "Cannot link $bin. Use $dest/$exe"
+        fi
     fi
     if [ ! -f "$bin" ] || [ ! -x "$bin" ] || ! cmp -s "$dest/$exe" "$bin"; then
         printf 'Kept existing %s unchanged. Use the versioned path below.\n' "$bin" >&2

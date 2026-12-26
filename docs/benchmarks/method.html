@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" data-en="How we benchmarked AIR Dao 1.1.0 and CPython 3.14.4. Download the measurements and the script, and see how transferring data between processes affects timing." content="AIR Dao 1.1.0 正式版与 CPython 3.14.4 实测。对比新进程、常驻查询和跨进程传输的成本。">
-<title data-en="Benchmark methods and measurements · AIR Dao 1.1.0 · Taihao × Codex">开发者参考 · 计时方法与原始记录 · AIR Dao Docs · Taihao × Codex</title>
+<meta name="description" data-en="How we benchmarked AIR Dao 1.2.0 and CPython 3.12.3. Download the measurements and the script, and see how transferring data between processes affects timing." content="AIR Dao 1.2.0 正式版与 CPython 3.12.3 实测。对比新进程、常驻查询和跨进程传输的成本。">
+<title data-en="Benchmark methods and measurements · AIR Dao 1.2.0 · Taihao × Codex">开发者参考 · 计时方法与原始记录 · AIR Dao Docs · Taihao × Codex</title>
 <link rel="stylesheet" href="../docs.css?v=111r2">
 <script defer src="../docs.js?v=3"></script>
 <script defer src="../language.js?v=2"></script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.1.1</span></a>
+<header><div class="wrap"><a class="brand" href="/"><span class="seal">道</span>AIR Dao<span class="ver">1.2.0</span></a>
 <nav aria-label="主导航" data-label-en="Main navigation"><a class="wide" href="/#compare" data-en="Why AIR">为什么用 AIR</a><a class="wide" href="/#handoff" data-en="Recipes">配方接力</a><a class="wide" href="/docs/" data-en="Cases">使用案例</a><a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a><a class="jump" href="#contents" data-en="Menu ↓">目录 ↓</a><button id="language" type="button" lang="en" hidden>EN</button><a class="start" href="/#install" data-en="Install">一键安装</a></nav>
 </div></header>
 <main>
 <aside id="contents"><nav aria-label="实验目录" data-label-en="Benchmark contents">
-<strong data-en="Release · 1.1.0">正式版 · 1.1.0</strong>
+<strong data-en="Release · 1.2.0">正式版 · 1.2.0</strong>
 <a href="#compare" data-en="Scope">实验范围</a>
 <a href="#paired" data-en="10,000-row CSV">万行 CSV 对照</a>
 <a href="#repeat" data-en="Reproduce the test">复测与记录</a>
@@ -23,7 +23,7 @@
 </nav></aside>
 <article>
 <section id="compare">
-<div class="eyebrow" data-en="AIR DAO  /  1.1.0 RELEASE">AIR DAO &nbsp; / &nbsp; 1.1.0 正式版</div>
+<div class="eyebrow" data-en="AIR DAO  /  1.2.0 RELEASE">AIR DAO &nbsp; / &nbsp; 1.2.0 正式版</div>
 <h1 data-en="Methods and measurements">计时方法与原始记录</h1>
 <p class="lead" data-en="The order benchmark gives both tools the same starting conditions. A separate log test measures the full cost of sending data that Python already holds to AIR, including transfers and batching. It cannot tell us which engine computes faster.">万行订单实验比较同一起点的两种实现。日志实验单独测量 Python 把已有数据交给 AIR 的整条调用路径，包含传输和分批成本，不能据此推断两种引擎的计算速度。</p>
 <div class="flow"><a href="#paired" data-en="From a local file">从文件开始</a><span>·</span><a href="#resident" data-en="Host transfer costs">宿主传输成本</a></div>
@@ -31,27 +31,28 @@
 </section>
 <section id="paired">
 <h2 data-en="10,000 order rows, identical results">一万行订单，结果完全一致</h2>
-<p data-en="We compared AIR Dao 1.1.0 with the CPython 3.14.4 standard library. Both counted order rows and summed units and sales in integer fen for the same 100 product IDs. We checked all 100 rows on every run, including order, column names, numeric types and pagination metadata. After removing the final newline from the pipe frame, the 4,902-byte JSON payloads matched byte for byte.">正式版 AIR Dao 1.1.0 对照 CPython 3.14.4 标准库。两边按同一批 100 个商品编号，统计笔数、件数和金额（整数分）。要求输出顺序、列名、数字类型、分页信息一致。每次核验全部 100 行，去掉管道帧末换行后，4,902 字节 JSON 正文完全相同。</p>
+<p data-en="We compared AIR Dao 1.2.0 with the CPython 3.12.3 standard library. Both counted order rows and summed units and sales in integer fen for the same 100 product IDs. We checked all 100 rows on every run, including order, column names, numeric types and pagination metadata. After removing the final newline from the pipe frame, the 4,902-byte JSON payloads matched byte for byte.">正式版 AIR Dao 1.2.0 对照 CPython 3.12.3 标准库。两边按同一批 100 个商品编号，统计笔数、件数和金额（整数分）。要求输出顺序、列名、数字类型、分页信息一致。每次核验全部 100 行，去掉管道帧末换行后，4,902 字节 JSON 正文完全相同。</p>
 <table><thead><tr><th data-en="Starting point">同一起点</th><th>AIR</th><th>Python</th></tr></thead><tbody>
-<tr><td data-en="New process, local file">新进程读文件</td><td>5.42 / 6.85</td><td>33.49 / 41.18</td></tr>
-<tr><td data-en="Running process, data loaded">常驻，表已加载</td><td>0.88 / 1.35</td><td>1.37 / 2.05</td></tr>
+<tr><td data-en="New process, local file">新进程读文件</td><td>2.90 / 4.33</td><td>18.03 / 29.00</td></tr>
+<tr><td data-en="Running process, data loaded">常驻，表已加载</td><td>0.46 / 0.72</td><td>0.82 / 1.25</td></tr>
 </tbody></table>
 <p data-en="Each cell shows P50 / P95 in milliseconds. Lower is faster. Each percentile is the median of the corresponding per-round percentiles. Compare values within a row.">每格为 P50 / P95，单位毫秒。数值越低越快。各轮分位数再取中位数。只在同一行内比较。</p>
 <h3 data-en="First run, including startup">第一次运行，启动成本也算在内</h3>
-<p><span data-en="AIR loads the program with ">AIR 用 </span><code>--ir</code><span data-en=". Python uses "> 加载程序。Python 用 </span><code>-S</code><span data-en=" to skip site initialization and "> 跳过 site 初始化，用 </span><code>csv.reader</code><span data-en=" to aggregate as it reads, without building a second input table. We time from just before process creation through receiving the result and process exit, including imports, reading, parsing, computation and output. The operating system may cache the file."> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</span></p>
+<p><span data-en="AIR loads the program with ">AIR 用 </span><code>--full --ir</code><span data-en=". Python uses "> 加载程序。Python 用 </span><code>-S</code><span data-en=" to skip site initialization and "> 跳过 site 初始化，用 </span><code>csv.reader</code><span data-en=" to aggregate as it reads, without building a second input table. We time from just before process creation through receiving the result and process exit, including imports, reading, parsing, computation and output. The operating system may cache the file."> 边读边汇总，避免额外构造整张输入表。从创建进程前计到收到结果并退出，包括导入、读取、解析、计算与输出。操作系统可能缓存文件。这里的差距包含启动开销。</span></p>
 <h3 data-en="Repeat queries with both inputs in memory">连续追问，两边都保留数据</h3>
 <p><span data-en="AIR retains its input table. The Python process keeps a list of tuples with numbers already converted to integers, accumulates totals using ">AIR 会话保留输入表。Python 常驻进程保留已转换好整数的元组列表，用 </span><code>defaultdict</code><span data-en=" and sorts by product ID. Both recompute all results and exchange identical bytes over standard input and output pipes. Python runs a fixed function while AIR parses each request. Timing ends when the full reply arrives. AIR releases the output separately, outside the timer. This test excludes the initial load, model inference and MCP."> 累加，按编号排序。两边都重新计算完整结果，通过标准输入输出管道收发相同字节。Python 收到请求后直接运行固定函数，AIR 每次解析指令。计时到收到完整回复为止，AIR 在计时外单独释放输出对象。首次加载、模型推理和 MCP 不在此项内。</span></p>
 <p><span data-en="This synthetic test covers one grouping task. It does not cover pandas, Polars or databases. Matching on valid inputs does not establish equivalent handling of invalid data. ">这道合成题只测一种分组，未测 pandas、Polars 或数据库。正常输入结果一致不能证明两边对非法输入有相同的处理方式。</span><a href="/docs/reference.html#performance" data-en="Compare different AIR implementations">另看 AIR 内部不同写法的对照</a><span data-en=".">。</span></p>
 </section>
 <section id="repeat">
 <h2 data-en="Reproduce the grouping benchmark">万行分组的复测与记录</h2>
-<p data-en="We used the Linux x64 release on WSL2 x86_64, Ubuntu 26.04.1, with an Intel Core i7-1360P. Each mode ran for five rounds. Per round, each tool had six warm-ups and 40 measured runs, alternating which tool went first in each pair. P50 averages the 20th and 21st sorted times. P95 takes the 38th. The CPU was shared, so system load and caching can affect results.">WSL2 x86_64，Ubuntu 26.04.1，Intel Core i7-1360P，Linux x64 正式包。每种模式测 5 轮，每轮双方各预热 6 次、正式测 40 次。每对互换先后顺序。轮内 P50 取第 20 和 21 项的均值，P95 取第 38 项。未独占 CPU，负载和缓存会影响结果。</p>
+<p data-en="We used the Linux x64 release on WSL2 x86_64, Ubuntu 24.04.5, with an Intel Core i7-1360P. Each mode ran for five rounds. Per round, each tool had six warm-ups and 40 measured runs, alternating which tool went first in each pair. P50 averages the 20th and 21st sorted times. P95 takes the 38th. The CPU was shared, so system load and caching can affect results.">WSL2 x86_64，Ubuntu 24.04.5，Intel Core i7-1360P，Linux x64 正式包。每种模式测 5 轮，每轮双方各预热 6 次、正式测 40 次。每对互换先后顺序。轮内 P50 取第 20 和 21 项的均值，P95 取第 38 项。未独占 CPU，负载和缓存会影响结果。</p>
 <p><a href="paired.csv" download data-en="Download 20 per-round records">下载 20 行分轮记录</a> · <a href="compare.py.txt" download="compare.py" data-en="Download benchmark script">下载复测脚本</a></p>
 <p><span data-en="Save the script as ">将脚本保存为 </span><code>compare.py</code><span data-en=". Review it before running it on Linux or WSL2. Replace the example path with the path to your AIR executable. The script uses only the Python standard library. It generates the same synthetic CSV and both programs in a temporary directory and verifies the results with independent summation formulas.">，检查内容后在 Linux 或 WSL2 运行。第二个参数换成本机 AIR 程序路径。脚本只使用 Python 标准库，在临时目录生成相同的合成 CSV 和两份程序，另用独立求和公式检查结果。</span></p>
 <figure><figcaption><span data-en="Shell · Run the benchmark">Shell · 运行对照</span><button hidden type="button" data-copy="command" data-en="Copy" aria-live="polite">复制</button></figcaption><pre id="command">python3 compare.py /path/to/air-dao</pre></figure>
 </section>
+<p data-en="Both modes use --full for identical JSON output. Both tools ran on logical CPU 4.">两种模式都用 --full 对齐 JSON 输出。双方均绑定逻辑 CPU 4。</p>
 <section id="resident">
-<h2 data-en="Host integration test · Cross-process transfer costs">宿主集成实验 · 跨进程传输成本</h2>
+<h2 data-en="1.1.0 archive · Cross-process transfer costs">1.1.0 历史实测 · 跨进程传输成本</h2>
 <p class="result"><strong data-en="Before timing the first query, Python had already loaded all logs into memory and decoded them into a list of dictionaries. AIR had received no data.">首次查询计时前，Python 已将全部日志预加载到内存并解码成字典列表，AIR 尚未收到数据。</strong><span data-en=" The starting conditions differ, so these timings cannot directly compare the engines’ computation speeds."> 两边的数据起点不同，这组耗时不能直接比较两个引擎的计算速度。</span></p>
 <p><span data-en="Python can count in place with the standard library’s ">Python 可直接用标准库 </span><code>Counter</code><span data-en=". For AIR Dao 1.1.0, the first query also includes request encoding, cross-process transfer and parsing the result. Both timers stop when Python has the same dictionary of counts."> 就地统计。调用 AIR Dao 1.1.0 时，首次查询还计入了请求编码、跨进程传输和结果解析。两条路径都计时到 Python 拿到相同的计数字典为止。</span></p>
 <table><thead><tr><th data-en="Log rows">日志行数</th><th data-en="Python to AIR and back">Python 发给 AIR 并取回结果</th><th data-en="Within Python">在 Python 进程内完成</th></tr></thead><tbody>
