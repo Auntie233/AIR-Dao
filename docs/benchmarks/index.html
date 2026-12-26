@@ -46,6 +46,40 @@
 
 <p class="note" data-en="Each card scales relative to Python's time in that mode. Shorter bars are faster. Five rounds of 40 alternating runs on WSL2 (median of round medians). Tool time only — excludes downloads and model inference.">每张卡片以该场景下 Python 耗时为基准，条越短越快。WSL2 上各测 5 轮、每轮交替跑 40 次，取各轮中位数的中位数；仅计工具耗时，不含下载与 AI 推理时间。</p>
 
+<section class="bench-grid" id="native-120" aria-label="1.2.0 原生流式管道与盲测" data-label-en="1.2.0 native streaming and blind study">
+<article class="bench-card">
+<h2 data-en="1.2.0 · 200k multi-file JSONL dedup &amp; group">1.2.0 · 20 万行多文件 JSONL 去重汇总</h2>
+<div class="bench-big" data-en="1.48× faster · -25% RAM">快 1.48× · 省 25% 内存</div>
+<p class="note" data-en="Official 1.2.0 Linux x64 musl vs CPython 3.12.3 (CPU 6, 16 rounds, 100k unique IDs, JSONL output). 20k rows: 21.93 ms vs 47.68 ms (2.17×).">官方 1.2.0 Linux x64 musl 对 CPython 3.12.3（CPU 6，16 轮，10 万不同单号，含落盘）。2 万行对照为 21.93 ms vs 47.68 ms（快 2.17×）。</p>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:67.4%"></i></div><b>205.7 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b>305.4 ms</b></div>
+<p class="note" data-en="Peak RSS median: AIR 17.0 MiB vs Python 22.5 MiB. Source tokens (o200k_base): 60 vs 237–283.">峰值常驻内存中位数：AIR 17.0 MiB vs Python 22.5 MiB。源码（o200k_base）：60 vs 237–283 Token。</p>
+</article>
+
+<article class="bench-card">
+<h2 data-en="1.2.0 · 1,000,000 log lines (20 services)">1.2.0 · 百万行日志提取与分组（20 服务）</h2>
+<div class="bench-big" data-en="1.96×–2.87× faster">快 1.96×–2.87×</div>
+<p class="note" data-en="Official 1.2.0 Linux x64 release tarball vs CPython 3.12.3 (WSL2 /tmp, 5 rounds, JSONL output). Bars below show 100% match (1.96×); 1% match is 113.3 vs 324.7 ms (2.87×).">官方 1.2.0 Linux x64 正式包对 CPython 3.12.3（WSL2 原生 /tmp，5 轮中位数，含落盘）。下方进度条为 100% 全命中（快 1.96×）；1% 命中为 113.3 vs 324.7 ms（快 2.87×）。</p>
+<div class="bench-row"><span>AIR</span><div class="bench-track"><i style="width:51.0%"></i></div><b>431.1 ms</b></div>
+<div class="bench-row python"><span>Python</span><div class="bench-track"><i style="width:100%"></i></div><b>846.0 ms</b></div>
+<p class="note" data-en="Streaming RSS on fixed 1 group (1 MiB → 132 MiB, 4.19M lines): 10.9 → 10.8 MiB flat. 500-row SQLite + single-sheet .xlsx + GBK + ZIP ETL: 44.3 ms (17.3 MiB, zero deps).">单组流式内存（1 MiB → 132 MiB，419 万行）：10.9 → 10.8 MiB 基本持平。500 条 SQLite + 单表 .xlsx + GBK + ZIP 全链路：44.3 ms（17.3 MiB，零依赖）。</p>
+</article>
+
+<article class="bench-card">
+<h2 data-en="1.2.0 · 3-model blind study (--guide native)">1.2.0 · 三模型盲测（按任务提供 --guide）</h2>
+<div class="bench-big" data-en="6/6 first-try · 0 follow-ups">6/6 首稿 · 0 追问</div>
+<p class="note" data-en="Three independent models in fresh sessions with only the matching --guide native snippet. Both AIR (6/6) and Python (6/6) passed all 5 hidden input suites with 0 retries. Voluntary AIR choice: 0/3 on task 1, 1/3 on task 2.">三模型全新空白会话，随题仅提供对应的 --guide native 范例。AIR（6/6）与 Python（6/6）均 0 重试通过 5 组隐藏校验；自由首选率为首题 0/3、次题 1/3。</p>
+<p class="note" data-en="Visible tokens (o200k_base, AIR total includes the guide text): JSONL 152 (60 src) vs Python 237–283; Logs 207 (94 src) vs Python 281–363. Excludes hidden reasoning and API billing.">可见 Token（o200k_base，AIR 总计含范例正文）：JSONL 152（源码 60）vs Python 237–283；日志 207（源码 94）vs Python 281–363。不含隐藏推理与真实账单。</p>
+</article>
+
+<article class="bench-card">
+<h2 data-en="1.2.0 · Windows x64 formal release check">1.2.0 · Windows x64 正式包核验</h2>
+<div class="bench-big" data-en="Single .exe · no regression">单文件 .exe · 无回退</div>
+<p class="note" data-en="Official Windows x64 single-file air-dao.exe 1.2.0 vs 1.1.1 (40 alternating pairs): ordinary CSV group 158.41 vs 159.05 ms; resident view 0.227 vs 0.236 ms.">官方 Windows x64 单文件 air-dao.exe 1.2.0 对 1.1.1（40 对交替）：普通分组 158.41 vs 159.05 ms，常驻读取 0.227 vs 0.236 ms。</p>
+<p class="note" data-en="Linux x64 and Windows x64 verified on real machines; macOS and ARM64 are cross-built and checked. Tool timings only; keep Python for in-memory Python data, pandas/ML/media libs, complex Excel macros/charts or non-SQLite databases.">Linux x64 与 Windows x64 已实机验证，macOS 与 ARM64 为交叉构建核验。仅计工具耗时；数据已在 Python 内存、需第三方库、复杂 Excel 或非 SQLite 数据库时继续用 Python。</p>
+</article>
+</section>
+
 <section class="bench-cta">
 <div>
 <h2 data-en="Run the same 10,000 rows with your own AI.">把同一份一万行订单发给你的 AI 试跑。</h2>

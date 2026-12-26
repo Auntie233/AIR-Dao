@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AIR Dao 1.2.0：面向 Codex、Claude Code 与 Gemini CLI 的原生 MCP 本地执行内核。算得快、省 Token，把验证过的核对与检索步骤存成跨模型可复用的 .air 配方。">
+<meta name="description" data-en="AIR Dao 1.2.0: a native local language and MCP engine built for AI. Stream logs and multi-file JSONL in 6 lines, reconcile exact decimals, build SQLite and Excel files, preview read-only diffs and freeze cross-model recipes with zero runtime dependencies." content="AIR Dao 1.2.0：专为 AI 自研的本地语言与原生 MCP 执行内核。6 行流式处理日志与多文件 JSONL，内置精确十进制对账、SQLite、Excel 与只读补丁预览，零运行依赖，跑通一次即可跨模型复用。">
 <title>AIR Dao 1.2.0 · Taihao × Codex</title>
-<link rel="stylesheet" href="/home.css?v=111r2">
-<script defer src="/home.js?v=6"></script>
+<link rel="stylesheet" href="/home.css?v=120r2">
+<script defer src="/home.js?v=120r2"></script>
 </head>
 <body>
 <header>
 <a class="brand" href="#"><span class="seal">道</span>AIR Dao<span class="ver">1.2.0</span></a>
 <nav aria-label="主导航">
-<a class="secondary" href="#compare" data-en="Why AIR">为什么用 AIR</a>
+<a class="secondary" href="#try-ai" data-en="Try now">让 AI 试跑</a>
+<a class="secondary" href="#breakthroughs" data-en="1.2.0">1.2.0 突破</a>
+<a class="secondary" href="#compare" data-en="Benchmarks">1.2.0 实测</a>
 <a class="secondary" href="#handoff" data-en="Recipes">配方接力</a>
 <a href="/docs/" data-en="Cases">使用案例</a>
 <a class="agent-link" href="/docs/agent.md" data-en="For AI">给 AI 看</a>
@@ -24,9 +26,9 @@
 <main>
 <section class="hero">
 <div class="hero-copy">
-<div class="kicker">AIR DAO 1.2.0 &nbsp;·&nbsp; <span data-en="NATIVE MCP · ZERO DEPENDENCIES">原生 MCP · 无需安装运行时</span></div>
-<h1><span data-en="Local tools for AI.">给 AI 的本地手脚。</span><br><em data-en="Solve it once. Use it again.">做对一次，下次直接用。</em></h1>
-<p class="intro" data-en="A native MCP execution engine for Codex, Claude Code and Gemini CLI. Ask in your own words — your AI checks data, searches code, previews patches and saves verified steps as reusable .air recipes.">面向 Codex、Claude Code 与 Gemini CLI 的本地执行内核。你照常用自然语言提需求，AI 用 AIR 核数据、查代码、出补丁，并把跑通的步骤存成换个模型也能用的 .air 配方。</p>
+<div class="kicker">AIR DAO 1.2.0 &nbsp;·&nbsp; <span data-en="NATIVE AI LANGUAGE · MCP · ZERO DEPENDENCIES">自研原生语言 · 原生 MCP · 零运行依赖</span></div>
+<h1><span data-en="Stop making AI write boilerplate Python.">别再让 AI 现写 Python 折腾环境了。</span><br><em data-en="6 lines for a million rows. Solve once, reuse forever.">6 行扫完百万行，做对一次永远复用。</em></h1>
+<p class="intro" data-en="A self-contained native language and MCP engine for Codex, Claude Code and Gemini CLI. Stream logs, deduplicate multi-file JSONL, reconcile exact decimals, build SQLite and Excel files, or preview source diffs — faster, shorter and dependency-free.">为 Codex、Claude Code 与 Gemini CLI 打造的本地自研语言与执行内核。多文件日志提取、JSONL 去重汇总、精确十进制对账、SQLite/Excel 报表、源码只读补丁——比 Python 更短、更快、免装库，还能把跑通的步骤存成换个模型也能重放的 .air 配方。</p>
 
 <div class="install" id="install">
 <div class="install-head">
@@ -70,107 +72,294 @@
 <circle cx="462" cy="85" r="10" fill="#b63c24"/>
 </svg>
 
-<div class="terminal" aria-label="AIR Dao 实时输出示例">
+<div class="terminal" aria-label="AIR Dao 1.2.0 能力演示">
 <div class="term-bar">
-<div class="term-tabs" id="stage-tabs" role="tablist">
-<button type="button" role="tab" data-tab="simp" aria-selected="true" data-en="Compact output">精简回显</button>
-<button type="button" role="tab" data-tab="recipe" aria-selected="false" data-en="Recipe handoff">配方重放</button>
-<button type="button" role="tab" data-tab="patch" aria-selected="false" data-en="Patch preview">补丁预览</button>
+<div class="term-tabs" id="stage-tabs" role="tablist" aria-label="切换代码演示" hidden>
+<button type="button" role="tab" id="tab-stream" aria-controls="panel-stream" data-tab="stream" aria-selected="true" data-en="1M logs">百万日志</button>
+<button type="button" role="tab" id="tab-jsonl" aria-controls="panel-jsonl" data-tab="jsonl" aria-selected="false" data-en="JSONL dedup">JSONL 去重</button>
+<button type="button" role="tab" id="tab-recipe" aria-controls="panel-recipe" data-tab="recipe" aria-selected="false" data-en="Recipes">配方重放</button>
+<button type="button" role="tab" id="tab-patch" aria-controls="panel-patch" data-tab="patch" aria-selected="false" data-en="Diff &amp; MCP">补丁 / 回显</button>
 </div>
 <span class="term-tag">air-dao 1.2.0</span>
 </div>
 
-<div class="term-body" data-panel="simp">
-<div class="term-label" data-en="Single value · --full JSON vs 1.2.0 default">单值汇总 · 完整回显（--full）vs 1.2.0 默认回显</div>
-<pre class="code-muted">{"columns":["sum"],"total":1,"shown":1,"truncated":false,"next":null,"rows":[{"sum":56}]}</pre>
-<div class="term-arrow"><span data-en="1.2.0 default compact reply">1.2.0 默认回显</span><b data-en="Single number">单值</b></div>
-<pre class="code-bright">56</pre>
-<div class="term-label" data-en="Table · column header printed once by default">表格结果 · 默认只返回一次列名</div>
-<pre class="code-bright">[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
+<div class="term-body" id="panel-stream" role="tabpanel" aria-labelledby="tab-stream" data-panel="stream">
+<div class="term-label" data-en="1.2.0 streaming extract + group (6 lines · ~94 tokens vs Python 281–363)">1.2.0 流式提取 + 分组极值（6 行 · 约 94 Token，Python 需 281–363）</div>
+<pre class="code-bright">io
+  r = read_lines(sort(glob("in/*.log")))
+    .extract("svc=(?&lt;svc&gt;[^ ]+) status=5[0-9]{2} ms=0*(?&lt;ms&gt;[0-9]+)")
+    .group("svc", {n: "count", lo: "min ms", hi: "max ms"})
+  write_jsonl("out.jsonl", r)
+end</pre>
+<div class="term-arrow"><span data-en="1M lines (20 services, official 1.2.0): 113 ms at 1% · 431 ms at 100%">1.2.0 正式包百万行 20 服务：1% 命中 113 ms · 全命中 431 ms</span><b data-en="1.96×–2.87× vs Python">比 Python 快 1.96×–2.87×</b></div>
+<div class="term-sub" data-en-html="Get a runnable snippet anytime: &lt;code&gt;air-dao --guide native logs&lt;/code&gt;">随时取用可运行范例：<code>air-dao --guide native logs</code></div>
 </div>
 
-<div class="term-body" data-panel="recipe" hidden>
-<div class="term-label" data-en="Saved once from an exploration (reconcile.air)">一次探索冻结成的 6 行配方（reconcile.air）</div>
+<div class="term-body" id="panel-jsonl" role="tabpanel" aria-labelledby="tab-jsonl" data-panel="jsonl">
+<div class="term-label" data-en="Cross-file filter, dedup &amp; i128-safe sum (6 lines · ~60 tokens vs Python 237–283)">跨文件筛选 → 按编号去重 → 汇总（6 行 · 约 60 Token，Python 需 237–283）</div>
+<pre class="code-bright">io
+  r = read_jsonl(sort(glob("data/*.jsonl")))
+    .filter("paid").unique("id")
+    .group("region", {n: "count", total: "sum cents"})
+  write_jsonl("report.jsonl", r)
+end</pre>
+<div class="term-arrow"><span data-en="200k rows (100k IDs): 205.7 ms vs 305.4 ms · leading zeros &amp; i128 cancel-out">20 万行（10 万 ID）205.7 ms vs 305.4 ms · 保留前导零与 i128 抵消求和</span><b data-en="1.48× · -25% RAM">快 1.48× · 省 25% 内存</b></div>
+<div class="term-sub" data-en-html="Get a runnable snippet anytime: &lt;code&gt;air-dao --guide native jsonl&lt;/code&gt;">随时取用可运行范例：<code>air-dao --guide native jsonl</code></div>
+</div>
+
+<div class="term-body" id="panel-recipe" role="tabpanel" aria-labelledby="tab-recipe" data-panel="recipe">
+<div class="term-label" data-en="Frozen from one exploration — replay across models with zero chat history">一次探索冻结成的 6 行配方（reconcile.air）</div>
 <pre class="code-bright">args 3
 input @orders load
 input @paid load
 arg @_arg3_3
 call @m @x @d @s base:reconcile @orders @paid @_arg3_3
 return @m @x @d @s</pre>
-<div class="term-arrow"><span data-en="Replay on new data with any model">换数据、换模型，脱离聊天记录直接重放</span><b>139.5</b></div>
+<div class="term-arrow"><span data-en="Swap files, swap models, exact same decimal rules">换数据、换模型，脱离聊天记录精确重放</span><b>139.5</b></div>
+<div class="term-sub" data-en-html="Pure Dao handles and native &lt;code&gt;let&lt;/code&gt; blocks freeze together cleanly.">原生 <code>let</code> 计算块与 Dao 句柄统一追踪依赖与冻结。</div>
 </div>
 
-<div class="term-body" data-panel="patch" hidden>
-<div class="term-label" data-en="Verify unique anchors before generating a diff">唯一锚点校验，只输出补丁预览</div>
+<div class="term-body" id="panel-patch" role="tabpanel" aria-labelledby="tab-patch" data-panel="patch">
+<div class="term-label" data-en="Read-only anchor check + unified diff preview">唯一锚点校验，只输出补丁预览（原文件零改动）</div>
 <pre class="code-bright">read @f examples/orders.air
 find @cut @f "19.50"
 expect @cut unique
 replace @cut "20.00"
 diff</pre>
-<div class="term-arrow"><span data-en="Original files stay untouched">原文件零改动，是否应用由你决定</span><b data-en="Read-only">只读安全</b></div>
+<div class="term-label" data-en="1.2.0 default compact reply (3-row, 2-col example: 24 vs 56 --full tokens, -57%)">1.2.0 默认精简回显（3 行 2 列示例：24 vs --full 56 Token，省 57%）</div>
+<pre class="code-bright">[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
 </div>
 </div>
 </div>
 
 <div class="proof-strip">
-<a href="#compare"><b>2.90 <small>ms</small></b><span data-en="10k-row CSV group · 84% less time than Python">万行 CSV 汇总 · 比 Python 少用 84% 时间</span></a>
-<a href="#compare"><b>-57%</b><span data-en="Fewer reply tokens by default">1.2.0 默认精简回显，省去冗余键名</span></a>
-<a href="#download"><b>6 <small>builds</small></b><span data-en="Linux · macOS · Windows, x64 and ARM64">三平台 · 无需 Python 或 Rust</span></a>
-<a href="#principles"><b data-en="0 files">0 权限</b><span data-en="No default file access · patch preview only">默认不读项目 · 改代码只出补丁</span></a>
+<a href="#compare"><b>1.5×–6.2×</b><span data-en="Faster on official 1.2.0 · 2.90 ms 10k CSV · 205.7 ms 200k JSONL">官方 1.2.0 实测更快 · 万行 CSV 2.90 ms · 20 万 JSONL 205.7 ms</span></a>
+<a href="#compare"><b>60 / 94</b><span data-en="AIR source tokens · 6/6 first-try with --guide (0 follow-ups)">源码 Token · 三模型配 --guide 6/6 首稿全过（0 追问）</span></a>
+<a href="#compare"><b>~11 <small>MiB</small></b><span data-en="Flat streaming RSS from 1 MiB to 132 MiB (fixed group count)">流式内存稳定 · 固定分组 1 MiB 增至 132 MiB 峰值不涨</span></a>
+<a href="#principles"><b>0 <small data-en="deps">依赖</small></b><span data-en="SQLite · Excel · HTTP · ZIP · GBK built in · read-only by default">内置 SQLite/Excel/HTTP/ZIP/GBK · 默认只读，显式放行</span></a>
+</div>
+</section>
+
+<section id="try-ai">
+<div class="section-head">
+<div>
+<div class="kicker" data-en="START WITH A REAL TASK">先交一道真活给你的 AI</div>
+<h2 data-en="Speak in plain language. Verify the exact answer.">你只管说人话，直接核对结果。</h2>
+</div>
+<p class="lede" data-en-html="You don't need to memorize AIR syntax. Copy any self-contained task below to Codex, Claude Code or Gemini CLI and check its output against the verified answer.">你完全不用背 AIR 语法。把下面任意一道自带数据的任务复制给你的 AI，它会自动通过 <code>--guide native</code> 或 <code>air_session</code> 完成，并给出可逐项核验的结果。</p>
+</div>
+
+<div class="task-cards">
+<article class="task-card">
+<span class="step-tag" data-en="NEW IN 1.2.0 · JSONL PIPELINE">1.2.0 新能力 · 流式筛选去重</span>
+<h3 data-en="Cross-file JSONL filter, dedup &amp; group">多文件 JSONL 跨文件去重汇总</h3>
+<p class="task-prompt" id="task-p1" data-en="Run air-dao --guide native jsonl first. Create a temp folder with two files: 01.jsonl has {&quot;id&quot;:&quot;001&quot;,&quot;paid&quot;:false,&quot;region&quot;:&quot;East&quot;,&quot;cents&quot;:999}, {&quot;id&quot;:&quot;1&quot;,&quot;paid&quot;:true,&quot;region&quot;:&quot;East&quot;,&quot;cents&quot;:100}, {&quot;id&quot;:&quot;002&quot;,&quot;paid&quot;:true,&quot;region&quot;:&quot;West&quot;,&quot;cents&quot;:250}; 02.jsonl has {&quot;id&quot;:&quot;001&quot;,&quot;paid&quot;:true,&quot;region&quot;:&quot;East&quot;,&quot;cents&quot;:400}, {&quot;id&quot;:&quot;002&quot;,&quot;paid&quot;:true,&quot;region&quot;:&quot;East&quot;,&quot;cents&quot;:888}. Use AIR 1.2.0 (--allow-io --ir) in filename order: keep paid=true, deduplicate by string id keeping first, group by region (count and sum cents), and report the totals.">先运行 air-dao --guide native jsonl 看范例。在临时目录建两份文件：01.jsonl 含 {"id":"001","paid":false,"region":"East","cents":999}、{"id":"1","paid":true,"region":"East","cents":100}、{"id":"002","paid":true,"region":"West","cents":250}；02.jsonl 含 {"id":"001","paid":true,"region":"East","cents":400}、{"id":"002","paid":true,"region":"East","cents":888}。用 AIR 1.2.0（--allow-io --ir）按文件名顺序筛出 paid=true，按字符串 id 保留首条，按 region 汇总笔数和 cents 总额并报告结果。</p>
+<div class="task-foot">
+<button type="button" class="outline" hidden data-copy="task-p1" data-en="Copy prompt">复制任务给 AI</button>
+<span class="mono-muted" data-en="Verified: East 2/500 · West 1/250">基准：East 2 笔 500 · West 1 笔 250</span>
+</div>
+</article>
+
+<article class="task-card">
+<span class="step-tag" data-en="EXACT DECIMALS · BUILT-IN RECIPE">精确十进制 · 双表对账</span>
+<h3 data-en="Reconcile orders &amp; payments">应收实收核对与漏付排查</h3>
+<p class="task-prompt" id="task-p2" data-en="Use AIR Dao base:reconcile on the bundled examples/due.csv and examples/paid.csv (or inline data — Due: A 80, B 120, C 90, D 39.50, E 39.49; Paid: A 60, B 20, D 20, E 20, F 30). Report unpaid orders and unmatched payments separately, then list matched orders short by at least 19.50 (exact decimal) and total the shortfall.">用 AIR Dao 内置配方 base:reconcile 核对随包示例 examples/due.csv 与 examples/paid.csv（或直接用数据——应收：A 80, B 120, C 90, D 39.50, E 39.49；实收：A 60, B 20, D 20, E 20, F 30）。分别列出漏付和无单收款，并对匹配订单按精确十进制找出少付至少 19.50 的编号与差额合计。</p>
+<div class="task-foot">
+<button type="button" class="outline" hidden data-copy="task-p2" data-en="Copy prompt">复制任务给 AI</button>
+<span class="mono-muted" data-en="Verified: A, B, D · 139.50">基准：A/B/D · 合计 139.50</span>
+</div>
+</article>
+
+<article class="task-card">
+<span class="step-tag" data-en="READ-ONLY · ZERO MUTATION">只读安全 · 源码定位与补丁</span>
+<h3 data-en="Verify anchor &amp; preview diff">代码定位并输出只读补丁</h3>
+<p class="task-prompt" id="task-p3" data-en="Use AIR Dao in read-only mode on the bundled examples/orders.air: find 19.50, assert the match is unique, replace it with 20.00, and return a unified diff preview without modifying the original file.">用 AIR Dao 只读模式检查随包文件 examples/orders.air：查找 19.50，断言出现次数唯一，生成替换为 20.00 的标准 Diff 补丁预览，原文件不要修改。</p>
+<div class="task-foot">
+<button type="button" class="outline" hidden data-copy="task-p3" data-en="Copy prompt">复制任务给 AI</button>
+<span class="mono-muted" data-en="Verified: 1 line changed · 0 edits">基准：仅 1 行变更 · 原文件零改动</span>
+</div>
+</article>
+</div>
+</section>
+
+<section id="breakthroughs">
+<div class="section-head">
+<div>
+<div class="kicker" data-en="WHAT'S NEW IN 1.2.0">1.2.0 四大代际突破</div>
+<h2 data-en="Not a wrapper. A native language built for how AI actually works.">不是给别人套壳，而是真正长在 AIR 里的原生语言。</h2>
+</div>
+<p class="lede" data-en="1.2.0 turns AIR from a table-query helper into a complete local execution language for AI — unifying declarative pipelines, general computation, zero-dependency I/O and verifiable recipes in one tool.">1.2.0 把 AIR 从“表格与源码辅助工具”直接升级成 AI 的日常本地执行语言：声明式流管道、通用逻辑块、内置数据套件与可冻结配方全部原生统一，一套语法跑到底。</p>
+</div>
+
+<div class="bento-grid">
+<article class="bento-card featured">
+<div class="bento-top">
+<span class="bento-badge" data-en="BREAKTHROUGH 01 · STREAMING">突破 01 · 流式管道</span>
+<span class="mono-jade" data-en="6 lines vs 25 lines Python">6 行顶 25 行</span>
+</div>
+<h3 data-en="Skip the boilerplate loops. Extract, filter, dedup and group in one stream.">省掉整段循环，流式提取、筛选、去重、聚合一气呵成</h3>
+<p data-en-html="Chain &lt;code&gt;read_lines&lt;/code&gt; or &lt;code&gt;read_jsonl&lt;/code&gt; across globs with &lt;code&gt;.extract()&lt;/code&gt;, &lt;code&gt;.filter()&lt;/code&gt;, &lt;code&gt;.unique()&lt;/code&gt; and &lt;code&gt;.group()&lt;/code&gt;. Official 1.2.0 holds ~11 MiB peak RSS from 1 MiB to 132 MiB on fixed groups (memory still grows with distinct keys), keeps leading-zero IDs (&lt;code&gt;&quot;001&quot; ≠ &quot;1&quot;&lt;/code&gt;), and uses an &lt;code&gt;i128&lt;/code&gt; sum accumulator so intermediate overflow that cancels out still succeeds.">把多文件 <code>glob</code> 直接接进 <code>.extract()</code>、<code>.filter()</code>、<code>.unique()</code>、<code>.group()</code>。固定分组下 1.2.0 正式包处理 1 MiB 到 132 MiB 日志峰值稳定约 11 MiB（多分组随不同键数增长）；保留单号前导零（<code>"001" ≠ "1"</code>），整数求和用 <code>i128</code> 累加，中间越界后抵消仍能精确出数。</p>
+<div class="bento-metrics">
+<span><strong>60 vs 237–283</strong> <small data-en="JSONL source tokens">去重源码 Token</small></span>
+<span><strong>94 vs 281–363</strong> <small data-en="Log source tokens">日志源码 Token</small></span>
+<span><strong>~10.9 MiB</strong> <small data-en="1→132 MiB RSS (1 group)">132 MiB 峰值（单组）</small></span>
+</div>
+</article>
+
+<article class="bento-card">
+<div class="bento-top">
+<span class="bento-badge" data-en="BREAKTHROUGH 02 · ZERO DEPS">突破 02 · 零依赖套件</span>
+<span class="mono-jade" data-en="44.3 ms local ETL">44.3 ms 本地全链路</span>
+</div>
+<h3 data-en="SQLite, Excel, HTTP, ZIP &amp; GBK — built right in.">内置 SQLite / Excel / HTTP / ZIP / GBK，告别装库地狱</h3>
+<p data-en-html="No venv, no &lt;code&gt;pip install openpyxl&lt;/code&gt;, no missing HTTP client. Ship STRICT SQLite transactions with batch rollback, ordinary &lt;code&gt;.xlsx&lt;/code&gt; read/write, GBK/Base64/GZIP/ZIP codecs, HTTP(S) and timed subprocess pipes out of the box. Official 1.2.0 ran a 500-row SQLite → single-sheet Excel → GBK → ZIP pipeline in &lt;strong&gt;44.3 ms&lt;/strong&gt; on a host without openpyxl.">无需虚拟环境、不用 <code>pip install openpyxl</code>。开箱自带 SQLite 事务批插回滚、普通 <code>.xlsx</code> 读写、GBK/Base64/GZIP/ZIP 编解码、HTTP(S) 与带超时回收的子进程管道。实测在未装 openpyxl 的主机上，1.2.0 正式包 <strong>44.3 ms</strong> 跑完 500 条 SQLite→单表 Excel→GBK→ZIP 全链路。</p>
+</article>
+
+<article class="bento-card">
+<div class="bento-top">
+<span class="bento-badge" data-en="BREAKTHROUGH 03 · TASK GUIDES">突破 03 · 按任务给范例</span>
+<span class="mono-jade" data-en="6/6 first-try · 0 follow-ups">6/6 首稿 · 0 追问</span>
+</div>
+<h3 data-en="Built-in task guides so AI writes working AIR on try one.">内置 --guide 按任务给 5–8 行范例，AI 拿来就写对</h3>
+<p data-en-html="Run &lt;code&gt;air-dao --guide native jsonl&lt;/code&gt; (or &lt;code&gt;logs / csv / json / sqlite&lt;/code&gt;) to hand a model one focused 5–8 line runnable example. In official 1.2.0 3-model blind tests: &lt;strong&gt;6/6 AIR first drafts passed with 0 follow-ups&lt;/strong&gt; (Python also 6/6), and total visible tokens including the guide (152 / 207) beat Python source alone (237–363).">执行 <code>air-dao --guide native jsonl</code>（另支持 <code>logs / csv / json / sqlite</code>），按当前任务只喂 5–8 行可运行样例。官方 1.2.0 三模型盲测中 <strong>6/6 AIR 首稿一次通过、0 次额外查帮助</strong>（Python 同样 6/6），连同范例正文的可见 Token（152 / 207）低于 Python 源码本身（237–363）。</p>
+</article>
+
+<article class="bento-card">
+<div class="bento-top">
+<span class="bento-badge" data-en="BREAKTHROUGH 04 · DUAL-TRACK SAFETY">突破 04 · 双轨权限隔离</span>
+<span class="mono-jade" data-en="Single binary on Win / macOS">Windows / macOS 单文件</span>
+</div>
+<h3 data-en="Read-only by default. Explicit --allow-io for trusted scripts.">默认零权限只读探索，显式 --allow-io 才放行外部操作</h3>
+<p data-en-html="Normal &lt;code&gt;--ir&lt;/code&gt;, interactive sessions and MCP strictly forbid &lt;code&gt;io&lt;/code&gt; blocks, grant zero default file access and output diff previews only. External I/O unlocks solely when you explicitly run &lt;code&gt;--allow-io --ir FILE&lt;/code&gt; on a reviewed script. Windows &amp; macOS ship as a single executable; Linux isolates &lt;code&gt;air-host&lt;/code&gt; beside &lt;code&gt;air-dao&lt;/code&gt;.">普通 <code>--ir</code>、会话与 MCP 彻底禁止 <code>io</code>，默认 0 文件权限、改源码只出 Diff；只有你显式执行 <code>--allow-io --ir FILE</code> 运行已审阅的可信脚本时，才解锁外部读写。Windows 与 macOS 为单文件可执行程序，Linux 将可信宿主 <code>air-host</code> 独立隔离在同目录。</p>
+</article>
 </div>
 </section>
 
 <section id="compare">
 <div class="section-head">
 <div>
-<div class="kicker" data-en="WHY NOT JUST PYTHON?">为什么不只让 AI 写 Python？</div>
-<h2 data-en="Faster from disk. Leaner in context.">算得更快，吐给模型的字更少。</h2>
+<div class="kicker" data-en="VERIFIED OFFICIAL 1.2.0 BENCHMARKS">1.2.0 正式包同题实测</div>
+<h2 data-en="Faster execution. Fewer tokens. Same verified outputs.">算得更快、写得更短、内存更稳——全由 1.2.0 正式包实测。</h2>
 </div>
-<p class="lede" data-en="If your data is already in Python memory, keep simple math there. When your AI repeatedly scans local files, reconciles tables or chases context limits, AIR cuts both runtime and token overhead.">数据已经在 Python 内存里时，简单计算留在原地就好。但当 AI 需要反复读大文件、核对多张表、或节省上下文 Token 时，AIR 能把耗时和回显同时压下来。</p>
+<p class="lede" data-en-html="All numbers below come from published AIR Dao 1.2.0 release binaries (&lt;code&gt;air 1.2.0&lt;/code&gt;), with Python comparisons verified against CPython 3.12.3 for identical outputs. Tool execution time only; model reasoning time is separate.">以下数据全部来自已发布的 AIR Dao 1.2.0 正式包（<code>air 1.2.0</code>），其中与 CPython 3.12.3 的对照均逐项校验结果一致。仅计工具执行耗时，不含模型推理时间。</p>
 </div>
 
 <div class="split-cards">
 <article class="card">
 <div class="card-top">
-<h3 data-en="Execution speed">执行耗时对比</h3>
-<span class="pill" data-en="10,000 CSV rows · 100 SKUs">10,000 行订单 · 100 款商品</span>
+<h3 data-en="Execution speed vs Python 3.12.3">多场景执行耗时对比</h3>
+<div class="os-switch" id="os-switch" role="tablist" aria-label="选择测试组" hidden>
+<button type="button" role="tab" id="tab-suite-repo" aria-controls="panel-suite-repo" data-os="repo" aria-selected="true" data-en="CSV &amp; JSONL">CSV / JSONL</button>
+<button type="button" role="tab" id="tab-suite-logs" aria-controls="panel-suite-logs" data-os="logs" aria-selected="false" data-en="1M Logs &amp; ETL">百万日志 / ETL</button>
 </div>
-<div class="bars">
+</div>
+
+<div class="bars" id="panel-suite-repo" role="tabpanel" aria-labelledby="tab-suite-repo" data-os-panel="repo">
 <div class="bar-group">
-<div class="bar-title"><span data-en="From local file (includes startup &amp; read)">从本地文件开始（含启动与读取）</span><b class="accent">-84%</b></div>
-<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:16.1%"></div></div><span class="bar-val strong">2.90 ms</span></div>
+<div class="bar-title"><span data-en="10,000 CSV rows · 100 SKUs (file → stdout JSON, CPU 4)">万行 CSV 汇总 · 100 商品（磁盘读入 → JSON，绑核）</span><b class="accent" data-en="6.2× faster · -84%">快 6.2× · -84%</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:16.1%"></div></div><span class="bar-val strong">2.90 ms</span></div>
 <div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">18.03 ms</span></div>
 </div>
+
 <div class="bar-group">
-<div class="bar-title"><span data-en="In-memory recompute (both loaded)">常驻进程，已加载表重算</span><b class="accent">-44%</b></div>
-<div class="bar-row"><span class="bar-name">AIR Dao</span><div class="bar-track"><div class="bar-fill jade" style="width:55.8%"></div></div><span class="bar-val strong">0.46 ms</span></div>
+<div class="bar-title"><span data-en="10,000 CSV rows · in-memory recompute (both loaded)">万行 CSV 常驻重算（双方表已在内存）</span><b class="accent" data-en="1.78× faster · -44%">快 1.78× · -44%</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:55.8%"></div></div><span class="bar-val strong">0.46 ms</span></div>
 <div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">0.82 ms</span></div>
 </div>
+
+<div class="bar-group">
+<div class="bar-title"><span data-en="20,000 multi-file JSONL dedup + group (CPU 6, to file)">2 万行多文件 JSONL 去重汇总（绑核，含落盘）</span><b class="accent" data-en="2.17× faster · -54%">快 2.17× · -54%</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:46.0%"></div></div><span class="bar-val strong">21.93 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">47.68 ms</span></div>
 </div>
+
+<div class="bar-group">
+<div class="bar-title"><span data-en="200,000 multi-file JSONL dedup (100k IDs · 17.0 vs 22.5 MiB)">20 万行多文件 JSONL 去重（10 万 ID · 17.0 vs 22.5 MiB）</span><b class="accent" data-en="1.48× faster · -25% RAM">快 1.48× · 省 25% 内存</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:67.4%"></div></div><span class="bar-val strong">205.72 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">305.43 ms</span></div>
+</div>
+</div>
+
+<div class="bars" id="panel-suite-logs" role="tabpanel" aria-labelledby="tab-suite-logs" data-os-panel="logs">
+<div class="bar-group">
+<div class="bar-title"><span data-en="1,000,000 log lines · 1% match (20 services, to JSONL)">百万行日志提取汇总 · 1% 命中（20 服务，含落盘）</span><b class="accent" data-en="2.87× faster">快 2.87×</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:34.9%"></div></div><span class="bar-val strong">113.3 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">324.7 ms</span></div>
+</div>
+
+<div class="bar-group">
+<div class="bar-title"><span data-en="1,000,000 log lines · 100% match (20 services, to JSONL)">百万行日志提取汇总 · 100% 全命中（20 服务，含落盘）</span><b class="accent" data-en="1.96× faster">快 1.96×</b></div>
+<div class="bar-row"><span class="bar-name">AIR 1.2.0</span><div class="bar-track"><div class="bar-fill jade" style="width:51.0%"></div></div><span class="bar-val strong">431.1 ms</span></div>
+<div class="bar-row"><span class="bar-name">Python</span><div class="bar-track"><div class="bar-fill muted" style="width:100%"></div></div><span class="bar-val">846.0 ms</span></div>
+</div>
+
+<div class="mini-stats">
+<div class="mini-stat">
+<span class="mini-label" data-en="Streaming peak RSS (1 group · 1 MiB → 132 MiB log)">流式峰值内存（单组 · 1 MiB → 132 MiB 日志）</span>
+<strong>10.9 → 10.8 MiB</strong>
+<small data-en="4.19M lines · flat memory on fixed group count">419 万行 · 固定分组下内存持平</small>
+</div>
+<div class="mini-stat">
+<span class="mini-label" data-en="500-row SQLite + single-sheet .xlsx + GBK + ZIP">500 条 SQLite + 单表 .xlsx + GBK + ZIP</span>
+<strong>44.3 ms · 17.3 MiB</strong>
+<small data-en="Zero deps (host Python lacked openpyxl)">零依赖直跑（同机 Python 未装 openpyxl）</small>
+</div>
+</div>
+</div>
+
 <div class="card-foot">
-<span class="note" data-en="Identical results verified across all 100 SKUs. Tool time only.">与 Python 标准库逐行核对一致，仅计工具耗时。</span>
-<a href="/docs/benchmarks/" data-en="Benchmark &amp; scripts →">查看实测与复测脚本 →</a>
+<span class="note" data-en="WSL2 Ubuntu 24.04 + official musl 1.2.0 vs CPython 3.12.3 (startup + read included; JSONL/log/ETL also write output files). Formal Windows x64 1.2.0 vs 1.1.1 (40 pairs): group 158.41 vs 159.05 ms, resident view 0.227 vs 0.236 ms.">WSL2 Ubuntu 24.04 官方 musl 1.2.0 对 CPython 3.12.3（均含启动与读入，JSONL/日志/ETL 另含落盘）。Windows x64 正式包 1.2.0 对 1.1.1（40 对）：分组 158.41 vs 159.05 ms、常驻读取 0.227 vs 0.236 ms。</span>
+<a href="/docs/benchmarks/" data-en="Benchmark notes &amp; scripts →">查看实测说明与脚本 →</a>
 </div>
 </article>
 
 <article class="card">
 <div class="card-top">
-<h3 data-en="Token efficiency">回显 Token 对比</h3>
-<span class="pill" data-en="Default in 1.2.0">1.2.0 默认启用</span>
+<h3 data-en="Token &amp; 3-model blind study (1.2.0)">源码、回显与 1.2.0 三模型盲测</h3>
+<span class="pill" data-en="o200k_base · official 1.2.0">o200k_base · 官方 1.2.0</span>
 </div>
+
+<div class="token-grid">
+<div class="token-stat">
+<div class="token-label" data-en="JSONL dedup source">JSONL 去重源码</div>
+<div class="token-nums"><b>60</b> <span data-en="vs 237–283 Python">vs Python 237–283</span></div>
+<span class="token-cut">-74%+</span>
+</div>
+<div class="token-stat">
+<div class="token-label" data-en="JSONL total (incl. --guide)">JSONL 含范例总计</div>
+<div class="token-nums"><b>152</b> <span data-en="vs 237–283 Python">vs Python 237–283</span></div>
+<span class="token-cut">-35%+</span>
+</div>
+<div class="token-stat">
+<div class="token-label" data-en="Log pipeline source">日志流管道源码</div>
+<div class="token-nums"><b>94</b> <span data-en="vs 281–363 Python">vs Python 281–363</span></div>
+<span class="token-cut">-66%+</span>
+</div>
+<div class="token-stat">
+<div class="token-label" data-en="Log total (incl. --guide)">日志含范例总计</div>
+<div class="token-nums"><b>207</b> <span data-en="vs 281–363 Python">vs Python 281–363</span></div>
+<span class="token-cut">-26%+</span>
+</div>
+</div>
+
 <div class="diff-box">
-<div class="diff-item">
-<div class="diff-head"><span data-en="Full JSON (--full)">完整回显（--full）</span><span class="mono-muted">56 tokens</span></div>
-<pre>{"columns":["video","n"],"total":3,"shown":3,"truncated":false,"next":null,"rows":[{"video":"v03","n":14},{"video":"v07","n":23},{"video":"v12","n":19}]}</pre>
-</div>
 <div class="diff-item good">
-<div class="diff-head"><span data-en="1.2.0 default compact reply">1.2.0 默认精简回显</span><span class="mono-jade">24 tokens · -57%</span></div>
-<pre>[["video","n"],["v03",14],["v07",23],["v12",19]]</pre>
+<div class="diff-head"><span data-en="Official 1.2.0 3-model study (fresh sessions, no history)">官方 1.2.0 三模型盲测（全新空白会话）</span><span class="mono-jade" data-en="6/6 AIR · 0 follow-ups">6/6 首稿 · 0 追问</span></div>
+<p class="note" data-en-html="Given only the matching &lt;code&gt;--guide native&lt;/code&gt; example, 6/6 AIR first drafts and 6/6 Python drafts passed all 5 hidden input suites with 0 retries and 0 extra help calls. Voluntary AIR pick rate was 0/3 on task 1 and 1/3 on task 2; total visible tokens including the guide beat Python source alone.">随题仅给对应的 <code>--guide native</code> 范例时，6/6 AIR 与 6/6 Python 首稿全部通过 5 组隐藏校验、0 重试、0 额外查帮助；自由首选率为首题 0/3、次题 1/3，连同范例正文的可见 Token 低于 Python 源码本身。</p>
+</div>
+<div class="diff-item">
+<div class="diff-head"><span data-en="Internal reply comparison (3-row, 2-col video/n table)">AIR 内部对比：1.2.0 默认精简回显（3 行 2 列示例）</span><span class="mono-jade">24 vs 56 · -57%</span></div>
+<p class="note" data-en-html="Default compact array replies drop repeated column keys vs &lt;code&gt;--full&lt;/code&gt; JSON (56 → 24 tokens on the 3-row &lt;code&gt;video/n&lt;/code&gt; table). Add &lt;code&gt;--full&lt;/code&gt; whenever you need full metadata or MCP &lt;code&gt;structuredContent&lt;/code&gt;.">相较 <code>--full</code> 完整 JSON，1.2.0 默认紧凑数组省去重复键名（上方 3 行 <code>video/n</code> 示例从 56 降至 24 Token）。需要完整元数据或 <code>structuredContent</code> 时加 <code>--full</code>。</p>
+</div>
+<div class="diff-item">
+<div class="diff-head"><span data-en="Honest boundaries: when to keep Python">诚实边界：什么情况仍该直接用 Python？</span><span class="mono-muted" data-en="Right tool for the job">各展所长</span></div>
+<p class="note" data-en-html="Keep Python when data is already in Python memory for simple math, or when you need pandas, ML/media libraries, complex styled Excel macros/charts, or MySQL/PostgreSQL drivers. Use &lt;code&gt;rg&lt;/code&gt; for single-shot text grep.">数据已在 Python 内存里做简单计算、需要 pandas / 图像音视频等第三方库、复杂格式/公式重算/含宏图表的 Excel，或连接 MySQL/PostgreSQL 时，继续用 Python；单次纯文本搜索直接用 <code>rg</code>。</p>
 </div>
 </div>
+
 <div class="card-foot">
-<span class="note" data-en="Three groups as shown, o200k_base. Add --full for full metadata or structuredContent.">上方三组结果实测，使用 o200k_base。需要完整元数据或 structuredContent 时加 --full。</span>
-<a href="/docs/reference.html#mcp" data-en="MCP format details →">查看 MCP 回显说明 →</a>
+<span class="note" data-en="Visible tokens counted with o200k_base; excludes hidden model reasoning and real API billing.">按 o200k_base 统计可见文本，不含隐藏推理与真实账单。</span>
+<a href="/docs/reference.html#mcp" data-en="MCP &amp; guide details →">查看 MCP 与速查说明 →</a>
 </div>
 </article>
 </div>
@@ -182,7 +371,7 @@ diff</pre>
 <div class="kicker" data-en="CROSS-MODEL RECIPES">跨模型配方接力</div>
 <h2 data-en="New chat. New model. Exact same rules.">换数据，换模型，规则一丝不差。</h2>
 </div>
-<p class="lede" data-en="When your AI finishes an exploration, freeze traces only the steps that mattered into a plain .air recipe — stripping out dead ends so another model can replay it without your chat history.">探索完成后，一条 freeze 只保留抵达最终结果的依赖步骤、自动剔除走过的岔路，存成本地 .air 文件。下一个 AI 无需翻聊天记录，直接换数据、换参数重算。</p>
+<p class="lede" data-en-html="When your AI finishes an exploration, &lt;code&gt;freeze&lt;/code&gt; traces only the steps that mattered — including native &lt;code&gt;let&lt;/code&gt; blocks — into a plain &lt;code&gt;.air&lt;/code&gt; recipe so another model can replay it without your chat history.">探索完成后，一条 <code>freeze</code> 只保留抵达最终结果的依赖步骤（包括原生 <code>let</code> 计算块），自动剔除走过的岔路，存成本地 <code>.air</code> 文件。下一个 AI 无需翻聊天记录，直接换数据、换参数重算。</p>
 </div>
 
 <div class="handoff-shell">
@@ -226,42 +415,43 @@ diff</pre>
 <a href="/docs/#orders" data-en="More AI cases →">更多实战案例 →</a>
 </div>
 </div>
-<p id="replay-prompt" hidden></p>
+<p id="replay-prompt" class="replay-fallback" hidden></p>
 </div>
 </section>
 
 <section id="principles">
 <div class="section-head">
 <div>
-<div class="kicker" data-en="CAPABILITIES &amp; BOUNDARIES">能力与克制</div>
-<h2 data-en="Built for three jobs. Guided by three boundaries.">做好三件事，也守住三条底线。</h2>
+<div class="kicker" data-en="DUAL-TRACK ARCHITECTURE &amp; SAFETY">能力全景与双轨边界</div>
+<h2 data-en="Read-only exploration by default. Trusted execution only when you say so.">默认只读探索，显式授权才动手。</h2>
 </div>
-<p class="lede" data-en="AIR stays intentionally small: fast local computation, safe source inspection, and explicit trust boundaries.">AIR 刻意保持极小：专注本地数据计算、只读源码探索与可控补丁生成，把网络、数据库与写盘决定权永远留给宿主和人。</p>
+<p class="lede" data-en="AIR separates safe AI exploration from real-world I/O by design — giving AI full local power when you opt in, while keeping MCP and everyday sessions strictly read-only.">AIR 在架构层就把“安全只读探索”和“可信脚本执行”一刀切开：MCP 与日常会话零风险，显式授信的本地脚本则火力全开。</p>
 </div>
 
 <div class="pillars">
 <article class="pillar">
 <span class="pillar-num">01</span>
-<h3 data-en="Tables, logs &amp; exact decimals">表格、日志与精确对账</h3>
-<p data-en="Pipe CSV, JSON or JSONL from stdin or MCP. Run multi-metric grouping, stable sorting, joins and exact decimal math in one pass. Quick text greps still belong to rg.">支持标准输入与 MCP 直传 CSV、JSON、JSONL，一次完成多指标分组、稳定排序、关联与精确十进制对账。单次简单文本搜索仍直接用 rg。</p>
+<h3 data-en="Pure Dao + Native Compute (Default)">纯计算与表格核对（默认只读）</h3>
+<p data-en-html="Pipe CSV/JSON/JSONL via stdin or MCP, run multi-metric groups, joins, exact decimals, and native &lt;code&gt;let&lt;/code&gt; blocks with recursion, regex and sets. Everything is traceable and freezable into reusable recipes.">支持标准输入与 MCP 直传 CSV/JSON/JSONL，一次完成多指标分组、关联、精确十进制与原生 <code>let</code> 逻辑计算，所有步骤可追溯依赖、可 <code>freeze</code> 成跨模型配方。</p>
 </article>
 
 <article class="pillar">
 <span class="pillar-num">02</span>
-<h3 data-en="Source search &amp; patch previews">源码定位与补丁预览</h3>
-<p data-en="Index repositories by extension, cap returned context with byte budgets, verify unique anchors and output unified diffs. AIR never mutates your source files directly.">按扩展名索引代码库、用字节预算控制上下文、校验锚点唯一性并生成标准补丁。AIR 只出 Diff 预览，绝不自行改动原文件。</p>
+<h3 data-en="Source Indexing &amp; Safe Diff Preview">源码定位与只读补丁预览</h3>
+<p data-en-html="Index repos by extension, cap output with byte budgets, verify unique anchors and output unified diffs. MCP and sessions have zero file access by default and only read scopes you explicitly grant via &lt;code&gt;--file&lt;/code&gt; or &lt;code&gt;--project&lt;/code&gt;.">按扩展名索引代码库、字节预算控上下文、校验锚点唯一性并输出标准 Diff。MCP 默认 0 文件权限，仅在你显式挂载 <code>--file</code> 或 <code>--project</code> 后按范围只读访问。</p>
 </article>
 
 <article class="pillar">
 <span class="pillar-num">03</span>
-<h3 data-en="Offline by design, zero default access">纯离线运行，默认零文件权限</h3>
-<p data-en="No network access, no telemetry, and no file grants out of the box. Share specific snapshots via --file or trusted repos via --project only when you choose to.">无需联网、无遥测，默认接入无法读取任何本机文件。仅在你显式配置 --file 快照或 --project 目录后，AIR 才按范围只读访问。</p>
+<h3 data-en="Trusted Local I/O (--allow-io only)">可信本地脚本（显式 --allow-io）</h3>
+<p data-en-html="Only top-level CLI scripts invoked with &lt;code&gt;--allow-io --ir FILE&lt;/code&gt; can run &lt;code&gt;io&lt;/code&gt; blocks: streaming multi-file logs/JSONL, SQLite, Excel, HTTP(S), ZIP/GZIP/GBK and timed subprocesses. No telemetry, and never enabled in MCP or sessions.">仅顶层 CLI 显式传入 <code>--allow-io --ir FILE</code> 时才解锁 <code>io</code> 块：流式多文件日志/JSONL、SQLite、Excel、HTTP(S)、ZIP/GZIP/GBK 与带超时子进程。无遥测，且 MCP/会话永远无法越权触发。</p>
 </article>
 </div>
 
 <div class="quick-links">
-<a href="/docs/#source" data-en="Case: Search code &amp; preview patches →">案例：源码定位与补丁预览 →</a>
 <a href="/docs/#sales" data-en="Case: Group 10,000 rows →">案例：汇总一万行订单 →</a>
+<a href="/docs/#orders" data-en="Case: Exact reconciliation →">案例：双表精确对账 →</a>
+<a href="/docs/#source" data-en="Case: Search code &amp; preview patches →">案例：源码定位与补丁预览 →</a>
 <a href="/docs/reference.html" data-en="Technical reference →">开发者技术参考 →</a>
 <a href="/docs/agent.md" data-en="Agent cheat sheet (Markdown) →">AI 速查表（Markdown）→</a>
 </div>
@@ -274,26 +464,26 @@ diff</pre>
 <h2 data-en="Prebuilt binaries for six desktop targets">六个桌面平台预编译发行包</h2>
 </div>
 <div class="dl-links">
-<a href="/INSTALL.md" download data-en="Install &amp; uninstall guide ↓">安装与卸载说明 ↓</a>
+<a href="/INSTALL.md" download data-en="Install &amp; uninstall guide (ZH) ↓">安装与卸载说明 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/SHA256SUMS">SHA256SUMS ↓</a>
 </div>
 </div>
 <p class="note" id="suggest" hidden></p>
-<p class="note" data-en="Try air-dao --guide native logs for a runnable example. On Linux keep air-host beside air-dao. Only use --allow-io with trusted scripts.">用 air-dao --guide native logs 获取日志汇总示例。Linux 请将 air-host 与 air-dao 放在同一可信目录。仅对可信脚本使用 --allow-io。</p>
+<p class="note" data-en-html="Try &lt;code&gt;air-dao --guide native logs&lt;/code&gt; or &lt;code&gt;jsonl&lt;/code&gt; right after install. On Linux keep &lt;code&gt;air-host&lt;/code&gt; beside &lt;code&gt;air-dao&lt;/code&gt;; Windows and macOS ship as a single executable. Only use &lt;code&gt;--allow-io&lt;/code&gt; with trusted scripts.">安装后试试 <code>air-dao --guide native logs</code> 或 <code>jsonl</code>。Linux 请将 <code>air-host</code> 与 <code>air-dao</code> 放在同一可信目录；Windows 与 macOS 为单文件可执行程序。仅对可信脚本使用 <code>--allow-io</code>。</p>
 <div class="systems">
-<div class="system"><h3>Linux / WSL2</h3><p>musl · tar.gz</p>
+<div class="system"><h3>Linux / WSL2</h3><p data-en="Static musl · air-dao + air-host · tar.gz">静态 musl · air-dao + air-host · tar.gz</p>
 <div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-linux-x86_64.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-linux-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 </div>
-<div class="system"><h3>macOS</h3><p>11.0+ · tar.gz</p>
+<div class="system"><h3>macOS</h3><p data-en="11.0+ · single binary · tar.gz">11.0+ 单文件 · tar.gz</p>
 <div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-macos-x86_64.tar.gz">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-macos-aarch64.tar.gz">ARM64 ↓</a>
 </div>
 </div>
-<div class="system"><h3>Windows</h3><p>zip</p>
+<div class="system"><h3>Windows</h3><p data-en="Single air-dao.exe · zip">单文件 air-dao.exe · zip</p>
 <div class="arch-links">
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-windows-x86_64.zip">x64 ↓</a>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/download/dao-1.2.0/air-dao-1.2.0-windows-aarch64.zip">ARM64 ↓</a>
@@ -301,8 +491,8 @@ diff</pre>
 </div>
 </div>
 <p class="note">
-<span data-en="Verify SHA-256 before extracting. Binaries are unsigned and not notarized.">解压前请核对 SHA-256。发行包未做代码签名或公证。</span>
-<a href="/docs/reference.html#platforms" data-en="Platform test coverage">查看平台验证范围</a> ·
+<span data-en="Verify SHA-256 before extracting. Binaries are unsigned and not notarized. Linux x64 and Windows x64 verified on real hardware; macOS and ARM64 are cross-built and checked.">解压前请核对 SHA-256。发行包未做代码签名或公证；Linux x64 与 Windows x64 已实机验证，macOS 与 ARM64 为交叉构建核验。</span>
+<a href="/docs/reference.html#platforms" data-en="Platform coverage">平台验证范围</a> ·
 <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.2.0" data-en="1.2.0 release notes">1.2.0 发行页</a> ·
 <span data-en="Archive:">历史版本：</span>
 <a href="https://github.com/Auntie233/AIR-Dao/releases/tag/dao-1.1.1">1.1.1</a> ·
